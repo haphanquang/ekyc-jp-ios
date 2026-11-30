@@ -77,11 +77,11 @@ extension CardReader {
     // VerifyOutcome / PINKind / pinBytes / interpret are defined in pin-lock-handling.
     // kind: .shogoB (14 digits) for front only, .shogoA (12 digits) if reading the individual number too
     // * Note: The inquiry: String parameter in this sample is for demonstration. Especially because .shogoA handles Specific Personal Information (12-digit My Number), in financial-grade production implementations avoid Copy-on-Write heap copies from Swift's String/Array by using SecureBytes (memset_s) as described in ios-security and zeroing immediately after APDU transmission.
-    func verifyKenmenInquiry(_ inquiry: String, kind: PINKind, pinEFID: [UInt8], tag: NFCISO7816Tag) async throws -> VerifyOutcome {
+    func verifyKenmenInquiry(_ inquiry: String, kind: PINKind, pinEFID: [UInt8], p2: UInt8, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
         guard kind == .shogoB || kind == .shogoA else { throw ReaderError.invalidInput }
         let bytes = try pinBytes(inquiry, kind: kind)        // full-width to half-width, digit-count check (formatting unverified)
         try await selectEF(efID: pinEFID, tag: tag)          // 00 A4 02 0C 02 <pinEFID> (EF-ID unverified)
-        let p2: UInt8 = 0x80                                 // keyref unverified (placeholder value from JPKI-AP)
+        // p2 (keyref) is unverified, so omit any default and require the caller to pass the confirmed value
         let apdu = try rawAPDU([0x00, 0x20, 0x00, p2, UInt8(bytes.count)] + bytes)
         let (_, sw1, sw2) = try await send(apdu, to: tag)
         return interpret(sw1: sw1, sw2: sw2)                // pin-lock-handling
@@ -120,13 +120,13 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://qiita.com/ribig/items/3814cf7f095854ce0e61> ("Reading face photo data from My Number Card #APDU" — SELECT Card Surface AP, READ data EF after verification, outer `FF 20 82` TLV, `DF 27` is the face photo, face photo is JPEG2000 (blog writes around start `00 00 0C 6A 50 20 20` / end `FF D9`; ISO/IEC 15444-1 JP2 Signature Box is `00 00 00 0C 6A 50 20 20`, monochrome display). Personal blog, 1 source only, needs verification. Retrieved 2026-09-08)
 - <https://www.ppc.go.jp/legal/policy/my_number_guideline_jigyosha/> (Personal Information Protection Commission "Guidelines for the Proper Handling of Specific Personal Information (For Business Operators)" — Administrative work that can use the individual number is exhaustively listed in the Number Use Act, use outside the purpose is prohibited even with user consent, Specific Personal Information no longer needed must be promptly deleted/discarded by irrecoverable means, security control measures, supervision of employees, supervision of contractors. Retrieved 2026-09-08)
 
-## Last Verified: 2026-11-28
+## Last Verified: 2026-12-01
 
 ## Unverified Items
 
 - **AID of Card Surface Verification AP.** Actual value cannot be confirmed in public sources (`references/apdu-cheatsheet.md` is also `unverified`). The value to list in `select-identifiers` of `Info.plist` is unconfirmed.
 - **EF identifiers.** Each EF identifier for unlock information, front image, back image, face photo, and individual number. Not in public sources.
-- **Unlock keyref (P2), Lc, and formatting.** P2, Lc, zero-padding, order, presence of separators, and target EF when sending 14 digits (DOB 6 + expiry 4 + security code 4) / 12-digit My Number via VERIFY. `P2=0x80` in the above code is a placeholder using the JPKI-AP value.
+- **Unlock keyref (P2), Lc, and formatting.** P2, Lc, zero-padding, order, presence of separators, and target EF when sending 14 digits (DOB 6 + expiry 4 + security code 4) / 12-digit My Number via VERIFY. The code above requires `p2` from the caller with no placeholder default to avoid sending an unverified keyref.
 - **Actual entity of "Card Surface Verification PIN" and "Individual Number PIN".** Digital Agency materials explain it is based on inquiry numbers (card surface printed values, 12-digit My Number), but whether a separately remembered fixed PIN exists, digit counts, and unified setting possibilities are `unverified` in primary J-LIS materials.
 - **Lock count.** Inquiry Number B (14 digits, for Card Surface Verification) locks after 10 consecutive failures (verified: Digital Agency, Matsuyama City, PocketSign, etc.). Inquiry Number A (12-digit My Number, for Individual Number) is `unverified` (highly likely to be 10 times as well). Whether `X` in `63 CX` represents the remaining retry count also needs verification.
 - **Face photo image format.** The report of JPEG2000 (grayscale) is from only 1 source, `qiita.com/ribig`. Resolution, color depth, presence of supervisory headers, and differences by issue year need verification.

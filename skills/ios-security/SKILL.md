@@ -69,6 +69,7 @@ public final class SecureBytes: @unchecked Sendable {
         }
     }
 
+    /// lock は非再入のため、クロージャ内で wipe() 等の SecureBytes メソッドを呼ばないこと
     public func withUnsafeBytes<R>(_ body: (UnsafeBufferPointer<UInt8>) throws -> R) rethrows -> R {
         lock.lock()
         defer { lock.unlock() }
@@ -94,6 +95,7 @@ public final class SecureBytes: @unchecked Sendable {
         defer { lock.unlock() }
         if let buffer = buffer, _count > 0 {
             _ = memset_s(buffer, _count, 0, _count)
+            buffer.deinitialize(count: _count)
             buffer.deallocate()
             self.buffer = nil
             self._count = 0
@@ -121,7 +123,9 @@ func urlSession(_ session: URLSession,
     guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust else {
         completionHandler(.performDefaultHandling, nil); return
     }
-    guard let trust = challenge.protectionSpace.serverTrust else {
+    // 想定外のホストへの接続は fail-closed で拒否（eKYC 専用 URLSession を前提とする）
+    guard challenge.protectionSpace.host == Self.expectedAPIHost,
+          let trust = challenge.protectionSpace.serverTrust else {
         completionHandler(.cancelAuthenticationChallenge, nil); return
     }
     var error: CFError?
@@ -168,7 +172,7 @@ func urlSession(_ session: URLSession,
 - `print` / `NSLog` はリリースビルドで無効化する。ネットワークデバッグプロキシの出力もオフにする。
 
 ```swift
-logger.info("JPKI 署名を送信: session=\(sessionID, privacy: .public) len=\(sig.count, privacy: .public)")
+logger.info("JPKI 署名を送信: session=\(sessionID, privacy: .private(mask: .hash)) len=\(sig.count, privacy: .public)")
 // 署名値そのもの・暗証番号・ハッシュ・個人番号・顔写真は出さない
 ```
 
@@ -250,7 +254,7 @@ captureObserver = NotificationCenter.default.addObserver(
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/>（iOS ローカルデータ保存テスト。`UserDefaults` / plist / Core Data 平文に機微データを置かない、Keychain の `kSecAttrAccessible` は最小権限。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（p.10「JPKI+（容貌）概要」、p.19「高度な不正検知判定機能」、p.20「Liquid PAD / ISO/IEC 30107」— 容貌真贋判定（ディスプレイ攻撃・写真攻撃の PAD）、カメラインジェクション攻撃判定（カメラ制御をハッキングし仮想映像に差し替える攻撃）、顔／本人特定事項の使いまわし・警告リスト判定。いずれもサーバー側機能で端末アプリの責務ではない）
 
-## 最終確認日: 2026-11-25
+## 最終確認日: 2026-12-01
 
 ## 未確認事項
 

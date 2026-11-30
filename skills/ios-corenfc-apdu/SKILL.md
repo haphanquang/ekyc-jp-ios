@@ -31,36 +31,54 @@ import CoreNFC
 
 final class CardReader: NSObject, NFCTagReaderSessionDelegate {
     private var session: NFCTagReaderSession?
+    private let sessionLock = NSLock()
+
+    private func clearSession(_ target: NFCTagReaderSession? = nil) {
+        sessionLock.lock()
+        defer { sessionLock.unlock() }
+        if target == nil || session === target {
+            session = nil
+        }
+    }
 
     func begin() {
         guard NFCTagReaderSession.readingAvailable else { return }   // 非対応機種・Simulator は false
+        sessionLock.lock()
+        guard session == nil else {
+            sessionLock.unlock()
+            return                                                 // 同時に複数セッションを持たない
+        }
         // convenience init?(pollingOption:delegate:queue:) — queue: nil で専用ディスパッチキュー
-        session = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
-        session?.alertMessage = "マイナンバーカードを iPhone の上部にあてて、動かさずに持ってください"
-        session?.begin()
+        let newSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
+        session = newSession
+        sessionLock.unlock()
+        newSession?.alertMessage = "マイナンバーカードを iPhone の上部にあてて、動かさずに持ってください"
+        newSession?.begin()
     }
 
     // セッションが有効化された（ここでスキャンシートが表示される）
     func tagReaderSessionDidBecomeActive(_ session: NFCTagReaderSession) {}
 
-    // セッション終了（ユーザーキャンセル / タイムアウト / エラー / invalidate 呼び出し）
+    // セッション終了（ユーザーキャンセル / タイムアウト / エラー / invalidate(errorMessage:) 呼び出し）
     func tagReaderSession(_ session: NFCTagReaderSession, didInvalidateWithError error: Error) {
-        self.session = nil
+        clearSession(session)
         // error を ios-nfc-ux-errors のマッピングで日本語表示。UI 更新は main へ dispatch する
     }
 
     // タグ検出。複数来ることがあるので ISO 7816 のタグを 1 枚だけ選ぶ
     func tagReaderSession(_ session: NFCTagReaderSession, didDetect tags: [NFCTag]) {
-        guard let firstTag = tags.first, case let .iso7816(iso7816Tag) = firstTag else {
+        guard let targetTag = tags.first(where: { if case .iso7816 = $0 { return true }; return false }),
+              case let .iso7816(iso7816Tag) = targetTag else {
             session.invalidate(errorMessage: "対応していないカードです")
             return
         }
         Task {
             do {
-                try await session.connect(to: firstTag)         // func connect(to:) async throws
+                try await session.connect(to: targetTag)        // func connect(to:) async throws
                 try await self.readCard(tag: iso7816Tag, session: session)
                 session.alertMessage = "読み取りが完了しました"
-                session.invalidate()                            // 成功時も必ず閉じる
+                session.invalidate()                            // 成功時も必ず閉じる（didInvalidateWithError は呼ばれないため明示解放）
+                self.clearSession(session)
             } catch {
                 session.invalidate(errorMessage: "読み取りに失敗しました。もう一度お試しください")
             }
@@ -154,7 +172,7 @@ extension CardReader {
         guard sw1 == 0x90, sw2 == 0x00 else { throw ReaderError.selectFailed(sw1, sw2) }
     }
 
-    // READ BINARY を 1 回送る。90 00 以外は必ず throw する（途中までのデータを黙って返さない）
+    // READ BINARY を 1 回送る。90 00 / 62 82（および 6C XX 再送後）以外は必ず throw する（途中までのデータを黙って返さない）
     func readBinary(offset: Int, length: Int, tag: NFCISO7816Tag) async throws -> Data {
         // P1 の最上位ビットが 1 だと「短縮 EF 識別子」指定の意味になるため、offset は 15 bit まで
         guard (0...0x7FFF).contains(offset) else { throw ReaderError.offsetOutOfRange(offset) }
@@ -172,7 +190,7 @@ extension CardReader {
     }
 
     // 選択中の EF の先頭にある TLV（電子証明書の DER など）1 個を、ヘッダが示す長さどおりに読む。
-    // EF の残り（パディング）は読まない。どこかで 90 00 以外が返れば throw する
+    // EF の残り（パディング）は読まない。どこかで 90 00 / 62 82（および 6C XX 再送後）以外が返れば throw する
     func readSelectedTLV(tag: NFCISO7816Tag, chunk: Int = 256) async throws -> Data {
         let head = try await readBinary(offset: 0, length: 8, tag: tag)   // タグ＋長さフィールドに十分
         let total = try Self.tlvTotalLength(head)                         // ヘッダ込みの全長
@@ -221,7 +239,7 @@ extension CardReader {
 - **`NFCReaderUsageDescription` 未設定** — セッション生成直後に `didInvalidateWithError` で即終了する。
 - **`pollingOption` の指定ミス** — `.iso14443` 以外だと Type-B のマイナンバーカードが検出されない。
 - **256 バイト超を 1 回で読めると思い込む** — 途中で切れる。offset を進めてループする。
-- **エラー SW でループを `break` して部分データを返す／EF 末尾のパディングまで読む** — 証明書が壊れる。`readSelectedTLV` のように全長を求め、`90 00` 以外は throw する。
+- **エラー SW でループを `break` して部分データを返す／EF 末尾のパディングまで読む** — 証明書が壊れる。`readSelectedTLV` のように全長を求め、`90 00` / `62 82`（および `6C XX` 再送後）以外は throw する。
 - **`invalidate()` を呼ばない／セッションを多重生成する** — 成功時も必ず閉じる。同時に複数セッションは持てない。
 - **セッション中にサーバー往復を挟む** — 約 60 秒でシステムに切られる（`readerSessionInvalidationErrorSessionTimeout`）。ハッシュ取得・署名送信はセッション外で行う。
 - **コールバックのスレッドを無視して UI 更新** — デリゲートは専用キューで呼ばれる。`DispatchQueue.main` へ回す。
@@ -237,7 +255,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— マイナンバーカードが NFC Type-B、通信は ISO/IEC 7816-4 の APDU。iOS 実装コードは Vol.1 には無いが前提として確認。取得日 2026-09-08）
 - `references/apdu-cheatsheet.md`（SELECT / READ BINARY のバイト列 `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`、AID、SW1SW2 と各値の確度）
 
-## 最終確認日: 2026-09-11
+## 最終確認日: 2026-12-01
 
 ## 未確認事項
 

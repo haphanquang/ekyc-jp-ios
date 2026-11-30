@@ -92,11 +92,11 @@ Primary article excerpt: `references/hourei-eKYC.md` §3b (Revision `417M6000000
   - Current to (Electronic signature / JPKI) → Transitions to **new chi (新チ)**
   - Current chi (Smartphone-mounted My Number Card) → Transitions to **new ri (新リ)**
   - Current ni (IC reading + non-forwardable mail) → Equivalent to new ho, current he (restricted delivery mail) → Equivalent to new to
-- Similar to the Act on Prevention of Transfer of Criminal Proceeds (enforced April 1, 2027), non-face-to-face methods are concentrated into IC chip reading and Public Personal Authentication. See `references/method-map.en.md` for a detailed list of each item.
+- Similar to the Act on Prevention of Transfer of Criminal Proceeds (enforced April 1, 2027), non-face-to-face methods are concentrated into IC chip reading and Public Personal Authentication. See `references/method-map.md` for a detailed list of each item.
 
 ### Secondhand Articles Dealer Act
 
-Primary article excerpts: `references/hourei-eKYC.md` §5 (Ordinance for Enforcement of the Secondhand Articles Dealer Act, revision `407M50400000010_20260812_508M60400000017`; Secondhand Articles Dealer Act, `324AC0000000108_20250601_504AC0000000068`; acquired 2026-10-05). For the item-by-item correspondence table with the Act on Prevention of Transfer of Criminal Proceeds, see "## Secondhand Articles Dealer Act" in `references/method-map.en.md`.
+Primary article excerpts: `references/hourei-eKYC.md` §5 (Ordinance for Enforcement of the Secondhand Articles Dealer Act, revision `407M50400000010_20260812_508M60400000017`; Secondhand Articles Dealer Act, `324AC0000000108_20250601_504AC0000000068`; acquired 2026-10-05). For the item-by-item correspondence table with the Act on Prevention of Transfer of Criminal Proceeds, see "## Secondhand Articles Dealer Act" in `references/method-map.md`.
 
 - The verification duty is Article 15, Paragraph 1 of the Secondhand Articles Dealer Act (any of Items 1–4). **Article 15, Paragraph 3 of the Enforcement Ordinance, delegated by Item 4, has 13 items, 一 to 十三** (kanji numerals; a separate system from the i, ro… designations of the Act on Prevention of Transfer of Criminal Proceeds). The matters to verify are **address, name, occupation and age**.
 - Main correspondences: **Item 11 ≈ ka (new nu) = JPKI**, **Item 9 ≈ he (new ha) = IC reading + face image**, Item 8 ≈ ho (document image + face image), Item 4 ≈ chi (new ho) = IC / image transmission or sending a copy of the residence certificate, etc. + non-forwardable mail (not the to type), Item 5 ≈ ri (new ka is limited to persons not subject to the Basic Resident Register Act or who have moved overseas), Item 12 ≈ yo (new ru).

@@ -77,11 +77,11 @@ extension CardReader {
     // VerifyOutcome / PINKind / pinBytes / interpret は pin-lock-handling で定義。
     // kind: 表面のみは .shogoB（14 桁）、個人番号も読むなら .shogoA（12 桁）
     // ※ 本サンプルの inquiry: String 引数は例示用。特に .shogoA は特定個人情報（マイナンバー12桁）を扱うため、金融機関水準の本番実装では Swift の String/Array による Copy-on-Write コピーを避け、ios-security に記載の SecureBytes（memset_s）を用いて APDU 送信直後にゼロ消去すること。
-    func verifyKenmenInquiry(_ inquiry: String, kind: PINKind, pinEFID: [UInt8], tag: NFCISO7816Tag) async throws -> VerifyOutcome {
+    func verifyKenmenInquiry(_ inquiry: String, kind: PINKind, pinEFID: [UInt8], p2: UInt8, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
         guard kind == .shogoB || kind == .shogoA else { throw ReaderError.invalidInput }
         let bytes = try pinBytes(inquiry, kind: kind)        // 全角→半角・桁数チェック（整形は未確認）
         try await selectEF(efID: pinEFID, tag: tag)          // 00 A4 02 0C 02 <pinEFID>（EF-ID は未確認）
-        let p2: UInt8 = 0x80                                 // keyref は未確認（JPKI-AP の値を仮置き）
+        // p2 (keyref) は未確認のためデフォルト値を置かず、確定値を呼び出し元から渡す
         let apdu = try rawAPDU([0x00, 0x20, 0x00, p2, UInt8(bytes.count)] + bytes)
         let (_, sw1, sw2) = try await send(apdu, to: tag)
         return interpret(sw1: sw1, sw2: sw2)                // pin-lock-handling
@@ -120,13 +120,13 @@ extension CardReader {
 - <https://qiita.com/ribig/items/3814cf7f095854ce0e61>（「マイナンバーカードから顔写真データを読み込む #APDU」— 券面AP を SELECT・照合後にデータ EF を READ、外側 `FF 20 82` TLV、`DF 27` が顔写真、顔写真は JPEG2000（同ブログ記載は先頭 `00 00 0C 6A 50 20 20`／末尾 `FF D9`、ISO/IEC 15444-1 JP2 Signature Box は `00 00 00 0C 6A 50 20 20`、モノクロ表示）。個人ブログ・1ソースのみ・要検証。取得日 2026-09-08）
 - <https://www.ppc.go.jp/legal/policy/my_number_guideline_jigyosha/>（個人情報保護委員会「特定個人情報の適正な取扱いに関するガイドライン（事業者編）」— 個人番号を利用できる事務は番号法で限定列挙、本人同意があっても目的外利用は不可、必要がなくなった特定個人情報は速やかに復元不可能な手段で削除・廃棄、安全管理措置・従業者の監督・委託先の監督。取得日 2026-09-08）
 
-## 最終確認日: 2026-11-28
+## 最終確認日: 2026-12-01
 
 ## 未確認事項
 
 - **券面事項確認AP の AID。** 公開ソースで実値を確認できず（`references/apdu-cheatsheet.md` も `未確認`）。`Info.plist` の `select-identifiers` に列挙する値が確定しない。
 - **EF 識別子。** 解錠情報・表面イメージ・裏面イメージ・顔写真・個人番号の各 EF 識別子。公開ソースになし。
-- **解錠の keyref（P2）・Lc・桁整形。** 14桁（生年月日6＋有効期限4＋セキュリティコード4）／マイナンバー12桁を VERIFY で送る際の P2・Lc・ゼロ埋め・並び順・区切りの有無・対象 EF。上記コードの `P2=0x80` は JPKI-AP の値の仮置き。
+- **解錠の keyref（P2）・Lc・桁整形。** 14桁（生年月日6＋有効期限4＋セキュリティコード4）／マイナンバー12桁を VERIFY で送る際の P2・Lc・ゼロ埋め・並び順・区切りの有無・対象 EF。上記コードは誤送信防止のため `p2` 引数を呼び出し元必須としている。
 - **「券面事項確認用暗証番号」「個人番号用暗証番号」の実体。** デジタル庁資料は照会番号（券面記載値・マイナンバー12桁）ベースと説明するが、別に記憶する固定 PIN が存在するか、桁数、統一設定の可否は J-LIS 一次資料で `未確認`。
 - **ロック回数。** 照合番号B（14 桁・券面事項確認用）は連続 10 回でロック（確認済：デジタル庁・松山市・PocketSign 等）。照合番号A（マイナンバー12 桁・個人番号用）は `未確認`（同じ 10 回の可能性が高い）。`63 CX` の X が残り試行回数を表すかも要検証。
 - **顔写真の画像形式。** JPEG2000（グレースケール）との報告は `qiita.com/ribig` の1ソースのみ。解像度・色深度・監修ヘッダの有無・発行年による差異は要検証。

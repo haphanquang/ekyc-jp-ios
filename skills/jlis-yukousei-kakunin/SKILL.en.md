@@ -92,7 +92,7 @@ As **evidence of validity verification** for record preservation under the Act o
 
 **Do Not Save:**
 
-- The electronic certificate itself (DER) / public key. Do not store them in the validity verification log (they are also never retained under the "Latest User Information (4 Attributes) Provision Service" per `doui-jouhou-kanri`), and normally discard them after use. The only exception is when performing transaction verification under AML Act Method Ka (New Nu from April 2027), where the signing certificate (DER) and electronic signature are retained only in a separate 7-year confirmation record store (`signature-verification` / `honnin-kakunin-houhou`).
+- The electronic certificate itself (DER) / public key. Do not store them in the validity verification log (they are also never retained under the "Latest User Information (4 Attributes) Provision Service" per `doui-jouhou-kanri`), and normally discard them after use. Only when statutory evidence attachment is required (e.g., the separate 7-year confirmation record store for AML Act Method Ka [New Nu from April 2027], or the separate 3-year ledger/record store under Secondhand Articles Dealer Act Enforcement Ordinance Art. 15(3) Item 11 / Act Art. 18(1)) should they be retained in an isolated statute-specific store (`signature-verification` / `doui-jouhou-kanri` / `honnin-kakunin-houhou`).
 - Personal number (My Number) (Do not keep without basis in the My Number Act. `kenmen-jikou-kakunin-ap`)
 - PIN / private key (Never leaves the device in the first place. `ios-security`)
 - Raw values of the four basic attributes in the validity verification log beyond the scope necessary for matching.
@@ -114,7 +114,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 
 (Note) Revocation reasons and reason codes are consolidated in PDF 06 which summarizes the primary descriptions. See `platform-jigyousha` for operator lists and implementation examples.
 
-## Last Verified: 2026-11-27
+## Last Verified: 2026-12-01
 
 ## Unverified Items
 

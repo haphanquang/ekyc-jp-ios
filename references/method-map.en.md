@@ -52,7 +52,7 @@ When verification of identity-specifying matters is performed using **wa (ワ) t
 "an electromagnetic record sufficient to prove that the identity-specifying matters were verified by that method" (in practice, the
 electronic signature and signing certificate) must be attached to the verification record and retained for **7 years** from the contract termination date, etc. pursuant to Article 6, Paragraph 2 of the Act on Prevention of Transfer of Criminal Proceeds.
 In the He-method (ヘ方式) (IC reading + facial image; **new ha (新ハ) from April 2027 onward**), "identity verification image information + information on name, residence,
-date of birth, and photo recorded on the IC chip" (or copies thereof) is attached to the verification record (Current Article 19, Paragraph 1, Item 2 / 2027 Article 19, Paragraph 1, Item 2, item (i) (イ); smartphone-mounted card new to (新ト) is item (ho) (ホ)).
+date of birth, and photo recorded on the IC chip" (or copies thereof) is attached to the verification record (Current Article 19, Paragraph 1, Item 2, item (ha) (ハ) / 2027 Article 19, Paragraph 1, Item 2, item (i) (イ); smartphone-mounted card current ru (現ル) is Current Article 19, Paragraph 1, Item 2, item (chi) (チ), and 2027 new to (新ト) is item (ho) (ホ)).
 → The principle of "not retaining the signing certificate when obtaining consent for the latest four attributes provision service" is a **separate system from this
 evidence attachment obligation under the Act on Prevention of Transfer of Criminal Proceeds**. Design the two in separate stores (`signature-verification` / `doui-jouhou-kanri`).
 

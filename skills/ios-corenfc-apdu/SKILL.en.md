@@ -31,36 +31,54 @@ import CoreNFC
 
 final class CardReader: NSObject, NFCTagReaderSessionDelegate {
     private var session: NFCTagReaderSession?
+    private let sessionLock = NSLock()
+
+    private func clearSession(_ target: NFCTagReaderSession? = nil) {
+        sessionLock.lock()
+        defer { sessionLock.unlock() }
+        if target == nil || session === target {
+            session = nil
+        }
+    }
 
     func begin() {
         guard NFCTagReaderSession.readingAvailable else { return }   // false on unsupported devices and Simulator
+        sessionLock.lock()
+        guard session == nil else {
+            sessionLock.unlock()
+            return                                                 // Do not hold multiple sessions simultaneously
+        }
         // convenience init?(pollingOption:delegate:queue:) — queue: nil uses a dedicated dispatch queue
-        session = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
-        session?.alertMessage = "Hold your My Number Card near the top of your iPhone and keep it still"
-        session?.begin()
+        let newSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
+        session = newSession
+        sessionLock.unlock()
+        newSession?.alertMessage = "Hold your My Number Card near the top of your iPhone and keep it still"
+        newSession?.begin()
     }
 
     // The session became active (the scan sheet is displayed here)
     func tagReaderSessionDidBecomeActive(_ session: NFCTagReaderSession) {}
 
-    // Session ended (user cancel / timeout / error / invalidate call)
+    // Session ended (user cancel / timeout / error / invalidate(errorMessage:) call)
     func tagReaderSession(_ session: NFCTagReaderSession, didInvalidateWithError error: Error) {
-        self.session = nil
+        clearSession(session)
         // Display the error in Japanese using the mapping from ios-nfc-ux-errors. Dispatch UI updates to main
     }
 
     // Tag detected. Multiple may arrive, so pick only one ISO 7816 tag
     func tagReaderSession(_ session: NFCTagReaderSession, didDetect tags: [NFCTag]) {
-        guard let firstTag = tags.first, case let .iso7816(iso7816Tag) = firstTag else {
+        guard let targetTag = tags.first(where: { if case .iso7816 = $0 { return true }; return false }),
+              case let .iso7816(iso7816Tag) = targetTag else {
             session.invalidate(errorMessage: "This card is not supported")
             return
         }
         Task {
             do {
-                try await session.connect(to: firstTag)         // func connect(to:) async throws
+                try await session.connect(to: targetTag)        // func connect(to:) async throws
                 try await self.readCard(tag: iso7816Tag, session: session)
                 session.alertMessage = "Reading completed"
-                session.invalidate()                            // Always close even on success
+                session.invalidate()                            // Always close even on success (does not invoke didInvalidateWithError, so clear ref explicitly)
+                self.clearSession(session)
             } catch {
                 session.invalidate(errorMessage: "Failed to read. Please try again")
             }
@@ -154,7 +172,7 @@ extension CardReader {
         guard sw1 == 0x90, sw2 == 0x00 else { throw ReaderError.selectFailed(sw1, sw2) }
     }
 
-    // Sends READ BINARY once. Always throws for anything other than 90 00 (does not silently return partial data)
+    // Sends READ BINARY once. Always throws for anything other than 90 00 / 62 82 (after handling 6C XX once) (does not silently return partial data)
     func readBinary(offset: Int, length: Int, tag: NFCISO7816Tag) async throws -> Data {
         // If the highest bit of P1 is 1, it means "short EF identifier" specification, so offset is up to 15 bits
         guard (0...0x7FFF).contains(offset) else { throw ReaderError.offsetOutOfRange(offset) }
@@ -172,7 +190,7 @@ extension CardReader {
     }
 
     // Reads a single TLV (like a certificate's DER) at the beginning of the selected EF, exactly to the length indicated by the header.
-    // Does not read the rest of the EF (padding). Throws if anything other than 90 00 is returned at any point
+    // Does not read the rest of the EF (padding). Throws if anything other than 90 00 / 62 82 (after handling 6C XX once) is returned at any point
     func readSelectedTLV(tag: NFCISO7816Tag, chunk: Int = 256) async throws -> Data {
         let head = try await readBinary(offset: 0, length: 8, tag: tag)   // Sufficient for tag + length fields
         let total = try Self.tlvTotalLength(head)                         // Total length including header
@@ -221,7 +239,7 @@ extension CardReader {
 - **`NFCReaderUsageDescription` not set** — The session terminates immediately with `didInvalidateWithError` right after creation.
 - **Incorrect `pollingOption`** — If anything other than `.iso14443` is specified, the Type-B My Number Card will not be detected.
 - **Assuming you can read more than 256 bytes at once** — It will get cut off. Advance the offset and loop.
-- **Breaking the loop on error SW to return partial data / Reading until the padding at the end of the EF** — The certificate will be corrupted. Calculate the total length like in `readSelectedTLV`, and throw for anything other than `90 00`.
+- **Breaking the loop on error SW to return partial data / Reading until the padding at the end of the EF** — The certificate will be corrupted. Calculate the total length like in `readSelectedTLV`, and throw for anything other than `90 00` / `62 82` (after handling `6C XX` once).
 - **Not calling `invalidate()` / Creating multiple sessions** — Always close even on success. You cannot hold multiple sessions simultaneously.
 - **Inserting a server round-trip during a session** — The system will cut it off after about 60 seconds (`readerSessionInvalidationErrorSessionTimeout`). Perform hash acquisition and signature transmission outside the session.
 - **Updating UI while ignoring the callback thread** — Delegates are called on a dedicated queue. Dispatch to `DispatchQueue.main`.
@@ -237,7 +255,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — My Number Card is NFC Type-B, communication is ISO/IEC 7816-4 APDU. iOS implementation code is not in Vol.1 but checked as a premise. Retrieved on 2026-09-08)
 - `references/apdu-cheatsheet.md` (Byte arrays for SELECT / READ BINARY `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`, AIDs, SW1SW2 and certainty of each value)
 
-## Last Verified: 2026-09-11
+## Last Verified: 2026-12-01
 
 ## Unverified Items
 

@@ -47,7 +47,7 @@ description: マイナンバーカードの署名用電子証明書と JPKI 電�
 - **証明書内の公開鍵で署名を検証しただけでは何も証明しない。** 攻撃者は被害者の発行番号（秘密ではない）を入れた自己署名証明書を作り、自分の鍵で nonce に署名できる。**チェーン検証（手順 3）を飛ばすとアカウント乗っ取りになる。**
 - `keyUsage` は `digitalSignature`（`nonRepudiation` ではない。厳密値はプロファイル仕様書で確定＝`未確認事項`）。**`certificatePolicies` 拡張の PolicyIdentifier OID も署名用（`1.2.392.200149.8.5.1.1` 系列）ではなく、利用者証明用電子証明書のプロファイル仕様書／利用者証明用認証局 CP/CPS に定められたポリシー OID に適合することを確認し、`extendedKeyUsage` に用途外 EKU（`id-kp-serverAuth` / `id-kp-codeSigning` / `id-kp-OCSPSigning` 等）が含まれないことを確認する**（厳密値は一次仕様で確定＝`未確認事項`。署名用の OID チェックをそのまま流用しない）。未認識の Critical 拡張は即時拒否する。
 - **署名対象ペイロードはサーバー発行のセッション challenge / nonce。** `jpki-ap-riyousha`（利用者証明・当人認証）では、署名用（`jpki-ap-shomei`）のような WYSIWYS の文書本文＋nonce ではなく、サーバーが発行したセッション challenge / nonce 自体（標準的な RSA-2048 / SHA-256 ではその SHA-256 `DigestInfo`。生 nonce 署名か DigestInfo ラップかの契約先・実カード仕様差は `jpki-ap-riyousha` の `未確認事項` と整合させること）が署名対象ペイロードとなる。
-- 手順 5（4情報突合）は無い（利用者証明用電子証明書は基本4情報を持たない）。代わりに、アカウントに保存した **(issuer DER, 発行番号) の組**との一致を見る（`jpki-ap-riyousha`「発行番号での特定」）。
+- 手順 5（4情報突合）は無い（利用者証明用電子証明書は基本4情報を持たない）。代わりに、自社名義の利用者証明検証者等ではアカウントに保存した **(issuer DER, 発行番号) の組**との一致を見る（`jpki-ap-riyousha`「発行番号での特定」）。ただし `platform-jigyousha`〔PDF 05 §4(2)ア(ｴ)・§6(2)ア〕のとおり、公的個人認証法施行規則第29条のみなし規定による SP事業者は発行番号の取得・保持自体が禁止されるため、PF事業者側で `(issuer DER, 発行番号)` の紐付けを完結させ、SP事業者側は不透明な顧客／検証結果 ID のみで照合すること。
 - 有効性確認（`jlis-yukousei-kakunin`）はログインのたびに行う。
 
 ## 表記揺れの吸収
@@ -117,7 +117,7 @@ certificate（subject または JPKI 拡張領域）の表記と利用者入力�
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」。§5 認証の仕組み、有効性確認の方式、電子証明書の種類、機能拡充。取得日 2026-09-08）
 - <https://www.jpki.go.jp/ca/ca_rules4.html>（利用者証明用認証局の運営に関する情報。自己署名証明書（第1世代 2015–2025 期限切れ・除外、第2世代 2019–2029、第3世代 2023–2033）、運用規程 CP/CPS。取得日 2026-10-29）
 
-## 最終確認日: 2026-11-28
+## 最終確認日: 2026-12-01
 
 ## 未確認事項
 

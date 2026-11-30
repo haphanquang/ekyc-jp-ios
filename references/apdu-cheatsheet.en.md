@@ -1,6 +1,6 @@
 # APDU / AID / SW1SW2 Cheat Sheet
 
-Last Verified: 2026-11-28
+Last Verified: 2026-12-01
 
 > Official J-LIS (Japan Agency for Local Authority Information Systems) technical specifications require an NDA. This table is compiled from public information (TrustDock explanatory articles, personal blogs,
 > and OSS implementations), and items marked `unverified` must be verified before implementation.

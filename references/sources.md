@@ -1,6 +1,6 @@
 # 出典一覧（sources manifest）
 
-最終更新: 2026-11-28
+最終更新: 2026-12-01
 
 `sources-refresh` スキルが本ファイルを読み取り、一次資料の差分を検出します。
 URL が変わった・資料が消えた・新規追加された場合は本表を更新し、
@@ -25,7 +25,7 @@ PDF は第三者の著作物のためリポジトリに含めません。`refres
 
 | # | 法令 | LawId | 取得リビジョン | e-Gov | 取得日 | 使用スキル |
 |---|---|---|---|---|---|---|
-| L1 | 犯罪収益移転防止法施行規則（現行） | 420M60000F5A001 | 420M60000F5A001_20260806_508M60000F5A006 | https://laws.e-gov.go.jp/law/420M60000F5A001 | 2026-09-10 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, signature-verification, ekyc-session-orchestration, doui-jouhou-kanri |
+| L1 | 犯罪収益移転防止法施行規則（現行） | 420M60000F5A001 | 420M60000F5A001_20260806_508M60000F5A006 | https://laws.e-gov.go.jp/law/420M60000F5A001 | 2026-09-10 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, signature-verification, ekyc-session-orchestration, doui-jouhou-kanri, kihon-4-jouhou-doui |
 | L2 | 犯罪収益移転防止法施行規則（2027-04-01 未施行版） | 420M60000F5A001 | 420M60000F5A001_20270401_508M60000F5A005 | https://laws.e-gov.go.jp/law/420M60000F5A001?asof=2027-04-01 | 2026-09-10 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, signature-verification, doui-jouhou-kanri |
 | L3 | 携帯電話不正利用防止法施行規則（現行） | 417M60000008167 | 417M60000008167_20260806_508M60000008099 | https://laws.e-gov.go.jp/law/417M60000008167 | 2026-09-10 | honnin-kakunin-houhou |
 | L3b | 携帯電話不正利用防止法施行規則（2027-04-01 未施行版） | 417M60000008167 | 417M60000008167_20270401_508M60000008094 | https://laws.e-gov.go.jp/law/417M60000008167?asof=2027-04-01 | 2026-11-02 | honnin-kakunin-houhou |
@@ -37,7 +37,7 @@ PDF は第三者の著作物のためリポジトリに含めません。`refres
 | L9 | 公的個人認証法施行規則（現行） | 415M60000008120 | 415M60000008120_20260614_508M60004008011 | https://laws.e-gov.go.jp/law/415M60000008120 | 2026-11-24 | honnin-kakunin-houhou, platform-jigyousha, kihon-4-jouhou-doui, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |
 
 L5（犯収法 本法）は `hourei-eKYC.md` に条文抜粋・取得リビジョンを持たないため `refresh.sh` の自動突合対象外（L1〜L3, L3b, L4, L6〜L9 は `refresh.sh` で自動突合）。
-`sources-refresh` の際に必要に応じ `https://laws.e-gov.go.jp/api/2/law_revisions/419AC0000000022` を確認する（2026-11-27 確認時点で現行施行リビジョンは `419AC0000000022_20260812_508AC0000000064` であり、e-Gov 上の未施行改正 4 件〔2027-04-01 / 2027-06-09 令和8年法律第34号 / 2027-07-22 / 2027-10-01〕はいずれも第4条・第6条・第7条の本人確認・確認記録規定を改正しない）。
+`sources-refresh` の際に必要に応じ `https://laws.e-gov.go.jp/api/2/law_revisions/419AC0000000022` を確認する（2026-11-27 確認時点で現行施行リビジョンは `419AC0000000022_20260812_508AC0000000064` であり、e-Gov 上の未施行改正 4 件〔2027-04-01 / 2027-06-09 令和8年法律第34号 / 2027-07-22 / 2027-10-01〕はいずれも第4条・第6条・第7条の本人確認・確認記録規定を改正しない）。なお L8（携帯法 本法 `417AC1000000031`）は 2027-05-28 施行の未施行改正 1 件（`417AC1000000031_20270528_508AC0000000025`）があり、「携帯音声通信事業者」→「携帯通信事業者」等の用語改正を含むが第4条第2項の 3 年保存は維持される（2026-12-01 e-Gov API v2 確認）。
 
 ## PDF 資料
 
@@ -52,7 +52,7 @@ L5（犯収法 本法）は `hourei-eKYC.md` に条文抜粋・取得リビジ�
 | 02 | デジタル社会の実現に向けた重点計画　工程表 | pdfs/02_priority-plan-roadmap-digital-society.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/019e531c/20220607_policies_priority_outline_07.pdf | 2026-09-07 | a86cf6e238193e98e4ddfffac753a66c6783248dc4f6dadb95292a76dc3e4a05 | （未使用） |
 | 03 | 公開鍵暗号方式 | pdfs/03_public-key-cryptography.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/7c53ec45/20230310_private-businessjpki-introduction_outline_01.pdf | 2026-09-07 | b2820806bd566d6eb87705d82ec4c83b55e5dbf7b2020c8dcbbec85e08ce5604 | jpki-overview |
 | 04 | 民間事業者における公的個人認証サービスの活用（プラットフォーム事業者制度） | pdfs/04_jpki-platform-operator-system.pdf | https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/348cf54f-0c15-4b98-bb43-3171f7c092f7/0568b799/20241119_news_mynumber_outline_03.pdf | 2026-09-07 | e00cdaa38315752c30a3d09888d7f389bba417d67ca2e968cd15e0ce0f8eae6b | jpki-overview, platform-jigyousha, jlis-yukousei-kakunin |
-| 05 | 公的個人認証サービス利用のための民間事業者向けガイドライン（第1.8版） | pdfs/05_private-sector-guidelines-v1.8.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/e550d3de/20260413_policies_mynumber_private-business_outline_01.pdf | 2026-09-07 | 1f7a6c58ebe167c92b6bb5cce0988db23dda618ba86ea758491b084530d93039 | honnin-kakunin-houhou, kihon-4-jouhou-doui, doui-jouhou-kanri, jpki-overview, platform-jigyousha, jlis-yukousei-kakunin |
+| 05 | 公的個人認証サービス利用のための民間事業者向けガイドライン（第1.8版） | pdfs/05_private-sector-guidelines-v1.8.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/e550d3de/20260413_policies_mynumber_private-business_outline_01.pdf | 2026-09-07 | 1f7a6c58ebe167c92b6bb5cce0988db23dda618ba86ea758491b084530d93039 | honnin-kakunin-houhou, kihon-4-jouhou-doui, doui-jouhou-kanri, jpki-overview, platform-jigyousha, jlis-yukousei-kakunin, signature-verification |
 | 06 | 電子証明書が失効する場合とその対応 | pdfs/06_certificate-expiry-what-to-do.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/6e4fa365/20221219_private-businessjpki-introduction_outline_01.pdf | 2026-09-07 | 921e5b82ffc9022f4fa7e3e1ada16a19471c1ddfae2718e817c32ed82515bf7f | jlis-yukousei-kakunin, pin-lock-handling |
 | 07 | 電子証明書の種類 | pdfs/07_types-of-electronic-certificate.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/e376536f/20221219_private-businessjpki-introduction_outline_02.pdf | 2026-09-07 | ac31e4968f06127bf23979a9c0efb18ebabd169373a7ebd1fe259f155728e3d3 | mynumber-card-ic, signature-verification |
 | 08 | 公的個人認証サービスを利用した最新の利用者情報（4情報）提供サービス | pdfs/08_latest-information-4-types.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/3f10dd8b-8c2a-4585-9cdc-674ad2112731/dad77a76/20230516_policies_mynumber_private-business_outline_02.pdf | 2026-09-07 | e762edadd1f8b65ae147dce0202de39ee6400dac4ad76c12f7e125dad24a8696 | kihon-4-jouhou-doui |

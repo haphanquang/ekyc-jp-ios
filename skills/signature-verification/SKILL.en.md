@@ -47,7 +47,7 @@ For `{ signature, certificate: User Authentication Digital Certificate (DER) }` 
 - **Merely verifying the signature with the public key in the certificate proves nothing.** An attacker could create a self-signed certificate containing the victim's issuance number (which is not secret) and sign the nonce with their own key. **Skipping chain verification (Step 3) results in account takeover.**
 - `keyUsage` is `digitalSignature` (not `nonRepudiation`. Exact values finalized in profile specification = `Unverified Items`). **The `certificatePolicies` extension PolicyIdentifier OID must also match the policy OID defined for User Authentication Digital Certificates in the JPKI Profile Specification / User Authentication CA CP/CPS rather than the signing OID series (`1.2.392.200149.8.5.1.1`), and `extendedKeyUsage` must not contain unexpected purposes (`id-kp-serverAuth`, `id-kp-codeSigning`, `id-kp-OCSPSigning`, etc.)** (exact values to be confirmed in primary specs = `Unverified Items`; do not reuse the signing OID check). Immediately reject any certificate with unrecognized critical extensions.
 - **The signed payload is the server-issued session challenge/nonce.** For `jpki-ap-riyousha` (user authentication), the signed payload is the server-issued session challenge/nonce (in standard RSA-2048/SHA-256, its SHA-256 `DigestInfo`; whether raw nonce signing or DigestInfo wrapping applies per contracted PF/card specification must align with `Unverified Items` in `jpki-ap-riyousha`) rather than a WYSIWYS document body + nonce as in `jpki-ap-shomei`.
-- There is no Step 5 (4 attributes matching) (User Authentication Digital Certificates do not contain basic 4 information). Instead, check for a match with the **pair of (issuer DER, issuance number)** saved in the account (see "Identification by Issuance Number" in `jpki-ap-riyousha`).
+- There is no Step 5 (4 attributes matching) (User Authentication Digital Certificates do not contain basic 4 information). Instead, for a named user-authentication verifier, etc., check for a match with the **pair of (issuer DER, issuance number)** saved in the account (see "Identification by Issuance Number" in `jpki-ap-riyousha`). However, per `platform-jigyousha` [PDF 05 §4(2)ア(ｴ), §6(2)ア], an SP operator relying on the deemed-verifier provision under Article 29 of the Ordinance for Enforcement of the Public Personal Authentication Act is prohibited from acquiring or retaining issuance numbers, so `(issuer DER, issuance number)` binding must be completed on the PF operator side with the SP operator matching only via an opaque user/verification ID.
 - Validity confirmation (`jlis-yukousei-kakunin`) is performed every time they log in.
 
 ## Absorbing Notation Variations
@@ -117,7 +117,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)". §5 Authentication mechanism, validity confirmation method, types of digital certificates, feature expansion. Retrieved 2026-09-08)
 - <https://www.jpki.go.jp/ca/ca_rules4.html> (Information regarding the operation of the User Authentication CA. Self-signed certificates: Gen 1 2015–2025 [expired/excluded], Gen 2 2019–2029, Gen 3 2023–2033; CP/CPS operational rules. Retrieved 2026-10-29)
 
-## Last Verified: 2026-11-28
+## Last Verified: 2026-12-01
 
 ## Unverified Items
 
