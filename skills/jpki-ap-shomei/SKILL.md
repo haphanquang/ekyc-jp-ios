@@ -33,14 +33,14 @@ description: マイナンバーカードの署名用電子証明書 読み取り
 
 ## 署名生成の手順
 
-1 セッション内で下記を順に送る。各ステップの応答 SW が `90 00` でなければ中断する。
+1 セッション内で下記を順に送る。各ステップの応答 SW が期待する正常値（原則 `90 00`、READ BINARY の終端は `62 82` 等）でなければ中断する。
 
 - [ ] **1. JPKI-AP を SELECT** — `00 A4 04 0C 0A D3 92 F0 00 26 01 00 00 00 01`（AID は tex2e・moritamori・kopaneet の 3 ソースで一致）。`6A 82` なら AID / `Info.plist` の `select-identifiers` を見直す。
 - [ ] **2. 署名用 暗証番号の EF を SELECT** — `00 A4 02 0C 02 00 1B`（EF-ID は tex2e）。
 - [ ] **3. 暗証番号を VERIFY** — `00 20 00 80` + 暗証番号の ASCII バイト列（keyref P2=`80` は 3 ソース一致）。6〜16 桁の英大文字・数字（桁数は zenn.dev/trustdock・tex2e で一致）。応答 SW を確認する:
   - `90 00`: 照合成功。
   - `63 CX`: 不一致。下位ニブル `X` が残り試行回数（ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認`）。**自動リトライしない。** 残回数の提示・ロック手前の警告・ロック時の解錠導線は `pin-lock-handling` に委譲する。
-  - `69 83`: ロック済み。`pin-lock-handling` 参照。
+  - `69 83` / `69 84` / `63 C0`: ロック済み／使用不可。`pin-lock-handling` 参照。
 - [ ] **4. 署名用秘密鍵の EF を SELECT** — `00 A4 02 0C 02 00 1A`（EF-ID は tex2e。MSE / Manage Security Environment は tex2e の手順には無い。`未確認`）。
 - [ ] **5. COMPUTE DIGITAL SIGNATURE** — `80 2A 00 80` + アプリが to-be-signed から計算した SHA-256 ハッシュ（「前提」の 3）で作った DigestInfo（DER）。tex2e の実装例では SHA-256 の DigestInfo プレフィックス（RFC 8017 準拠）`30 31 30 0D 06 09 60 86 48 01 65 03 04 02 01 05 00 04 20` に 32 バイトのハッシュを連結し、Lc=`33`（0x33 = 51 = プレフィックス 19 + ハッシュ 32）で送る（`入力を DigestInfo とする点は tex2e 1 ソースのみ・要検証`）。応答データが RSA-2048 の署名値（256 バイト・要検証）、末尾 SW が `90 00`。
 
@@ -127,7 +127,7 @@ READ BINARY で 256 バイト超を読む際のマイナンバーカードの正
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— NFC Type-B、ISO 7816 APDU、署名用 暗証番号 6〜16 英数字・失敗 5 回でロック。取得日 2026-09-08）
 - <https://www.jpki.go.jp/procedure/password.html>（J-LIS「公的個人認証サービス ポータルサイト」— 署名用電子証明書のパスワード（6〜16桁の英数字）は 5 回連続で間違えるとロック。取得日 2026-09-08）
 
-## 最終確認日: 2026-09-11
+## 最終確認日: 2026-12-02
 
 ## 未確認事項
 

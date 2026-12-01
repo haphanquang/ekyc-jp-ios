@@ -39,7 +39,7 @@ plausible guess. When a value is not confirmed, the skill says so.
 | Plugin | `ekyc-jp` v0.1.0 · 19 skills · knowledge and procedure only |
 | Skill language | Japanese (`SKILL.md`). Each skill also has a `SKILL.en.md` English reference translation, which Claude Code does not load |
 | Quality checks | `claude plugin validate` passes · 115 `claude plugin eval` triggering cases |
-| Last reviewed | 2026-12-01 |
+| Last reviewed | 2026-12-02 |
 | License | [MIT](LICENSE) (third-party documents excluded, see [License](#license)) |
 
 ## Key terms in 30 seconds
@@ -174,7 +174,7 @@ The plugin recommends:
 - **Primary:** the JPKI signing method (card read + digital signature). Your business must meet the
   signature-verifier requirement.
 - **Fallback:** IC read (four basic attributes + on-chip face photo) plus a liveness selfie.
-- **Wallet:** the smartphone-resident My Number Card, once it is available on iOS.
+- **Wallet:** the smartphone-resident My Number Card (AML Act Method Ru / New To from 2027-04-01; supported on iPhone—check Digital Agency's official page for Android availability. Implementation requires a certified program under Article 18-3, etc. of the My Number Use Act).
 
 | Change | Effective |
 |---|---|

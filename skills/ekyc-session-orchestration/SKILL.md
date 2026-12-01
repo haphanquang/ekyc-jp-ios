@@ -68,7 +68,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - **タイムスタンプ／有効期限チェック。** セッション作成時刻・nonce 発行時刻を記録し、各遷移で全体 TTL / nonce TTL を検査する。クロックはサーバー基準。
 - **アプリインスタンス束縛（App Attest / Play Integrity API）を既定にする**（上記「端末バインディング」）。転送された署名 blob ＋ token を非正規アプリから持ち込む経路は、challenge ＝ nonce のアテステーション検証で塞ぐ。
 - **中継（リレー）攻撃の残余リスク。** 攻撃者が**実物のカードと正しい PIN を制御**して被害者の手続きに割り込むケースは、nonce の単回性・App Attest だけでは防げない（正規アプリ・正規端末で攻撃者自身が操作している）。この残余リスクは、JPKI ＋ 容貌（ヘ方式）による顔の突合や、繰り返しの当人認証（`jpki-ap-riyousha`）、および WYSIWYS な本文（上記）で低減する設計にする。方法の選定と号記号は `honnin-kakunin-houhou` を参照（ここで再導出しない）。
-- **クロスアーティファクト／二証明書バインディング（混在・すり替え防止）**: 1 つの eKYC セッション内で提出されるすべての証跡（セルフィー画像・PAD 結果、`kenmen-jikou-kakunin-ap` の IC 顔写真、`kenmen-nyuryoku-hojo-ap` の基本4情報、JPKI 署名用証明書・署名値、および登録時の利用者証明用証明書・署名値）は、サーバー側で同一の `session_id` および `(user_id / applicant_id, operation_type, app_instance_id)` に厳密に紐付けて保存し、各リクエストの正準ペイロードハッシュ（例: `SHA256(artifact || nonce || session_id)`）を App Attest の `clientDataHash` / Play Integrity の `requestHash` にコミットさせる。`completed` へ進む前に、同一セッション内の各証跡間（IC 基本4情報・JPKI 証明書・申込入力、および IC 顔写真・セルフィー等）をサーバー側で相互突合する。特に `jpki-ap-riyousha` のアカウント登録（`(issuer DER, 発行番号)` の紐付け）では、**1 回の原子的 `signed` リクエスト**で署名用（WYSIWYS な `本文 + nonce`）と利用者証明用（`nonce` チャレンジ）の**両方の署名と証明書を提出**して単回 nonce を 1 回だけ原子的消費（CAS）するか、リクエストを分ける場合は同一 `session_id` に束縛した個別の単回 nonce をそれぞれ発行・消費し、同一 `session_id`・`user_id` に対して**両方の署名検証が成功したときのみ**登録を確定する。
+- **クロスアーティファクト／二証明書バインディング（混在・すり替え防止）**: 1 つの eKYC セッション内で提出されるすべての証跡（セルフィー画像・PAD 結果、`kenmen-jikou-kakunin-ap` の IC 顔写真、`kenmen-nyuryoku-hojo-ap` の基本4情報、JPKI 署名用証明書・署名値、および登録時の利用者証明用証明書・署名値）は、サーバー側で同一の `session_id` および `(user_id / applicant_id, operation_type, app_instance_id)` に厳密に紐付けて保存し、各リクエストの正準ペイロードハッシュ（例: `SHA256(artifact || nonce || session_id)`）を App Attest の `clientDataHash` / Play Integrity の `requestHash` にコミットさせる。`completed` へ進む前に、同一セッション内の各証跡間（IC 基本4情報・JPKI 証明書・申込入力、および IC 顔写真・セルフィー等）をサーバー側で相互突合する。特に `jpki-ap-riyousha` のアカウント登録（`(issuer DER, 発行番号)` の紐付け）では、**1 回の原子的 `signed` リクエスト**で署名用（WYSIWYS な `本文 + nonce`）と利用者証明用（`nonce` チャレンジ）の**両方の署名と証明書を提出**してドメイン分離されたペイロードにまたがり単回 nonce を 1 回だけ原子的消費（CAS）するか、リクエストを分ける場合は同一 `session_id` に束縛した個別の単回 nonce をそれぞれ発行・消費し、同一 `session_id`・`user_id` に対して**両方の署名検証が成功したときのみ**登録を確定する。
 - セッション token・nonce・署名対象データはすべてサーバー保持。アプリが自己申告した状態（「liveness は端末で確認済み」等）を信用して遷移しない。
 
 ## 冪等性
@@ -109,7 +109,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 
 - ログは後から編集・削除できない設計にする（追記のみ、ハッシュチェーン／WORM ストレージ等。具体手段は運用要件で決める）。
 - 監査ログは犯収法の確認記録・確認方法の証跡につながる。**保存期間（確認記録は契約終了日等から 7 年）は `honnin-kakunin-houhou` の「確認記録の作成・保存」、方法の号記号は `honnin-kakunin-houhou` / `references/method-map.md` を参照し、このスキルで断定しない。**
-- 監査ログに基本4情報の生値・暗証番号・秘密鍵・証明書 DER を残さない（突合に必要な範囲を超えて保持しない。`signature-verification` / `jlis-yukousei-kakunin` の「保存しない」項目と一致させる）。
+- 監査ログに基本4情報の生値・個人番号（マイナンバー）・暗証番号・秘密鍵・証明書 DER を残さない（突合に必要な範囲を超えて保持しない。`signature-verification` / `jlis-yukousei-kakunin` / `doui-jouhou-kanri` の「保存しない」項目と一致させる）。
 
 ## 出典
 
@@ -125,13 +125,14 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」§5 認証の仕組み、チャレンジレスポンス、有効性確認の方式。取得日 2026-09-08、HTTP 200）
 - <https://developer.apple.com/documentation/devicecheck/dcappattestservice>（Apple「DCAppAttestService」— App Attest の `generateKey()` / `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`。取得日 2026-09-08、HTTP 200）
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
+- <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-11-27
+## 最終確認日: 2026-12-02
 
 ## 未確認事項
 
 - **全体 TTL・nonce TTL の具体値。** IC 読取・容貌撮影・通信の現実的所要時間と離脱率のトレードオフで決める設計判断。一次的な推奨値の出典は持っていない。
-- **App Attest の組み込み詳細。** クラス名（`DCAppAttestService`）と、challenge をアプリが `clientDataHash` に含めて assertion を作りサーバーが検証する流れまでは Apple ドキュメントで確認済み。attestation object / authenticator data の各フィールド検証、カウンタの許容差、キー失効時の再登録フロー、Apple のルート証明書のピン留めは Apple の一次ドキュメントで実装前に確認すること。本スキルは「challenge ＝ セッション nonce」を推奨するが、Apple 側の challenge の長さ・形式の制約に nonce が収まるかは実装時に確認する。
+- **App Attest / Play Integrity API の組み込み詳細。** iOS はクラス名（`DCAppAttestService`）と challenge を `clientDataHash` に含めて assertion を作りサーバーが検証する流れ、Android は `Play Integrity API` による `requestHash` 紐付けと `deviceIntegrity` / `appIntegrity` 判定の概要まで各社公式ドキュメントで確認済み。attestation object / authenticator data の各フィールド検証、カウンタ許容差、キー失効時の再登録フロー、Apple ルート証明書ピン留め、ならびに Google Play Integrity トークンの復号・サーバー検証 API・判定基準（`MEETS_STRONG_INTEGRITY` 等の適用要件や非対応端末フォールバック）は各社の一次ドキュメントで実装前に確認すること。本スキルは「challenge ＝ セッション nonce」を推奨するが、各プラットフォームの challenge / `requestHash` の長さ・形式の制約に収まるかは実装時に確認する。
 - **署名対象データの受け渡し形式**（サーバーが生 nonce を渡すのか SHA-256 ハッシュか、DigestInfo でのラップの要否、ハッシュ長）。`jpki-ap-shomei` / `jpki-ap-riyousha` / `signature-verification` の `未確認事項` と共通。サーバー実装をアプリ側スキルと整合させること。
 - **監査ログの改ざん困難性の実装手段**（ハッシュチェーン、WORM ストレージ、外部タイムスタンプ等）。犯収法の確認記録としての保存期間（7 年）・方法の号記号は `honnin-kakunin-houhou`（「確認記録の作成・保存」）で確認する。
 - **中継（リレー）攻撃の残余リスクへの具体的対策の十分性。** 実物カード ＋ 正しい PIN を握る攻撃者に対して、容貌の突合や繰り返し当人認証がどこまで有効かは運用・脅威モデル依存。一次的な評価基準は持っていない。

@@ -52,7 +52,7 @@ Make each step a todo when executing (`refresh.sh` runs 4 stages in one pass: `1
    of the Act on Prevention of Transfer of Criminal Proceeds, Article 3 of the Ordinance for Enforcement
    of the Mobile Phone Act, Article 4 of the Mobile Phone Fraud Prevention Act, Article 17 of the Public
    Personal Authentication Act, Articles 29 and 35-2 of its Enforcement Ordinance, Article 15, Paragraph 3
-   of the Ordinance for Enforcement of the Secondhand Articles Dealer Act, and Articles 15 & 16 of the
+   of the Ordinance for Enforcement of the Secondhand Articles Dealer Act, and Articles 15, 16, and 18 of the
    Secondhand Articles Dealer Act), update the excerpts and revision IDs in `hourei-eKYC.md`, and then
    have a human match the method designations and application dates in `references/method-map.md` and
    `skills/honnin-kakunin-houhou/SKILL.md`. Since the 2027-04-01 version may be amended again before
@@ -94,7 +94,7 @@ The script prints its messages in Japanese. The first column shows them verbatim
 - Public Personal Authentication Service (For private businesses): https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction (Verified 2026-09-08)
 - e-Gov Law Search API v2: https://laws.e-gov.go.jp/api/2/law_data/ (Destination for matching revision IDs. Verified 2026-09-10)
 
-## Last Verified: 2026-11-25
+## Last Verified: 2026-12-02
 
 ## Unverified Items
 

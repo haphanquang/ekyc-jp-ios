@@ -57,7 +57,7 @@ The individual number (My Number) is **Specific Personal Information**. Stricter
 
 ## Reading Procedure
 
-Send sequentially within 1 session. Interrupt if any response SW is not `90 00`. **The AID, EF identifier, and unlock keyref of the Card Surface Verification AP have not been confirmed in public sources, and the following are all `unverified`.** Follow the confidence table in `references/apdu-cheatsheet.md` and implement after replacing with confirmed values.
+Send sequentially within 1 session. Interrupt if any response SW is not the expected success status (principally `90 00`, or `62 82` at EOF for READ BINARY, etc.). **The AID, EF identifier, and unlock keyref of the Card Surface Verification AP have not been confirmed in public sources, and the following are all `unverified`.** Follow the confidence table in `references/apdu-cheatsheet.md` and implement after replacing with confirmed values.
 
 - [ ] **1. SELECT Card Surface Verification AP** — `00 A4 04 0C <Lc> <AID>` (CLA INS P1 P2 are common with other APs. **AID is `unverified`, technical candidates: `D3 92 10 00 31 00 01 01 04 01` / `D3 92 10 00 31 00 01 01 01 01` / `D3 92 10 00 31 00 01 01 01 00`**). If `6A 82`, review AID / `select-identifiers` in `Info.plist`.
 - [ ] **2. SELECT EF of unlock information** — `00 A4 02 0C 02 <ef-hi ef-lo>` (**EF identifier is `unverified`**).
@@ -65,7 +65,7 @@ Send sequentially within 1 session. Interrupt if any response SW is not `90 00`.
   - Front only: 14 digits printed on the card surface (DOB 6 + expiry 4 + security code 4).
   - Front + Back (individual number): 12-digit My Number.
   - **P2 (keyref), Lc, formatting, and separators are `unverified`.**
-  - SW: `90 00` Success / `63 CX` Mismatch, `X` attempts remaining (ISO/IEC 7816-4 standard values. Primary sources specific to My Number Card are `unverified`) / `69 83` Locked. Inquiry Number B (14 digits) locks after 10 consecutive failures (verified). Count for Inquiry Number A (12 digits) is `unverified`.
+  - SW: `90 00` Success / `63 CX` Mismatch, `X` attempts remaining (ISO/IEC 7816-4 standard values. Primary sources specific to My Number Card are `unverified`) / `69 83`, `69 84`, `63 C0` Locked / unusable. Inquiry Number B (14 digits) locks after 10 consecutive failures (verified). Count for Inquiry Number A (12 digits) is `unverified`.
   - **Do not auto-retry.** Delegate presentation of remaining attempts and pre-lock warnings to `pin-lock-handling`.
 - [ ] **4. SELECT target data EF → READ BINARY** — The EF identifiers for the front image / face photo / back image / individual number are all `unverified`. Read using the segmented READ (loop incrementing offset) from `ios-corenfc-apdu`.
 - [ ] **5. Parse TLV based on confirmed specification** — `qiita.com/ribig` (1 source only, needs verification) reports that under the outer `FF 20 82 <length 2B>`, tags such as `DF 21` (header) / `DF 22` (DOB) / `DF 23` (sex) / `DF 24` (public key) / `DF 27` (face photo) are arranged. The face photo record is JPEG2000 (the blog writes around start `00 00 0C 6A 50 20 20` / end `FF D9`; note that under ISO/IEC 15444-1 the JP2 Signature Box starts with a 4-byte length `00 00 00 0C` + `6A 50 20 20`, so the first `00` byte is omitted in the blog snippet). **Tags, lengths, total length, and termination conditions are `unverified`. Do not parse by guessing.**
@@ -120,7 +120,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://qiita.com/ribig/items/3814cf7f095854ce0e61> ("Reading face photo data from My Number Card #APDU" — SELECT Card Surface AP, READ data EF after verification, outer `FF 20 82` TLV, `DF 27` is the face photo, face photo is JPEG2000 (blog writes around start `00 00 0C 6A 50 20 20` / end `FF D9`; ISO/IEC 15444-1 JP2 Signature Box is `00 00 00 0C 6A 50 20 20`, monochrome display). Personal blog, 1 source only, needs verification. Retrieved 2026-09-08)
 - <https://www.ppc.go.jp/legal/policy/my_number_guideline_jigyosha/> (Personal Information Protection Commission "Guidelines for the Proper Handling of Specific Personal Information (For Business Operators)" — Administrative work that can use the individual number is exhaustively listed in the Number Use Act, use outside the purpose is prohibited even with user consent, Specific Personal Information no longer needed must be promptly deleted/discarded by irrecoverable means, security control measures, supervision of employees, supervision of contractors. Retrieved 2026-09-08)
 
-## Last Verified: 2026-12-01
+## Last Verified: 2026-12-02
 
 ## Unverified Items
 

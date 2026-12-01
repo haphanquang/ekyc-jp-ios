@@ -36,7 +36,7 @@ There are two methods for referring to revocation information: "CRL provision me
 | Update Frequency | Updated daily (**about once a day, exact time unverified**) | Updated every 15 minutes |
 | Immediacy | Time lag of up to about 1 day due to periodic updates | Close to real-time |
 | Offline | Offline verification possible on PF operator side | Communication to responder required |
-| Fees | 20 yen/case for signing, 2 yen/case for user-authentication (Free for the time being from Jan 2023. Details in `jpki-overview`) | Same as left (Difference by method in `jpki-overview`) |
+| Fees | 20 yen/case for signing, 2 yen/case for user-authentication (Free for the time being from Jan 2023; CRL is permanently free and OCSP is free until 2027-03-31 per Guidelines v1.8 Ch. 4(3)イ. Details in `platform-jigyousha` / `jpki-overview`) | Same as left (Difference by method in `platform-jigyousha` / `jpki-overview`) |
 
 - For eKYC (like opening an account), you want to check the **latest status at the time of application**, so the highly real-time **OCSP responder method is often suitable**. If using the CRL method, record the `thisUpdate` / `nextUpdate` of the referenced CRL (or the reference time provided by the PF operator) and the acquisition time in the audit log, to be able to explain the time lag.
 - **In the CRL method, if `thisUpdate` is in the future, `nextUpdate` is before the current time (expired CRL), or `nextUpdate` is omitted (permitted by RFC 5280 syntax; do not cache indefinitely—treat as fail-closed when exceeding a bounded freshness window from `thisUpdate`), treat as fail closed (RFC 5280).** (Apply these CRL parsing and freshness checks strictly on the PF operator / self-certified signature verifier side—or when the PF API exposes CRL metadata—without directly querying J-LIS in violation of Rule 1). Except for allowable clock skew (around 1–2 minutes, strictly at most 5 minutes), never interpret absence from an out-of-validity or stale revocation list as "valid". Keep server time synchronized accurately via NTP. If the PF operator specifies a reference time, evaluate based on that.
@@ -87,7 +87,7 @@ As **evidence of validity verification** for record preservation under the Act o
 - Reference ID / Response ID of the PF operator
 - Query date and time (with timezone)
 - Verification method (CRL provision method / OCSP responder method). If CRL method, the reference time of the consulted CRL (e.g., `thisUpdate` / `nextUpdate`)
-- CA generation and serial number pair (**`(issuer DER, issuance number)`**) of the target electronic certificate
+- CA generation and serial number pair (**`(issuer DER, issuance number)`** — prohibited for Art. 29 deemed SP operators; see note below) of the target electronic certificate
 - eKYC session ID, corresponding result ID of signature verification (`signature-verification`)
 
 **Do Not Save:**
@@ -114,7 +114,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 
 (Note) Revocation reasons and reason codes are consolidated in PDF 06 which summarizes the primary descriptions. See `platform-jigyousha` for operator lists and implementation examples.
 
-## Last Verified: 2026-12-01
+## Last Verified: 2026-12-02
 
 ## Unverified Items
 

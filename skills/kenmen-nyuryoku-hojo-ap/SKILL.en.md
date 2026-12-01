@@ -37,14 +37,14 @@ Total of 14 digits. Send these 14 digits as unlocking information to VERIFY (PDF
 
 ## Reading Procedure
 
-Send the following sequentially within a single session. Abort if the response SW for any step is not `90 00`. The APDU is based on recorded values in `references/apdu-cheatsheet.md` and tex2e's implementation example (`(Requires verification)`).
+Send the following sequentially within a single session. Abort if the response SW for any step is not the expected success status (principally `90 00`, or `62 82` at EOF for READ BINARY, etc.). The APDU is based on recorded values in `references/apdu-cheatsheet.md` and tex2e's implementation example (`(Requires verification)`).
 
 - [ ] **1. SELECT the card-face input-assist application** — `00 A4 04 0C 0A D3 92 10 00 31 00 01 01 04 08` (AID matches across 2 sources: kopaneet and tex2e. `Unverified` in J-LIS primary materials). If `6A 82`, review the AID / `select-identifiers` in `Info.plist`.
 - [ ] **2. SELECT the EF for the card-face input-assist PIN** — `00 A4 02 0C 02 00 11` (EF-ID `00 11` is the 4-digit PIN EF from 2 sources: tex2e and kopaneet. `(Requires verification)`. The target EF for 14-digit `.shogoB` is `Unverified`).
 - [ ] **3. VERIFY the unlocking information** — `00 20 00 80` + ASCII byte array of the unlocking information.
   - tex2e's example is a 4-digit PIN: `00 20 00 80 04 31 32 33 34` (`1234`. keyref P2=`80`).
   - **In the He-method, instead of a 4-digit PIN, you send the 14 digits written on the card face (date of birth 6 + expiration year 4 + security code 4)** (PDF 33 p11). The P2, Lc, target EF, and formatting for this case are `Unverified`.
-  - SW: `90 00` success / `63 CX` mismatch, `X` attempts remaining (ISO/IEC 7816-4 standard value. Primary source for My Number Card specifics is `Unverified`) / `69 83` locked.
+  - SW: `90 00` success / `63 CX` mismatch, `X` attempts remaining (ISO/IEC 7816-4 standard value. Primary source for My Number Card specifics is `Unverified`) / `69 83`, `69 84`, `63 C0` locked / unusable.
   - **Do not auto-retry.** Delegate presenting the remaining count, warning before lock, and unlocking flow to `pin-lock-handling`.
 - [ ] **4. SELECT the EF for the basic 4 information file** — `00 A4 02 0C 02 00 02` (EF-ID is from 2 sources: tex2e and kopaneet. `(Requires verification)`).
 - [ ] **5. READ BINARY the data length** — In tex2e's example, it reads only the length byte at the 3rd byte (offset `00 02`) with `00 B0 00 02 01` (`(Only 1 source, requires verification: tex2e)`). However, cards issued around 2023+ prepend 2 extra bytes before `FF 20`, so do not assume offset 2 is the length byte (`readKihon4` below reads 256 bytes from offset 0 in a single call).
@@ -118,7 +118,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://tex2e.github.io/blog/protocol/jpki-mynumbercard-with-apdu> ("Creating signature data with My Number Card and APDU" — Card-face input-assist AP DF Name `D3 92 10 00 31 00 01 01 04 08`, SELECT `00 A4 04 0C` / `00 A4 02 0C`, card-face input-assist PIN EF `00 11`, 4 basic attributes EF `00 02`, VERIFY `00 20 00 80 04 31 32 33 34`, READ BINARY `00 B0 00 02 01` → `00 B0 00 00 71`, TLV `FF 20` / `DF 21` to `DF 25`, Sex `31`/`32`/`33`, Name/Address are UTF-8, prefix 2-byte correction for cards issued around 2023. Retrieved on 2026-09-08)
 - <https://zenn.dev/kopaneet/articles/1ee74f87eb31d3> ("Acquiring 4 basic attributes from My Number Card" — Card-face input-assist AP AID `D3 92 10 00 31 00 01 01 04 08`, EF-IDs (4 basic attributes `00 02` / Individual Number `00 01` / Input-assist PIN `00 11`), order of SELECT/VERIFY/READ BINARY, body length is at the 3rd byte, max 112 bytes, UTF-8, locks after 3 consecutive failures. Retrieved on 2026-09-08)
 
-## Last Verified: 2026-11-28
+## Last Verified: 2026-12-02
 
 ## Unverified Items
 

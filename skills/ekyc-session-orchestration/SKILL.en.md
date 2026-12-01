@@ -109,7 +109,7 @@ Leave at minimum the following in each entry:
 
 - Design logs so they cannot be edited/deleted later (append-only, hash chains / WORM storage, etc. Specific means are determined by operational requirements).
 - Audit logs connect to verification records and evidence of verification methods under the Act on Prevention of Transfer of Criminal Proceeds. **The retention period (verification records: 7 years from contract end date, etc.) is in "Creation and Preservation of Verification Records" of `honnin-kakunin-houhou`, and method designations are in `honnin-kakunin-houhou` / `references/method-map.md`; they are not asserted in this skill.**
-- Do not leave raw values of four basic attributes, PINs, private keys, or certificate DERs in the audit log (do not hold beyond what is necessary for matching. Match with the "Do Not Save" items in `signature-verification` / `jlis-yukousei-kakunin`).
+- Do not leave raw values of four basic attributes, My Number, PINs, private keys, or certificate DERs in the audit log (do not hold beyond what is necessary for matching. Match with the "Do Not Save" items in `signature-verification` / `jlis-yukousei-kakunin` / `doui-jouhou-kanri`).
 
 ## References
 
@@ -125,13 +125,14 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)" §5 Authentication mechanism, challenge-response, validity verification methods. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.apple.com/documentation/devicecheck/dcappattestservice> (Apple "DCAppAttestService" — App Attest's `generateKey()` / `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server> (Apple "Validating apps that connect to your server" — Verification of server-issued challenge, verification of assertion counter. Retrieved 2026-09-08, HTTP 200)
+- <https://developer.android.com/google/play/integrity/overview> (Google "Play Integrity API" — Android device integrity and app tampering verification, request binding via `requestHash`, `MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` verdicts. Retrieved 2026-12-02, HTTP 200)
 
-## Last Verified: 2026-11-27
+## Last Verified: 2026-12-02
 
 ## Unverified Items
 
 - **Specific values for Overall TTL and Nonce TTL.** Design decisions made based on trade-offs between realistic required times for IC read/facial capture/communication and drop-off rates. Primary recommended values are not held.
-- **Details of App Attest integration.** Confirmed via Apple docs up to the class name (`DCAppAttestService`) and the flow where the app includes the challenge in `clientDataHash` to make an assertion which the server verifies. Validation of attestation object / authenticator data fields, counter tolerances, re-registration flows on key revocation, and Apple root certificate pinning must be confirmed via Apple primary docs before implementation. This skill recommends "challenge = session nonce", but whether the nonce fits Apple's length/format constraints for the challenge must be verified during implementation.
+- **Details of App Attest / Play Integrity API integration.** Confirmed via primary vendor docs up to the iOS class name (`DCAppAttestService`) and `clientDataHash` assertion flow, and the Android `Play Integrity API` `requestHash` binding and `deviceIntegrity` / `appIntegrity` verdict overview. Validation of attestation object / authenticator data fields, counter tolerances, re-registration flows on key revocation, Apple root certificate pinning, and Google Play Integrity token decryption / server verification API / verdict standards (such as `MEETS_STRONG_INTEGRITY` requirements and unsupported-device fallbacks) must be confirmed via each vendor's primary docs before implementation. This skill recommends "challenge = session nonce", but whether it fits each platform's length/format constraints for challenge / `requestHash` must be verified during implementation.
 - **Format for passing to-be-signed data** (whether the server passes raw nonces, SHA-256 hashes, necessity of DigestInfo wrapping, hash length). Common with `Unverified Items` in `jpki-ap-shomei` / `jpki-ap-riyousha` / `signature-verification`. Align the server implementation with the app-side skills.
 - **Implementation means for audit log tamper-resistance** (hash chains, WORM storage, external timestamps, etc.). Confirm the retention period as a verification record under the Act on Prevention of Transfer of Criminal Proceeds (7 years) and the method designation in `honnin-kakunin-houhou` ("Creation and Preservation of Verification Records").
 - **Sufficiency of concrete countermeasures against the residual risk of relay attacks.** How effective facial matching or repeated personal authentication is against an attacker holding the physical card + correct PIN depends on operations and threat models. No primary evaluation criteria are held.

@@ -49,6 +49,7 @@ Consent information is saved and managed by building an in-house database, etc. 
 - [ ] **The raw electronic signature after consent registration** is not retained (for the purpose of the consent service). The signature is used to show the person's intent, and once provided to the Agency via the SP and PF operators, leave only the evidence needed for verification results and auditing (success/failure of signature verification, timestamps, identifiers). Do not leave raw values, private keys, or PINs (align with "Do Not Save" items in `signature-verification` / `ekyc-session-orchestration`).
 - [ ] **Consent information that is no longer necessary to save** must be deleted promptly (PDF 09 Detailed Explanation 5, based on the Public Personal Authentication Act, Personal Information Protection Act, and other laws).
 - [ ] The handling of the **latest 4 basic attributes** acquired from the Agency (`name` includes former surname and, from `2026-05-26`, furigana for name and former surname; `address` includes the fact of moving abroad and scheduled move-out date; see `kihon-4-jouhou-doui` / PDF 09 ※1・※2) constitutes the result data of this service, not consent information. For deletion upon service suspension/certification revocation, see PDF 05 §5(6) B. PF operators do not store the 4 attributes and destroy them after provision (PDF 05 §5(1)).
+- [ ] **My Number (個人番号)** must not be acquired or stored alongside consent information or the 4 basic attributes (a separate legal basis under the My Number Use Act is required; neither JPKI signing certificates nor the latest 4-info provision service contain My Number; see `kenmen-jikou-kakunin-ap` / `jlis-yukousei-kakunin`).
 
 ## Validity Period and Withdrawal (Revocation)
 
@@ -122,7 +123,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/jpki-introduction.ja.md` (§6.1 "Latest User Info (4 Attributes) Provision Service" started May 16, 2023, §6.1.1 "Personal Consent Acquisition Support Service" started Oct 29, 2024. Digital Agency, retrieved 2026-09-07).
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)". §6.1 has overview of this service, consent notes docs, link to PF operator list. Retrieved 2026-09-07)
 
-## Last Verified: 2026-11-27
+## Last Verified: 2026-12-02
 
 ## Unverified Items
 
