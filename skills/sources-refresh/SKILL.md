@@ -91,7 +91,7 @@ description: 一次資料（digital.go.jp の JPKI 関連ページ・PDF、お�
 - 公的個人認証サービス（民間事業者向け）: https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction （2026-09-08 確認）
 - e-Gov 法令検索 API v2: https://laws.e-gov.go.jp/api/2/law_data/ （リビジョン ID の突合先。2026-09-10 確認）
 
-## 最終確認日: 2026-12-02
+## 最終確認日: 2026-12-03
 
 ## 未確認事項
 

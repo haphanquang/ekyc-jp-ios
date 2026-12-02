@@ -104,6 +104,8 @@ public final class SecureBytes: @unchecked Sendable {
 
     deinit { wipe() }
 }
+// When bridging to CoreNFC (NFCISO7816APDU), use Data(bytesNoCopy:unsafePointer, count:buf.count, deallocator:.none) inside withUnsafeBytes
+// to avoid extra heap copies while constructing the APDU, and call wipe() immediately after sendCommand completes (noting CoreNFC/XPC still copies internally).
 ```
 
 ## Communication (TLS and Pinning)
@@ -137,6 +139,7 @@ func urlSession(_ session: URLSession,
         completionHandler(.cancelAuthenticationChallenge, nil); return
     }
     let der = SecCertificateCopyData(leaf) as Data
+    // Always pre-deploy a backup pin in pinnedLeafSHA256 (for short-lived leaf certificates, declarative pinning NSPinnedDomains with SPKI-SHA256-BASE64 is preferred)
     guard Self.pinnedLeafSHA256.contains(Data(SHA256.hash(data: der))) else {
         completionHandler(.cancelAuthenticationChallenge, nil); return       // Pin mismatch = immediate rejection
     }
@@ -148,7 +151,7 @@ func urlSession(_ session: URLSession,
 
 In addition to TLS pinning on communication paths, to prevent unauthorized relay / replay attacks (Session Relay Attacks) and requests from tampered clients, combine with **App Attest (`DCAppAttestService`)** from the DeviceCheck framework (see `ekyc-session-orchestration`).
 
-1. **Key Pair Generation**: Check `DCAppAttestService.shared.isSupported` first (returns `false` on Simulator and unsupported devices; route per the unsupported-device fallback policy in `ekyc-session-orchestration`, such as manual review), create a hardware-protected key inside the Secure Enclave via `DCAppAttestService.shared.generateKey()`, and store the `keyId` in the Data Protection Keychain with `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` (or `...WhenUnlockedThisDeviceOnly`) to exclude it from backups and cross-device sync (matching its hardware binding; note also that Keychain/App Attest keys are scoped separately between an App Clip and the full app).
+1. **Key Pair Generation**: Check `DCAppAttestService.shared.isSupported` first (returns `false` on Simulator and unsupported devices; route per the unsupported-device fallback policy in `ekyc-session-orchestration`, such as manual review), create a hardware-protected key inside the Secure Enclave via `DCAppAttestService.shared.generateKey()`, and store the `keyId` in the Data Protection Keychain with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` (or `...AfterFirstUnlockThisDeviceOnly` only if background assertions are required) to exclude it from backups and cross-device sync (matching its hardware binding; note also that Keychain/App Attest keys are scoped separately between an App Clip and the full app).
 2. **Obtaining Attestation**: Pass the SHA-256 hash of the initial attestation challenge received from the server (or a separate challenge issued at session initiation before the signing nonce is issued, e.g., in PAD-first flows) as `clientDataHash`, obtain Apple's Attestation object via `attestKey(keyId, clientDataHash:)`, and register it with the server.
 3. **Generating Assertion**: When sending a JPKI signature or authentication request, pass the SHA-256 hash of the request payload (nonce + signature value + timestamp, etc.) as `clientDataHash`, generate an assertion via `generateAssertion(keyId, clientDataHash:)`, and attach it to an HTTP header (such as `X-App-Attest-Assertion`).
 4. **Server Verification**: The server verifies the monotonic counter increment and matches the `clientDataHash`, confirming that the request was transmitted directly from a legitimate app instance.
@@ -246,7 +249,7 @@ captureObserver = NotificationCenter.default.addObserver(
 PDFs under `references/pdfs/` are third-party works and are not shipped with the plugin. If a file is missing, run `bash references/refresh.sh` to download it (URLs and SHA256 are in `references/sources.md`).
 
 - <https://developer.apple.com/documentation/security/storing-keys-in-the-keychain> (`SecItemAdd(_:_:)` / `SecItemCopyMatching(_:_:)` / `SecItemDelete(_:)`, `kSecClassKey`, `kSecAttrApplicationTag`, `kSecAttrKeyType`, Data Protection Keychain (`kSecUseDataProtectionKeychain`), Secure Enclave generated keys. Retrieved 2026-09-08)
-- <https://developer.apple.com/documentation/security/ksecattraccessible> (`kSecAttrAccessibleWhenUnlocked` / `...WhenUnlockedThisDeviceOnly` / `...AfterFirstUnlock` / `...AfterFirstUnlockThisDeviceOnly` / `...WhenPasscodeSetThisDeviceOnly`, `ThisDeviceOnly` prevents sync to other devices. Retrieved 2026-09-08)
+- <https://developer.apple.com/documentation/security/ksecattraccessible> (`kSecAttrAccessibleWhenUnlocked` / `...WhenUnlockedThisDeviceOnly` / `kSecAttrAccessibleAfterFirstUnlock` / `...AfterFirstUnlockThisDeviceOnly` / `...WhenPasscodeSetThisDeviceOnly`, `ThisDeviceOnly` prevents sync to other devices. Retrieved 2026-09-08)
 - <https://developer.apple.com/documentation/security/preventing-insecure-network-connections> (App Transport Security, `NSAppTransportSecurity` / `NSAllowsArbitraryLoads` / `NSExceptionDomains` / `NSExceptionMinimumTLSVersion`, default TLS 1.2+ / PFS / RSA2048/ECC256 / SHA-256+, `URLSession` server trust evaluation can be tightened for pinning. Retrieved 2026-09-08)
 - <https://developer.apple.com/news/?id=g9ejcf8y> (Identity Pinning: `NSAppTransportSecurity > NSPinnedDomains > <domain> > NSPinnedCAIdentities` / `NSPinnedLeafIdentities` / `SPKI-SHA256-BASE64` / `NSIncludesSubdomains`, iOS 14+, pinning is not mandatory and should be introduced carefully. Retrieved 2026-09-08)
 - <https://developer.apple.com/documentation/os/generating-log-messages-from-your-code> (`Logger` interpolation `privacy:`, dynamic strings/objects are redacted by default while numbers are not, `%{public}` / `%{private}`, `privacy: .private(mask: .hash)`. Retrieved 2026-09-08)
@@ -254,7 +257,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/> (iOS local data storage test. Don't put sensitive data in `UserDefaults` / plist / Core Data plaintext, Keychain `kSecAttrAccessible` should be least privilege. Retrieved 2026-09-08)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` (p.10 "JPKI+ (facial) overview," p.19 "Advanced fraud detection functions," p.20 "Liquid PAD / ISO/IEC 30107" — facial presentation attack detection (PAD for display/photo attacks), camera injection attack detection (hijacking camera control to inject virtual video), and face/identity reuse & warning-list checks; all server-side functions, not device app responsibilities)
 
-## Last Verified: 2026-12-01
+## Last Verified: 2026-12-03
 
 ## Unverified Items
 

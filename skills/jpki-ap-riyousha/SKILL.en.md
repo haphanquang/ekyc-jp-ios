@@ -31,7 +31,7 @@ For nonce issuance and session state management, see `ekyc-session-orchestration
 | | User-Authentication Certificate | Signing Certificate |
 |---|---|---|
 | Main usage | Personal authentication such as logging into a site (repeated use) | Creation and transmission of electronic documents such as applications and contracts (proof of authenticity) |
-| PIN | 4-digit number (length matches between zenn.dev/trustdock and tex2e) | 6 to 16 alphanumeric characters |
+| PIN | 4-digit number (length matches between zenn.dev/trustdock and tex2e) | 6 to 16 uppercase alphanumeric characters |
 | Lock limit | 3 (Confirmed: J-LIS `jpki.go.jp`. `references/apdu-cheatsheet.md`) | 5 (Confirmed: J-LIS `jpki.go.jp`) |
 | 4 basic attributes | Does not retain (issuer number/validity period only) | Retains |
 | Server verification | Verification of challenge signature + Identification of the person (same card) by issuer number matching | Signature verification + matching of the four basic attributes |
@@ -129,7 +129,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — NFC Type-B, ISO 7816 APDU, user-authentication PIN is a 4-digit number, challenge-response (challenge from server → processing in IC card → response return → server verification) in 4 stages. No description of AID/APDU hex values or issuer number mechanism. Retrieved on 2026-09-08)
 - <https://www.jpki.go.jp/procedure/password.html> (J-LIS "Public Personal Authentication Service Portal Site" — Password for user-authentication certificate (4-digit number) locks upon 3 consecutive incorrect attempts, signing is 5 consecutive. Retrieved on 2026-09-08)
 
-## Last Verified: 2026-12-02
+## Last Verified: 2026-12-03
 
 ## Unverified Items
 

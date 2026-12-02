@@ -35,7 +35,7 @@ Cast `error` from `didInvalidateWithError` to `error as? NFCReaderError` and bra
 | Invalid APDU parameter / packet length | `readerErrorInvalidParameter` / `readerErrorInvalidParameterLength` / `readerTransceiveErrorPacketTooLong` | Implementation bug. Show "Reading failed." to user. In debug diagnostics, inspect only APDU headers/lengths (CLA/INS/P1/P2/Lc/Le) without logging sensitive payloads or PIN bytes (see `ios-security` for raw APDU logging prohibition). |
 | Tapped card is not a My Number Card / no supported AP | No CoreNFC error. `didDetect` shows non-`.iso7816`, or SELECT returns `6A 82`. Self-call `session.invalidate(errorMessage:)` | "Could not read My Number Card. Please verify it is a My Number Card." |
 | Wrong PIN | No CoreNFC error. VERIFY response `63 CX` (`X` = remaining count) | "Incorrect PIN. You can try ◯ more times." → Details in `pin-lock-handling` |
-| PIN locked | No CoreNFC error. VERIFY response `69 83` / `69 84` / `63 C0` | "Your PIN has been locked. Please visit your municipal office for procedures." → Flow in `pin-lock-handling` |
+| PIN locked | No CoreNFC error. VERIFY response `69 83` / `69 84` / `63 C0` | "Your PIN has been locked. Procedures at a municipal office or similar are required." → Flow in `pin-lock-handling` |
 
 - Close the session with `session.invalidate()` on both success and failure. When you want to show the reason to the user, `session.invalidate(errorMessage:)` displays the message in red on the system scan sheet.
 - The detailed messages and screen transitions from the table above should be shown in your own UI. Keep system sheet messages short; show "why it failed" and "what to do next" thoroughly on in-app result screens (PDF 33's "present specific failure reasons").
@@ -115,7 +115,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip> (CoreNFC NOT in App Clip's "non-functioning frameworks" list. App Clips cannot run in background. Size limits: iOS 15 and earlier 10 MB / iOS 16 and earlier 15 MB / iOS 17+ up to 100 MB (conditional). Provide as single target with same functionality as full app. HTTP 200. Retrieved 2026-09-08)
 - `skills/ios-corenfc-apdu/SKILL.md` / `skills/pin-lock-handling/SKILL.md` (session implementation, `alertMessage` initial values, SW1SW2 interpretation alignment)
 
-## Last Verified: 2026-11-25
+## Last Verified: 2026-12-03
 
 ## Unverified Items
 

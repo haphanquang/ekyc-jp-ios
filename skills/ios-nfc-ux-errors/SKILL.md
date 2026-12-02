@@ -115,7 +115,7 @@ session.invalidate(errorMessage: "読み取りに失敗しました。ケース�
 - <https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip>（App Clip で「実行時に機能しないフレームワーク」一覧に CoreNFC は含まれない。App Clip はバックグラウンド動作不可。サイズ上限 iOS 15 以前 10 MB / iOS 16 以前 15 MB / iOS 17 以降 最大 100 MB（条件付き）。フルアプリと同一機能を含む単一ターゲットで提供。HTTP 200。取得日 2026-09-08）
 - `skills/ios-corenfc-apdu/SKILL.md` / `skills/pin-lock-handling/SKILL.md`（セッション実装・`alertMessage` 初期値・SW1SW2 の解釈との整合）
 
-## 最終確認日: 2026-11-25
+## 最終確認日: 2026-12-03
 
 ## 未確認事項
 

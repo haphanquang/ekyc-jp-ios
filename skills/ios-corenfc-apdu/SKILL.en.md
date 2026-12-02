@@ -70,6 +70,7 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate {
         guard let targetTag = tags.first(where: { if case .iso7816 = $0 { return true }; return false }),
               case let .iso7816(iso7816Tag) = targetTag else {
             session.invalidate(errorMessage: "This card is not supported")
+            clearSession(session)
             return
         }
         Task {
@@ -81,6 +82,7 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate {
                 self.clearSession(session)
             } catch {
                 session.invalidate(errorMessage: "Failed to read. Please try again")
+                self.clearSession(session)                      // Programmatic invalidate(errorMessage:) also does not invoke didInvalidateWithError, so clear ref explicitly
             }
         }
     }
@@ -255,7 +257,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — My Number Card is NFC Type-B, communication is ISO/IEC 7816-4 APDU. iOS implementation code is not in Vol.1 but checked as a premise. Retrieved on 2026-09-08)
 - `references/apdu-cheatsheet.md` (Byte arrays for SELECT / READ BINARY `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`, AIDs, SW1SW2 and certainty of each value)
 
-## Last Verified: 2026-12-01
+## Last Verified: 2026-12-03
 
 ## Unverified Items
 

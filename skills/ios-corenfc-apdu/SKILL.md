@@ -70,6 +70,7 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate {
         guard let targetTag = tags.first(where: { if case .iso7816 = $0 { return true }; return false }),
               case let .iso7816(iso7816Tag) = targetTag else {
             session.invalidate(errorMessage: "対応していないカードです")
+            clearSession(session)
             return
         }
         Task {
@@ -81,6 +82,7 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate {
                 self.clearSession(session)
             } catch {
                 session.invalidate(errorMessage: "読み取りに失敗しました。もう一度お試しください")
+                self.clearSession(session)                      // 明示 invalidate(errorMessage:) も didInvalidateWithError を呼ばないため解放必須
             }
         }
     }
@@ -255,7 +257,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— マイナンバーカードが NFC Type-B、通信は ISO/IEC 7816-4 の APDU。iOS 実装コードは Vol.1 には無いが前提として確認。取得日 2026-09-08）
 - `references/apdu-cheatsheet.md`（SELECT / READ BINARY のバイト列 `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`、AID、SW1SW2 と各値の確度）
 
-## 最終確認日: 2026-12-01
+## 最終確認日: 2026-12-03
 
 ## 未確認事項
 
