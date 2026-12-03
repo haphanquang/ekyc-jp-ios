@@ -1,6 +1,6 @@
 # Identity Verification Method Correspondence Table (method map)
 
-Last Verified: 2026-11-24 (Art. 19 excerpts: 2026-11-23; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
+Last Verified: 2026-12-04 (Art. 19 excerpts: 2026-11-23; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
 
 > This file and `skills/honnin-kakunin-houhou/SKILL.md` are the sole locations that define
 > "method names and dates" under the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act,
@@ -102,7 +102,7 @@ Official name: Ordinance for Enforcement of the Act on Identification, etc. by M
 Primary source: `references/hourei-eKYC.md` §3 (revision
 `417M60000008167_20260806_508M60000008099`).
 
-**The amendment entered into force on April 1, 2026** (**transitional measures** for certain methods under the former ordinance lasted **until September 30, 2026**). Previously,
+**The amendment entered into force on April 1, 2026** (**transitional measures** for certain methods under the former ordinance **expired on September 30, 2026**). Previously,
 this file stated "scheduled for amendment in April 2026 / unverified", which was an error; these provisions are already in force.
 
 Target provision: Article 3, Paragraph 1, Item 1 (at contract conclusion / natural persons). The method designations are **10 items from i (イ) to nu (ヌ)**.

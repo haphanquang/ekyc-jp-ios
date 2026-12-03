@@ -1,6 +1,6 @@
 # Primary Legal Text Excerpts for eKYC-Related Laws and Ordinances (e-Gov Law Search)
 
-Last Verified: 2026-11-24 (§2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
+Last Verified: 2026-12-04 (§2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
 
 This file contains excerpts retrieved from the primary source (e-Gov Law Search API) used by `method-map.md` and `skills/honnin-kakunin-houhou/SKILL.md` to establish method designations and effective dates. **Method designations shift with legal amendments.**
 Before implementation or legal determination, always re-verify the text of the relevant revision on e-Gov Law Search below.
@@ -156,8 +156,9 @@ The current method designations are **10 sub-items from (i) (イ) to (nu) (ヌ)*
 ## 3b. Ordinance for Enforcement of the Mobile Phone Fraud Prevention Act (Version Effective April 1, 2027 / Not Yet in Force)
 
 - LawId: `417M60000008167`
-- Retrieved Revision: `417M60000008167_20270401_508M60000008094` (Promulgated July 27, 2026; MIC Order No. 94)
+- Retrieved Revision: `417M60000008167_20270401_508M60000008094` (Promulgated July 27, 2026; MIC Order No. 94; Status on e-Gov = Not Yet in Force)
 - Effective Date: 2027-04-01
+- Retrieved: 2026-11-02
 - e-Gov: <https://laws.e-gov.go.jp/law/417M60000008167?asof=2027-04-01>
 
 ### Article 3, Paragraph 1, Item 1 (2027 Amendment to Identity Verification Methods for Natural Persons at Contract Conclusion)

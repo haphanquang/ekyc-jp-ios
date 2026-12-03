@@ -43,6 +43,7 @@ VERIFY の応答 SW1SW2。値は ISO/IEC 7816-4 の標準値で、マイナン�
 | `69 82` | セキュリティステータス不満足（PIN未照合等） | 必要な暗証番号の VERIFY（例: EF 00 01 読取前の署名用 PIN 照合）を行ってから再実行する |
 | `69 83`, `69 84` | 認証方法がロック（閉塞）／参照データ無効 | 以降の VERIFY は無駄。暗証番号入力欄を閉じ、ロック解除の案内へ遷移 |
 | `67 00` | データ長誤り（Wrong length） | Lc 桁数不整合等の実装バグを疑う。利用者の試行回数を消費した前提にしない |
+| `6A 80`, `6A 86` | データ部／P1-P2 パラメータ誤り（Incorrect parameters） | 送信データ・P1/P2 指定の実装バグ（`.other` 扱い）。暗証番号誤り・試行回数消費とみなさない |
 | `6A 88` | 参照すべきデータが見つからない（keyref／EF の誤り等） | 実装バグを疑う。SELECT した AP・EF を見直す。利用者に暗証番号の再入力を促さない |
 | `6A 82` | ファイル／AP が見つからない | AID・EF・`Info.plist` の `select-identifiers` を見直す（`ios-corenfc-apdu`） |
 | `6D 00` | 命令コード未サポート／無効（Instruction not supported） | 選択中 AP で非対応の INS。APDU ロジック実装バグを疑う。暗証番号誤り・試行回数消費とみなさない |
@@ -188,7 +189,7 @@ func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = 
 - https://services.digital.go.jp/mynumbercard/info-passcode/ （デジタル庁「マイナンバーカードの券面事項入力補助用暗証番号」— 4 桁・3 回でロック。券面AP読み取りの照会番号は 14 桁で、続けて 10 回誤るとカードがロック。HTTP 200。取得日 2026-09-08）
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html （松山市「照合番号Bのロック解除」— 照合番号B（14 桁）を 10 回連続で誤るとロック、顔認証 10 回連続失敗でもロック、市区町村窓口で解除。HTTP 200。取得日 2026-09-08）
 
-## 最終確認日: 2026-11-27
+## 最終確認日: 2026-12-04
 
 ## 未確認事項
 

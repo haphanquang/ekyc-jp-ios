@@ -104,7 +104,7 @@ public final class SecureBytes: @unchecked Sendable {
 
     deinit { wipe() }
 }
-// CoreNFC（NFCISO7816APDU）等へ渡す際は、withUnsafeBytes 内で Data(bytesNoCopy:unsafePointer, count:buf.count, deallocator:.none) を
+// CoreNFC（NFCISO7816APDU）等へ渡す際は、withUnsafeMutableBytes 内で Data(bytesNoCopy:rawPtr, count:buf.count, deallocator:.none) を
 // 用いて不要な中間ヒープコピーを抑えつつ APDU を組み立て、sendCommand 完了後に直ちに wipe() を呼ぶ（CoreNFC/XPC 内部コピーは残る点に留意）。
 ```
 
@@ -257,7 +257,7 @@ captureObserver = NotificationCenter.default.addObserver(
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/>（iOS ローカルデータ保存テスト。`UserDefaults` / plist / Core Data 平文に機微データを置かない、Keychain の `kSecAttrAccessible` は最小権限。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（p.10「JPKI+（容貌）概要」、p.19「高度な不正検知判定機能」、p.20「Liquid PAD / ISO/IEC 30107」— 容貌真贋判定（ディスプレイ攻撃・写真攻撃の PAD）、カメラインジェクション攻撃判定（カメラ制御をハッキングし仮想映像に差し替える攻撃）、顔／本人特定事項の使いまわし・警告リスト判定。いずれもサーバー側機能で端末アプリの責務ではない）
 
-## 最終確認日: 2026-12-03
+## 最終確認日: 2026-12-04
 
 ## 未確認事項
 

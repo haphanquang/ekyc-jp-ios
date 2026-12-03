@@ -114,8 +114,8 @@ J-LIS に対する電子証明書検証手数料は、有効性確認の件数�
 - `references/pdfs/29_guide-trustdock-jpki.pdf`（TRUSTDOCK 公的個人認証サービスのご案内、SP事業者としての構成例）
 - <https://www.soumu.go.jp/kojinbango_card/03.html>（総務省「番号制度に係るマイナンバーカードの仕組み等」— 署名用電子証明書は実印に相当するため15歳未満には原則不発行。取得日 2026-11-28）
 
-## 最終確認日: 2026-11-28
+## 最終確認日: 2026-12-04
 
 ## 未確認事項
 
-- SP事業者が PF事業者経由で導入する場合の J-LIS 側手続き（AID開示申請・利用申込・審査）に要する具体的な期間。読み取った一次資料に明記がないため断定しない。`platform-jigyousha` で PF事業者資料（`references/pdfs/04_jpki-platform-operator-system.pdf`、`references/pdfs/05_private-sector-guidelines-v1.8.pdf`、`references/pdfs/21_guide-public-personal-authentication.pdf`、`references/pdfs/29_guide-trustdock-jpki.pdf` 等）を確認して補完すること。
+- SP事業者が PF事業者経由で導入する場合の J-LIS 側手続き（AID開示申請・利用申込・審査）に要する具体的な期間。`references/pdfs/33_guide-liquid-ekyc.pdf` p.21 では LIQUID 社のケースとして「約1〜2か月」が記載されているが、他 PF事業者全般に当てはまるかは一次資料で確認できないため断定しない。詳細は `platform-jigyousha` で PF事業者資料（`references/pdfs/04_jpki-platform-operator-system.pdf`、`references/pdfs/05_private-sector-guidelines-v1.8.pdf`、`references/pdfs/21_guide-public-personal-authentication.pdf`、`references/pdfs/29_guide-trustdock-jpki.pdf`、`references/pdfs/33_guide-liquid-ekyc.pdf` 等）を確認すること。

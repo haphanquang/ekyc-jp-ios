@@ -164,7 +164,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Business Operators Version 1.8, 2026-04-13) — Four basic attributes and fees for JPKI.
 - `references/jpki-introduction.ja.md` (§6 Functional Enhancements. Digital Agency, acquired 2026-09-07) — Latest 4 attributes provision service, smartphone-mounted electronic certificates.
 
-## Last Verified: 2026-11-24
+## Last Verified: 2026-12-04
 
 (The Mobile Phone Fraud Prevention Act Article 4(2) and JPKI Enforcement Ordinance were verified on 2026-11-24, Article 19 excerpts on 2026-11-23, the April 1, 2027 version of the Ordinance for Enforcement of the Mobile Phone Fraud Prevention Act on 2026-11-02, the 2027 AML Act new nu/wa/ka and the Secondhand Articles Dealer Act on 2026-10-05, and other sections on 2026-09-11.)
 

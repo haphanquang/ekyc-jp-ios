@@ -59,7 +59,7 @@ description: マイナンバーカードの券面事項確認AP から 券面イ
 
 1 セッション内で順に送る。各応答 SW が期待する正常値（原則 `90 00`、READ BINARY の終端は `62 82` 等）でなければ中断する。**券面事項確認AP の AID・EF 識別子・解錠 keyref は公開ソースで確認できておらず、以下はすべて `未確認`。** `references/apdu-cheatsheet.md` の確度表に従い、確定値に差し替えてから実装する。
 
-- [ ] **1. 券面事項確認AP を SELECT** — `00 A4 04 0C <Lc> <AID>`（CLA INS P1 P2 は他 AP と共通。**AID は `未確認`、技術候補値: `D3 92 10 00 31 00 01 01 04 01` / `D3 92 10 00 31 00 01 01 01 01` / `D3 92 10 00 31 00 01 01 01 00`**）。`6A 82` なら AID / `Info.plist` の `select-identifiers` を見直す。
+- [ ] **1. 券面事項確認AP を SELECT** — `00 A4 04 0C <Lc> <AID>`（CLA INS P1 P2 は他 AP と共通。**AID は `未確認`**）。`6A 82` なら AID / `Info.plist` の `select-identifiers` を見直す。
 - [ ] **2. 解錠情報の EF を SELECT** — `00 A4 02 0C 02 <ef-hi ef-lo>`（**EF 識別子は `未確認`**）。
 - [ ] **3. 照会番号を VERIFY** — `00 20 00 P2 <Lc> <ASCII バイト列>`。
   - 表面のみ：券面記載の14桁（生年月日6＋有効期限4＋セキュリティコード4）。
@@ -111,7 +111,7 @@ extension CardReader {
 
 `references/pdfs/` の PDF は第三者の著作物のためリポジトリに含めない。手元に無ければ `bash references/refresh.sh` で取得する（URL・SHA256 は `references/sources.md`）。
 
-- `references/apdu-cheatsheet.md`（券面事項確認AP の AID・EF 識別子・解錠 keyref は `未確認`。照合番号B（14 桁）のロック回数 10 は確認済、照合番号A（12 桁）は `未確認`。SELECT `00 A4 04 0C` / `00 A4 02 0C`、VERIFY `00 20 00 80`、READ BINARY `00 B0` の形と確度）
+- `references/apdu-cheatsheet.md`（券面事項確認AP の AID・EF 識別子・解錠 keyref は `未確認`。照合番号B（14 桁）のロック回数 10 は確認済、照合番号A（12 桁）は `未確認`。SELECT `00 A4 04 0C` / `00 A4 02 0C`、他 AP の VERIFY `00 20 00 80`、READ BINARY `00 B0` の形と確度）
 - <https://services.digital.go.jp/mynumbercard/info-passcode/>（デジタル庁「マイナンバーカードの券面事項入力補助用暗証番号」— 券面AP読み取りの照会番号（照合番号B）は 14 桁で、続けて 10 回間違えるとカードがロック。取得日 2026-09-08）
 - <https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html>（松山市「照合番号Bのロック解除」— 照合番号B（券面記載の14桁）を 10 回連続で誤入力するとロック、顔認証 10 回連続失敗でもロック、市区町村窓口で解除。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf` p9–11（LIQUID eKYC のご案内 ICチップ方式版。PDF が「カ方式」「ヘ方式」の語で整理した取得データに「ICチップ内顔写真画像」「撮影容貌画像」を列挙。券面事項確認AP を名指しはしない。方法名の定義は `honnin-kakunin-houhou` / `references/method-map.md`。ベンダー資料。取得日 2026-09-08）
@@ -120,7 +120,7 @@ extension CardReader {
 - <https://qiita.com/ribig/items/3814cf7f095854ce0e61>（「マイナンバーカードから顔写真データを読み込む #APDU」— 券面AP を SELECT・照合後にデータ EF を READ、外側 `FF 20 82` TLV、`DF 27` が顔写真、顔写真は JPEG2000（同ブログ記載は先頭 `00 00 0C 6A 50 20 20`／末尾 `FF D9`、ISO/IEC 15444-1 JP2 Signature Box は `00 00 00 0C 6A 50 20 20`、モノクロ表示）。個人ブログ・1ソースのみ・要検証。取得日 2026-09-08）
 - <https://www.ppc.go.jp/legal/policy/my_number_guideline_jigyosha/>（個人情報保護委員会「特定個人情報の適正な取扱いに関するガイドライン（事業者編）」— 個人番号を利用できる事務は番号法で限定列挙、本人同意があっても目的外利用は不可、必要がなくなった特定個人情報は速やかに復元不可能な手段で削除・廃棄、安全管理措置・従業者の監督・委託先の監督。取得日 2026-09-08）
 
-## 最終確認日: 2026-12-02
+## 最終確認日: 2026-12-04
 
 ## 未確認事項
 

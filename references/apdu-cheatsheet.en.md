@@ -1,6 +1,6 @@
 # APDU / AID / SW1SW2 Cheat Sheet
 
-Last Verified: 2026-12-01
+Last Verified: 2026-12-04
 
 > Official J-LIS (Japan Agency for Local Authority Information Systems) technical specifications require an NDA. This table is compiled from public information (TrustDock explanatory articles, personal blogs,
 > and OSS implementations), and items marked `unverified` must be verified before implementation.
@@ -23,7 +23,7 @@ Last Verified: 2026-12-01
 |---|---|---|
 | JPKI-AP (Public Personal Authentication AP) | `D3 92 F0 00 26 01 00 00 00 01` | Consistent across 3 sources: tex2e, moritamori, and kopaneet (*Single DF shared by signing and user authentication; switching between them is done via subordinate EF selection*) |
 | Card-face input-assist application | `D3 92 10 00 31 00 01 01 04 08` | Consistent across 2 sources: kopaneet and tex2e (both are personal blogs; J-LIS primary documentation needs verification) |
-| Card-face verification application | `unverified` (technical candidates: `D3 92 10 00 31 00 01 01 04 01` / `D3 92 10 00 31 00 01 01 01 01` / `D3 92 10 00 31 00 01 01 01 00`) | Actual AID value could not be confirmed in public sources; verification against J-LIS specs is required (*candidate values relative to card-face input-assist `04 08`; `04 01` is also noted in reverse-engineering and literature*). Digital Agency's "Overview of My Number Card Applications / AP Configuration" explains access control as inquiry-number-based: 12-digit My Number → front + back (4 attributes + face photo image / My Number image), 6-digit date of birth + 4-digit Western-calendar expiration year + 4-digit security code → front only (single source only, needs verification: digital.go.jp). *Important: There is no user-memorized 4-digit PIN for this AP; access control is purely via Verification Number B (14 digits on card face, locks after 10 consecutive failures) or Verification Number A (12-digit My Number) (do not confuse with the 4-digit PIN / 3-attempt lock of the Card-face Input-Assist AP). |
+| Card-face verification application | `unverified` | Actual AID value could not be confirmed in public sources; verification against J-LIS specs is required. Digital Agency's "Overview of My Number Card Applications / AP Configuration" explains access control as inquiry-number-based: 12-digit My Number → front + back (4 attributes + face photo image / My Number image), 6-digit date of birth + 4-digit Western-calendar expiration year + 4-digit security code → front only (single source only, needs verification: digital.go.jp). *Important: There is no user-memorized 4-digit PIN for this AP; access control is purely via Verification Number B (14 digits on card face, locks after 10 consecutive failures) or Verification Number A (12-digit My Number) (do not confuse with the 4-digit PIN / 3-attempt lock of the Card-face Input-Assist AP). |
 | Basic Resident Register AP (Juki-AP) | `unverified` | Actual value could not be confirmed in public sources |
 
 ## Main APDUs
@@ -44,6 +44,7 @@ Last Verified: 2026-12-01
 | SW1SW2 | Meaning | Action |
 |---|---|---|
 | `90 00` | Normal completion | Consistent across all sources |
+| `61 XX` | More data available (`XX` bytes of additional response available) | ISO/IEC 7816-4 standard value (when GET RESPONSE `00 C0 00 00 XX` is required; whether physical My Number Cards return `61 XX` on `READ BINARY`, etc. over ISO 14443-4 `T=CL` is `unverified`) |
 | `62 82` | EOF reached before Le bytes were read | May occur on the final chunk of READ BINARY, etc. Treat the returned bytes as valid data up to EOF. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `63 CX` | PIN mismatch. X attempts remaining | See pin-lock-handling. ISO/IEC 7816-4 standard value. Mentioned as a response code by moritamori and kopaneet, but JPKI-specific primary source is `unverified` |
 | `63 00` | PIN mismatch (possible behavior where remaining attempts are not returned) | See pin-lock-handling. ISO/IEC 7816-4 standard value. Whether any AP on the My Number Card returns `63 00` on mismatch is `unverified` |
@@ -52,8 +53,9 @@ Last Verified: 2026-12-01
 | `69 83` | Authentication method blocked (locked) | See pin-lock-handling. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `69 84` | Referenced data invalidated (alternative PIN lock representation) | See pin-lock-handling. ISO/IEC 7816-4 standard value (Referenced data invalidated). May be returned when the PIN is blocked |
 | `6A 80` | Incorrect parameters in the data field | Malformed DigestInfo, invalid TLV structure, or body format anomaly. ISO/IEC 7816-4 standard value |
-| `6A 88` | Referenced data not found (e.g., wrong keyref / EF) | See pin-lock-handling. ISO/IEC 7816-4 standard value. Suspect an implementation bug (review SELECTed AP, EF, and keyref). JPKI-specific primary source is `unverified` |
 | `6A 82` | File / AP not found | Check AID/EF. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
+| `6A 86` | Incorrect parameters P1-P2 | Wrong P1/P2 parameter in SELECT, READ BINARY, VERIFY, etc. (implementation bug, not a PIN mismatch). ISO/IEC 7816-4 standard value |
+| `6A 88` | Referenced data not found (e.g., wrong keyref / EF) | See pin-lock-handling. ISO/IEC 7816-4 standard value. Suspect an implementation bug (review SELECTed AP, EF, and keyref). JPKI-specific primary source is `unverified` |
 | `6C XX` | Wrong Le (exact available length is `XX`) | Retry the command with Le set to `XX`. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `6D 00` | Instruction code not supported or invalid | INS not supported by the selected AP (e.g., signature computation on Card-face Input-assist AP). APDU implementation bug. Not a user PIN error. ISO/IEC 7816-4 standard value |
 

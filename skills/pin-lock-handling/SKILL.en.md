@@ -43,6 +43,7 @@ VERIFY response SW1SW2. Values are ISO/IEC 7816-4 standard values; primary sourc
 | `69 82` | Security status not satisfied (PIN not verified, etc.) | Perform required PIN VERIFY (e.g. signing PIN verification before reading EF 00 01) before retrying |
 | `69 83`, `69 84` | Authentication method blocked (locked) / Referenced data invalidated | Further VERIFY is futile. Close PIN entry field and transition to lock release guidance |
 | `67 00` | Wrong length | Suspect implementation bug such as Lc mismatch. Do not assume user attempt was consumed |
+| `6A 80`, `6A 86` | Incorrect parameters (data field / P1-P2) | Suspect implementation bug in payload or P1/P2 parameters (mapped to `.other`). Do not treat as user PIN error or consumed attempt |
 | `6A 88` | Referenced data not found (keyref/EF mismatch, etc.) | Suspect implementation bug. Review SELECTed AP/EF. Do not prompt user to re-enter PIN |
 | `6A 82` | File/AP not found | Review AID, EF, and `select-identifiers` in `Info.plist` (`ios-corenfc-apdu`) |
 | `6D 00` | Instruction not supported or invalid | INS not supported by selected AP. Suspect APDU logic bug. Do not treat as user PIN error or consumed attempt |
@@ -188,7 +189,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - https://services.digital.go.jp/mynumbercard/info-passcode/ (Digital Agency "My Number Card Surface Input Assistance PIN" — 4 digits, locks after 3. Card surface AP reading 14-digit inquiry number locks after 10 consecutive errors. HTTP 200. Retrieved 2026-09-08)
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html (Matsuyama City "Releasing Inquiry Number B Lock" — Inquiry Number B (14 digits) locks after 10 consecutive errors, face recognition locks after 10 consecutive failures, release at municipal office. HTTP 200. Retrieved 2026-09-08)
 
-## Last Verified: 2026-11-27
+## Last Verified: 2026-12-04
 
 ## Unverified Items
 

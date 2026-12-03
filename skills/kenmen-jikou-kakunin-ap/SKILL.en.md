@@ -59,7 +59,7 @@ The individual number (My Number) is **Specific Personal Information**. Stricter
 
 Send sequentially within 1 session. Interrupt if any response SW is not the expected success status (principally `90 00`, or `62 82` at EOF for READ BINARY, etc.). **The AID, EF identifier, and unlock keyref of the Card Surface Verification AP have not been confirmed in public sources, and the following are all `unverified`.** Follow the confidence table in `references/apdu-cheatsheet.md` and implement after replacing with confirmed values.
 
-- [ ] **1. SELECT Card Surface Verification AP** — `00 A4 04 0C <Lc> <AID>` (CLA INS P1 P2 are common with other APs. **AID is `unverified`, technical candidates: `D3 92 10 00 31 00 01 01 04 01` / `D3 92 10 00 31 00 01 01 01 01` / `D3 92 10 00 31 00 01 01 01 00`**). If `6A 82`, review AID / `select-identifiers` in `Info.plist`.
+- [ ] **1. SELECT Card Surface Verification AP** — `00 A4 04 0C <Lc> <AID>` (CLA INS P1 P2 are common with other APs. **AID is `unverified`**). If `6A 82`, review AID / `select-identifiers` in `Info.plist`.
 - [ ] **2. SELECT EF of unlock information** — `00 A4 02 0C 02 <ef-hi ef-lo>` (**EF identifier is `unverified`**).
 - [ ] **3. VERIFY inquiry number** — `00 20 00 P2 <Lc> <ASCII byte sequence>`.
   - Front only: 14 digits printed on the card surface (DOB 6 + expiry 4 + security code 4).
@@ -111,7 +111,7 @@ extension CardReader {
 
 PDFs under `references/pdfs/` are third-party works and are not shipped with the plugin. If a file is missing, run `bash references/refresh.sh` to download it (URLs and SHA256 are in `references/sources.md`).
 
-- `references/apdu-cheatsheet.md` (Card Surface Verification AP's AID, EF identifier, and unlock keyref are `unverified`. Lock count of 10 for Inquiry Number B (14 digits) is verified, Inquiry Number A (12 digits) is `unverified`. Format and confidence of SELECT `00 A4 04 0C` / `00 A4 02 0C`, VERIFY `00 20 00 80`, READ BINARY `00 B0`)
+- `references/apdu-cheatsheet.md` (Card Surface Verification AP's AID, EF identifier, and unlock keyref are `unverified`. Lock count of 10 for Inquiry Number B (14 digits) is verified, Inquiry Number A (12 digits) is `unverified`. Format and confidence of SELECT `00 A4 04 0C` / `00 A4 02 0C`, VERIFY `00 20 00 80` for other APs, READ BINARY `00 B0`)
 - <https://services.digital.go.jp/mynumbercard/info-passcode/> (Digital Agency "My Number Card Surface Input Assistance PIN" — The inquiry number (Inquiry Number B) for reading the Card Surface AP is 14 digits, and the card locks after 10 consecutive incorrect entries. Retrieved 2026-09-08)
 - <https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html> (Matsuyama City "Releasing Inquiry Number B Lock" — Inquiry Number B (14 digits printed on the card) locks after 10 consecutive incorrect entries, face recognition also locks after 10 consecutive failures, release at municipal office. Retrieved 2026-09-08)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` p9–11 (LIQUID eKYC Guide IC Chip Method Version. The PDF lists "IC chip face photo image" and "Captured facial image" in the acquired data organized by the terms "Method Ka" and "Method He". It does not explicitly name the Card Surface Verification AP. Method name definitions are in `honnin-kakunin-houhou` / `references/method-map.md`. Vendor material. Retrieved 2026-09-08)
@@ -120,7 +120,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://qiita.com/ribig/items/3814cf7f095854ce0e61> ("Reading face photo data from My Number Card #APDU" — SELECT Card Surface AP, READ data EF after verification, outer `FF 20 82` TLV, `DF 27` is the face photo, face photo is JPEG2000 (blog writes around start `00 00 0C 6A 50 20 20` / end `FF D9`; ISO/IEC 15444-1 JP2 Signature Box is `00 00 00 0C 6A 50 20 20`, monochrome display). Personal blog, 1 source only, needs verification. Retrieved 2026-09-08)
 - <https://www.ppc.go.jp/legal/policy/my_number_guideline_jigyosha/> (Personal Information Protection Commission "Guidelines for the Proper Handling of Specific Personal Information (For Business Operators)" — Administrative work that can use the individual number is exhaustively listed in the Number Use Act, use outside the purpose is prohibited even with user consent, Specific Personal Information no longer needed must be promptly deleted/discarded by irrecoverable means, security control measures, supervision of employees, supervision of contractors. Retrieved 2026-09-08)
 
-## Last Verified: 2026-12-02
+## Last Verified: 2026-12-04
 
 ## Unverified Items
 

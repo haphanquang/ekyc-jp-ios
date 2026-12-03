@@ -114,8 +114,8 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/29_guide-trustdock-jpki.pdf` (Guide to TRUSTDOCK Public Personal Authentication Service, configuration example as an SP operator)
 - <https://www.soumu.go.jp/kojinbango_card/03.html> (Ministry of Internal Affairs and Communications "Structure of the My Number Card under the Individual Number System, etc." — Signing certificates are equivalent to a registered seal and therefore in principle not issued to persons under 15. Retrieved 2026-11-28)
 
-## Last Verified: 2026-11-28
+## Last Verified: 2026-12-04
 
 ## Unverified Items
 
-- The specific period required for procedures on the J-LIS side (AID disclosure application, usage application, screening) when an SP operator introduces it via a PF operator. Do not assert this as it is not explicitly stated in the read primary sources. Supplement it by checking the PF operator materials (`references/pdfs/04_jpki-platform-operator-system.pdf`, `references/pdfs/05_private-sector-guidelines-v1.8.pdf`, `references/pdfs/21_guide-public-personal-authentication.pdf`, `references/pdfs/29_guide-trustdock-jpki.pdf`, etc.) in `platform-jigyousha`.
+- The specific period required for procedures on the J-LIS side (AID disclosure application, usage application, screening) when an SP operator introduces it via a PF operator. `references/pdfs/33_guide-liquid-ekyc.pdf` p.21 notes "approx. 1–2 months" for LIQUID's case, but because whether that applies across all PF operators is not stated in primary sources, do not assert a general period. See `platform-jigyousha` and PF operator materials (`references/pdfs/04_jpki-platform-operator-system.pdf`, `references/pdfs/05_private-sector-guidelines-v1.8.pdf`, `references/pdfs/21_guide-public-personal-authentication.pdf`, `references/pdfs/29_guide-trustdock-jpki.pdf`, `references/pdfs/33_guide-liquid-ekyc.pdf`, etc.) for details.
