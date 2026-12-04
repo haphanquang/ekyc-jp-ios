@@ -113,8 +113,9 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/21_guide-public-personal-authentication.pdf` (JPKI usage process and App Clip adoption example)
 - `references/pdfs/29_guide-trustdock-jpki.pdf` (Guide to TRUSTDOCK Public Personal Authentication Service, configuration example as an SP operator)
 - <https://www.soumu.go.jp/kojinbango_card/03.html> (Ministry of Internal Affairs and Communications "Structure of the My Number Card under the Individual Number System, etc." — Signing certificates are equivalent to a registered seal and therefore in principle not issued to persons under 15. Retrieved 2026-11-28)
+- `references/hourei-eKYC.md` / `references/method-map.md` (Primary statutory excerpts for the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act, Secondhand Articles Dealer Act, and Public Personal Authentication Act, including method designations and enforcement dates)
 
-## Last Verified: 2026-12-04
+## Last Verified: 2026-12-05
 
 ## Unverified Items
 

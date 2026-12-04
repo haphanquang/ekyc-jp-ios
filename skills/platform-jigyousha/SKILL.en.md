@@ -153,8 +153,9 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/29_guide-trustdock-jpki.pdf` (TRUSTDOCK, 2 formats: SDK / provided app, configuration diagram as an SP operator, support for multiple identity verification methods)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` (LIQUID eKYC. p18-19 Fraud detection/notation fluctuation, p21 "Flow to introduction" = NDA, AID disclosure application, Public Personal Authentication Service usage application, J-LIS examination about 1-2 months, schedule upper limit)
 - `references/method-map.md` (Definitions of He-method/Ka-method. The legal names and timing are uniquely defined in this file and `honnin-kakunin-houhou`)
+- `references/hourei-eKYC.md` (Primary statutory excerpts for the Act on Prevention of Transfer of Criminal Proceeds, Secondhand Articles Dealer Act, Public Personal Authentication Act, and Article 29 of its Enforcement Ordinance)
 
-## Last Verified: 2026-12-03
+## Last Verified: 2026-12-05
 
 ## Unverified Items
 

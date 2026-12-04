@@ -1,6 +1,6 @@
 # Identity Verification Method Correspondence Table (method map)
 
-Last Verified: 2026-12-04 (Art. 19 excerpts: 2026-11-23; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
+Last Verified: 2026-12-05 (Art. 19 excerpts: 2026-11-23; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
 
 > This file and `skills/honnin-kakunin-houhou/SKILL.md` are the sole locations that define
 > "method names and dates" under the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act,
@@ -143,8 +143,8 @@ Upon enforcement on April 1, 2027, the method designations are reorganized into 
 | to (ト) | he (ヘ) | Restricted delivery mail communicating specified matters, etc. | ― |
 | **chi (チ)** | **to (ト)** | **Electronic signature + receiving electronic certificates (JPKI / Public Personal Authentication, etc.)** | Equivalent to current to method. Use of Public Personal Authentication (JPKI), etc. |
 | **ri (リ)** | **chi (チ)** | **Alternative electronic records for card = smartphone-mounted My Number Card (transmission of specified electronic records + confirmation)** | Equivalent to current chi method. Transmission of smartphone-mounted My Number Card |
-| nu (ヌ) | ― | Presentation of documents for persons residing overseas, etc. + non-forwardable mail | ― |
-| ru (ル) | ri (リ) | Sending documents for persons residing overseas, etc. + non-forwardable mail | ― |
+| nu (ヌ) | ― | Presentation of documents for persons who have moved overseas, etc. + non-forwardable mail | ― |
+| ru (ル) | ri (リ) | Sending documents for persons who have moved overseas, etc. + non-forwardable mail | ― |
 | wo (ヲ) | nu (ヌ) | Sending copies of documents + non-forwardable mail | ― |
 
 Main transition points:

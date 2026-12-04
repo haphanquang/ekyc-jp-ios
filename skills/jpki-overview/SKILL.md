@@ -113,8 +113,9 @@ J-LIS に対する電子証明書検証手数料は、有効性確認の件数�
 - `references/pdfs/21_guide-public-personal-authentication.pdf`（公的個人認証サービス（JPKI）の利用プロセス・App Clip 導入例）
 - `references/pdfs/29_guide-trustdock-jpki.pdf`（TRUSTDOCK 公的個人認証サービスのご案内、SP事業者としての構成例）
 - <https://www.soumu.go.jp/kojinbango_card/03.html>（総務省「番号制度に係るマイナンバーカードの仕組み等」— 署名用電子証明書は実印に相当するため15歳未満には原則不発行。取得日 2026-11-28）
+- `references/hourei-eKYC.md` / `references/method-map.md`（犯収法・携帯法・古物営業法の号記号・施行時期、公的個人認証法の一次条文）
 
-## 最終確認日: 2026-12-04
+## 最終確認日: 2026-12-05
 
 ## 未確認事項
 

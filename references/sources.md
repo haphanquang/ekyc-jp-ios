@@ -1,6 +1,6 @@
 # 出典一覧（sources manifest）
 
-最終更新: 2026-12-04
+最終更新: 2026-12-05
 
 `sources-refresh` スキルが本ファイルを読み取り、一次資料の差分を検出します。
 URL が変わった・資料が消えた・新規追加された場合は本表を更新し、
@@ -80,7 +80,7 @@ L5（犯収法 本法）は `hourei-eKYC.md` に条文抜粋・取得リビジ�
 | 30 | マイナウォレットのご案内 | pdfs/30_guide-maina-wallet.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/e8cac00c/20251029_policies_mynumber_private-business__faq_platformer-list_outline_01.pdf | 2026-09-07 | 11ac7c081b014c8f270ad06806c4bfad84fa8c936f813e8c088f7f2c46c13d21 | platform-jigyousha |
 | 31 | JMDCのデジタル認証アプリを活用した公的個人認証サービスのご案内 | pdfs/31_insurance-division-guide.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/8dc4190e-109e-4b13-96a0-0dc42f09dbfa/d20a4b9d/20251127_policies_mynumber_private-business_faq_platformer-list_outline_01.pdf | 2026-09-07 | 8e2a1bdcbf15152e20402296deb5f8aac3122f3057a4796de62fe9d15d38980c | platform-jigyousha |
 | 32 | Primagest Trust Servicesのご案内 | pdfs/32_guide-pridest-trust-services.pdf | https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/2e3cf4c8/20260512_policies_mynumber_private-business_faq_platformer-list_outline_01.pdf | 2026-09-07 | 092330ff3299f76ff906d67fca35cf0ab583d960b9667e8291b878fcad657382 | platform-jigyousha |
-| 33 | LIQUID eKYCのご案内 | pdfs/33_guide-liquid-ekyc.pdf | https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/1390fa20-61f8-405f-8477-1f7a0f67cce1/5c819ff6/20260413_policies_mynumber_private-business_faq_platformer-list_outline_01.pdf | 2026-09-07 | 5bf38d654d6d9e9179c27c9a99e529b8dc4ea321fe0a1c43dca4e36ce2204f04 | honnin-kakunin-houhou, kenmen-nyuryoku-hojo-ap, kenmen-jikou-kakunin-ap, pin-lock-handling, signature-verification, ekyc-session-orchestration, ios-nfc-ux-errors, ios-security, platform-jigyousha |
+| 33 | LIQUID eKYCのご案内 | pdfs/33_guide-liquid-ekyc.pdf | https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/1390fa20-61f8-405f-8477-1f7a0f67cce1/5c819ff6/20260413_policies_mynumber_private-business_faq_platformer-list_outline_01.pdf | 2026-09-07 | 5bf38d654d6d9e9179c27c9a99e529b8dc4ea321fe0a1c43dca4e36ce2204f04 | honnin-kakunin-houhou, kenmen-nyuryoku-hojo-ap, kenmen-jikou-kakunin-ap, pin-lock-handling, signature-verification, ekyc-session-orchestration, ios-nfc-ux-errors, ios-security, platform-jigyousha, jpki-overview |
 
 ## 未取得
 

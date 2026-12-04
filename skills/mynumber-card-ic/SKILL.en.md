@@ -39,7 +39,7 @@ The lock count column is based on the "Number of Digits and Lock Counts for PINs
 |---|---|---|
 | Generation of electronic signatures and authenticity confirmation (identity verification accompanying the four basic attributes, contracts) | JPKI-AP / Signing | `jpki-ap-shomei`. Refer to `honnin-kakunin-houhou` for its positioning in identity verification methods |
 | Person authentication such as login (four basic attributes not required) | JPKI-AP / User-authentication | `jpki-ap-riyousha`. Identifies the logged-in person by issue number |
-| Reading the four basic attributes and personal number as text (method combining card-face photographing and facial photographing) | Card-face input-assist AP | `kenmen-nyuryoku-hojo-ap`. Refer to `honnin-kakunin-houhou` for details on methods. Read-only without signature function |
+| Reading the four basic attributes and personal number as text (method combining on-chip facial photo [card-face verification AP] and facial photographing) | Card-face input-assist AP | `kenmen-nyuryoku-hojo-ap`. Refer to `honnin-kakunin-houhou` for details on methods. Read-only without signature function |
 | Reading card-face images, facial photo images, and personal numbers (face-to-face confirmation, IC reading of identity verification documents) | Card-face verification AP | `kenmen-jikou-kakunin-ap`. Handling personal numbers requires a basis under the My Number Act |
 | Processing related to the Basic Resident Register network | Juki AP | Detailed scope is outside this plugin |
 
@@ -55,7 +55,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - Live URL: <https://www.kojinbango-card.go.jp/faq_pin2/> (My Number Card General Site FAQ — The PIN for the card-face items input-assist app is 4 digits, locks after 3 incorrect entries. Acquired 2026-09-08)
 - Live URL: <https://services.digital.go.jp/mynumbercard/info-passcode/> (Digital Agency — Card-face input-assist PIN is 4 digits/locks after 3 times, 14-digit inquiry number for card-face AP reading locks after 10 times. Acquired 2026-09-08)
 
-## Last Verified: 2026-09-09
+## Last Verified: 2026-12-05
 
 ## Unverified Items
 

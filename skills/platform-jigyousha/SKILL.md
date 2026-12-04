@@ -153,8 +153,9 @@ PF事業者と契約し、その SDK / API 経由で有効性確認を委託す�
 - `references/pdfs/29_guide-trustdock-jpki.pdf`（TRUSTDOCK、SDK / 提供アプリの2形態、SP事業者としての構成図、複数の本人確認方法への対応）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（LIQUID eKYC。p18〜19 不正検知・表記揺れ、p21「導入までの流れ」＝ NDA・AID開示申請・公的個人認証サービス利用申込・J-LIS 審査約1〜2か月・スケジュール上限）
 - `references/method-map.md`（ヘ方式・カ方式の定義。法令上の名称・時期はこのファイルと `honnin-kakunin-houhou` が唯一の定義箇所）
+- `references/hourei-eKYC.md`（犯収法・古物営業法・公的個人認証法および同法施行規則第29条の一次条文抜粋）
 
-## 最終確認日: 2026-12-03
+## 最終確認日: 2026-12-05
 
 ## 未確認事項
 

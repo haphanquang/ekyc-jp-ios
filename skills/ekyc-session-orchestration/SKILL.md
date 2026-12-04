@@ -39,7 +39,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 | `rejected` | いずれかのステップが失敗（署名不一致・nonce 不一致・失効・4情報不一致・liveness 不合格・タイムアウト等）。事由を記録し session token を失効 | （終端） | — |
 | `expired` | 全体 TTL または nonce TTL を超過。事由を記録し session token を失効 | （終端） | — |
 
-- **全体 TTL は短く保つ**（IC 読取・撮影・通信の現実的な所要時間 ＋ 余裕。長時間開いたセッションは攻撃者の作業時間になる）。具体値は運用・離脱率とのトレードオフで決め（標準推奨ベースラインは下記手順 2「TTL の推奨基準」参照）、公式な一次推奨 SLA が存在しない点は `未確認事項` に残す。
+- **全体 TTL は短く保つ**（IC 読取・撮影・通信の現実的な所要時間 ＋ 余裕。長時間開いたセッションは攻撃者の作業時間になる）。具体値は運用・離脱率とのトレードオフで決め（標準推奨ベースラインは下記「nonce / チャレンジ」の「TTL の推奨基準」参照）、公式な一次推奨 SLA が存在しない点は `未確認事項` に残す。
 - 状態を飛ばす不正な遷移（`created` → `signed` 等）、許可されていない後退遷移、終端からの遷移はすべて拒否し `rejected` として監査に残す。正規の遷移パスは `operation_type` / フロー種別のゲーティングにより次の 2 系統のいずれかに厳格限定し、**`nonce_issued` ↔ `card_read` 間の循環遷移を禁止する**: (a) 純粋な JPKI（カ方式／`jpki-ap-shomei`・`jpki-ap-riyousha`）: `created` → `nonce_issued` → `signed`（1 回の NFC セッション内で PIN `VERIFY`・署名生成・証明書読取が不可分に実行されるため、直接遷移または `card_read` ＋ `signed` 一括記録を正当とみなし、状態飛ばしとして拒否しない）、(b) ヘ方式等の PAD 先行フロー: `created` → `card_read`（容貌撮影・PAD 完了）→ `nonce_issued` → `signed`（または `created` → `nonce_issued` → `card_read` → `signed` のいずれか一方向のみを許可）。
 - **セッション作成・nonce 発行のレート制限と同時セッション数制限**: `(user_id / applicant_id, operation_type)` ごとに同時アクティブセッション数の上限（例: 1 件、新規開始時は旧セッションを失効）と、セッション作成・nonce 発行・署名提出のレート制限を設ける。検証失敗時に nonce が消費済みとなる設計上、無制限な新規 nonce 再発行による CPU／PF事業者 API 枯渇を防ぎ、連続失敗や `pin-lock-handling` のカード閉塞シグナル時はセッションを停止・クールダウンする。
 - `verifying` / `validity_checked` での失敗は再試行の余地があるもの（ネットワーク・5xx）と確定失敗（署名不一致・失効）を区別する。確定失敗は即 `rejected`。再試行は `jlis-yukousei-kakunin` の有界リトライ設計に従い、上限到達で `rejected`。このとき、原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying` への遷移）の保存は**同一の原子的 DB トランザクション**で行い、下流の `jlis-yukousei-kakunin` 呼び出しが一時的な 5xx／ネットワークエラーで失敗した際に、同じ `Idempotency-Key` でのリトライが「nonce 消費済み」で失敗せず `verifying` から再開できるようにする。
@@ -127,7 +127,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-03
+## 最終確認日: 2026-12-05
 
 ## 未確認事項
 
