@@ -39,8 +39,8 @@ PF事業者 / SP事業者の役割分担・CRL方式とOCSP方式の一般論・
 | 手数料 | 署名用 20 円/件・利用者証明用 2 円/件（2023年1月〜当面無料。CRL は恒久無料、OCSP はガイドライン第1.8版 第4章(3)イで 2027-03-31 まで無料。詳細は `platform-jigyousha` / `jpki-overview`） | 同左（方式による差は `platform-jigyousha` / `jpki-overview`） |
 
 - eKYC（口座開設申込など）は**申込時点の最新状態**を確認したい用途のため、リアルタイム性の高い **OCSPレスポンダ方式が適することが多い**。CRL方式を使う場合は、参照した CRL の `thisUpdate` / `nextUpdate`（または PF事業者が示す基準時刻）と取得時刻を監査ログに残し、タイムラグを説明できるようにする。
-- **CRL方式では、J-LIS（機構）の自己署名 CA 公開鍵（対象証明書を発行した同一の CA 種別・世代で `cRLSign` を持つもの）による CRL 電子署名検証（`references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① (ｱ) c、56ページ）、CRL `issuer` と発行 CA `subject` の DER 完全一致、`crlNumber` の単調増加（より古い `crlNumber` へのロールバック拒否）、および時刻鮮度チェック（`thisUpdate` が未来、または `nextUpdate` が現在時刻より前（期限切れ CRL）、または `nextUpdate` が省略されている場合（RFC 5280 上省略可能だが無期限キャッシュを許さず `thisUpdate` からの上限鮮度窓を超過した場合等））のいずれかに該当すれば fail closed 扱いにする（RFC 5280）。**（CRL 解析・署名検証・有効性評価は PF事業者側／認定済み署名検証者側、または PF API が CRL メタデータを返す場合に厳格適用し、ルール 1 に反して自社から J-LIS へ直接照会しない）。許容する clock skew（1〜2分程度、最大でも5分以内）を除き、署名未検証・ロールバック・有効期間外・鮮度不明の失効一覧に載っていないことを「有効」と解釈してはならない。サーバー時刻は NTP 等で厳格に同期する。PF事業者が基準時刻を示す場合はそれで判定する。
-- **OCSPレスポンダ方式における fail closed 基準**: レスポンダの応答において（PF事業者側／認定済み署名検証者側での取得・検証、または PF API が生 OCSP 応答／メタデータを返す場合の検証基準）、(0) `OCSPResponseStatus` が `successful (0)` 以外（`tryLater`, `internalError` 等）、(1) `SingleResponse.certID`（`hashAlgorithm`, `issuerNameHash`, `issuerKeyHash`, `serialNumber`）が対象リーフ証明書および発行 CA と一致しない、(2) `thisUpdate` が未来または `nextUpdate` が現在時刻を超過（RFC 6960 有効期間外。許容 clock skew は最大5分以内。なお `nextUpdate` 省略時は `thisUpdate` からの上限鮮度窓を超過した場合または無制限キャッシュを許さず fail closed 扱い）、(3) 証明書状態が `good` 以外（`unknown` や `certificateHold` 等）、(4) BasicOCSPResponse の署名検証失敗、またはレスポンダ証明書の失効・期限切れ・非信頼（RFC 6960 §4.2.2.2 に従い、対象証明書を直接発行した**同一の発行 CA**〔署名用／利用者証明用および同一世代〕による直接署名、または当該同一発行 CA が直接発行し `id-kp-OCSPSigning` 拡張・有効期間内・非失効〔または `id-pkix-ocsp-nocheck`〕を満たす正規レスポンダ証明書への連鎖不能）、(5) ネットワークタイムアウトや HTTP 5xx エラーが発生した場合は、**すべて fail closed（未確認・無効）として扱い、セッションを完了（completed）にしてはならない（いかなる障害時もフェイルオープンしてはならない）**。
+- **CRL方式では、J-LIS（機構）の自己署名 CA 公開鍵（対象証明書を発行した同一の CA 種別・世代で `cRLSign` を持つもの）による CRL 電子署名検証（`references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① (ｱ) c、56ページ）、CRL `issuer` と発行 CA `subject` の DER 完全一致、`crlNumber` の単調増加（より古い `crlNumber` へのロールバック拒否）、未認識の Critical CRL 拡張または Critical CRL エントリ拡張の拒否（RFC 5280 §5.2–5.3）、および時刻鮮度チェック（`thisUpdate` が未来、または `nextUpdate` が現在時刻より前（期限切れ CRL）、または `nextUpdate` が省略されている場合（RFC 5280 上省略可能だが無期限キャッシュを許さず `thisUpdate` からの上限鮮度窓を超過した場合等））のいずれかに該当すれば fail closed 扱いにする（RFC 5280）。**（CRL 解析・署名検証・有効性評価は PF事業者側／認定済み署名検証者側、または PF API が CRL メタデータを返す場合に厳格適用し、ルール 1 に反して自社から J-LIS へ直接照会しない）。許容する clock skew（1〜2分程度、最大でも5分以内）を除き、署名未検証・ロールバック・有効期間外・鮮度不明の失効一覧に載っていないことを「有効」と解釈してはならない。サーバー時刻は NTP 等で厳格に同期する。PF事業者が基準時刻を示す場合はそれで判定する。
+- **OCSPレスポンダ方式における fail closed 基準**: レスポンダの応答において（PF事業者側／認定済み署名検証者側での取得・検証、または PF API が生 OCSP 応答／メタデータを返す場合の検証基準）、(0) `OCSPResponseStatus` が `successful (0)` 以外（`tryLater`, `internalError` 等）、(1) `SingleResponse.certID`（`hashAlgorithm`, `issuerNameHash`, `issuerKeyHash`, `serialNumber`）が対象リーフ証明書および発行 CA と一致しない、(2) `thisUpdate` が未来または `nextUpdate` が現在時刻より前（期限切れ OCSP 応答。RFC 6960 有効期間外。許容 clock skew は最大5分以内。なお `nextUpdate` 省略時は `thisUpdate` からの上限鮮度窓を超過した場合または無制限キャッシュを許さず fail closed 扱い）、(3) 証明書状態が `good` 以外（`unknown` や `certificateHold` 等）、(4) BasicOCSPResponse の署名検証失敗、またはレスポンダ証明書の失効・期限切れ・非信頼（RFC 6960 §4.2.2.2 に従い、対象証明書を直接発行した**同一の発行 CA**〔署名用／利用者証明用および同一世代〕による直接署名、または当該同一発行 CA が直接発行し `id-kp-OCSPSigning` 拡張・有効期間内・非失効〔または `id-pkix-ocsp-nocheck`〕を満たす正規レスポンダ証明書への連鎖不能）、(5) ネットワークタイムアウトや HTTP 5xx エラーが発生した場合は、**すべて fail closed（未確認・無効）として扱い、セッションを完了（completed）にしてはならない（いかなる障害時もフェイルオープンしてはならない）**。
 - **CRL/OCSP による消極的証明の限界（Negative Proof Fallacy）**: 失効照会は「失効リストに載っていないこと（消極的証明）」を確認するだけであり、「その証明書が J-LIS によって正当に発行されたこと（積極的証明）」は証明しない。悪意ある攻撃者が任意のシリアル番号を偽造したオレオレ証明書を持ち込んでも、失効リストには載っていないため失効照会だけでは通過してしまう。また、**有効期間を超過している電子証明書については J-LIS から失効情報が提供されないため、民間事業者側で必ず有効期間の検証を行う必要がある**（`references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① b / ② b）。したがって、**本スキルの失効確認を行う大前提として、必ず `signature-verification` の手順 3（ピン留めした J-LIS ルート CA への暗号的チェーン検証）および手順 4（有効期限 `notBefore <= 検証時刻 <= notAfter` の検証）の双方に成功していなければならない**。
 - 方式にかかわらず、自社サーバーの実装は「PF事業者 API の判定結果と参照IDを受け取り、下記の分岐に落とす」ことに集約する。
 
@@ -95,7 +95,7 @@ PF事業者 / SP事業者の役割分担・CRL方式とOCSP方式の一般論・
 - 電子証明書そのもの（DER）・公開鍵。有効性確認ログには保存せず（「最新の利用者情報（4情報）提供サービス」でも非保持。`doui-jouhou-kanri`）、通常は用済み後に破棄する。法令上の証跡添付が必要な場合（犯収法カ方式〔2027年4月以降は新ヌ〕の 7 年確認記録ストア、または古物営業法施行規則第15条第3項第十一号・法第18条第1項の 3 年帳簿等記録ストア等）に限り、各法令専用の別ストアに分離して保存する（`signature-verification` / `doui-jouhou-kanri` / `honnin-kakunin-houhou`）
 - 個人番号（番号法の根拠なく保持しない。`kenmen-jikou-kakunin-ap`）
 - 暗証番号・秘密鍵（そもそも端末外に出ない。`ios-security`）
-- 基本4情報の生値を、突合に必要な範囲を超えて有効性確認ログに残すこと
+- 基本4情報の生値（有効性確認ログには一切残さない。4情報突合は別工程）
 
 CA世代と発行番号（シリアル）の組 `(issuer DER, 発行番号)` は自社名義の署名検証者等において「どの証明書を確認したか」を後から追跡するために保存してよいが、証明書本体の保管とは分けて考える（`platform-jigyousha`〔PDF 05 §4(2)ア(ｴ)〕のとおり、みなし規定による SP事業者は発行番号自体も保持禁止のため PF事業者の参照 ID 等で追跡する）。
 
@@ -114,7 +114,7 @@ CA世代と発行番号（シリアル）の組 `(issuer DER, 発行番号)` は
 
 （注）失効事由・失効理由コードは一次記述がまとまっている PDF 06 に集約している。事業者一覧・導入例は `platform-jigyousha` を参照。
 
-## 最終確認日: 2026-12-04
+## 最終確認日: 2026-12-06
 
 ## 未確認事項
 

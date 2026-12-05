@@ -58,12 +58,12 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 ### 端末バインディング
 
 - `created` でサーバーが **session token** を発行し、単なるアプリインスタンス（`app_instance_id`）だけでなく **`(user_id / applicant_id, operation_type, app_instance_id)` の組**にサーバー側で束縛する（アカウント間のセッション固定／バインディング攻撃の防止）。以後のすべての状態変更呼び出しでこの token と束縛コンテキストの一致を要求し、**発行時と異なるコンテキストからの使用（別アカウント／申請者、別操作種別、別インスタンス、想定外の経路）は拒否**して `rejected` にする。
-- **端末バインディングだけでは中継（リレー）を防げない。** session token は bearer なので、転送されればどの端末からでも使える。**口座開設等の eKYC では、プラットフォームに応じた端末整合性アテステーション検証を既定にする**。iOS では Apple の App Attest（`DCAppAttestService` の `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`、DeviceCheck の `DCDevice` は用途が異なり単独では不足）、Android では **Google Play Integrity API**（または Key Attestation）を用いる。サーバーが発行した **challenge をこのセッションの nonce（または `nonce || user_id || operation_type` のハッシュ）と同一の値にコミット**し、iOS では `clientDataHash` に、Android では `requestHash` にそれを含めて assertion / token を作り、サーバーが challenge の一致・アテステーション署名（iOS では Apple ルートへの連鎖、`rpIdHash == SHA256("<TeamID>.<BundleID>")`、本番用 `aaguid`〔開発環境用 `appattestdevelop` の本番拒否〕、Android では Google Play Integrity API レスポンスの `packageName`・`certificateSha256Digest`・`appLicensingVerdict` 検証）・カウンタ単調増加・端末適合性（`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 等）を検証する。これで「正規アプリの、この端末インスタンスが、このセッションの nonce に対して」署名したことまで縛れる。非対応端末（古い OS 等）向けのフォールバックを持つ場合は、そのセッションを目視審査キューへ回すなど扱いを分ける。attestation object / authenticator data の各フィールド検証・カウンタ許容差・キー失効時の再登録・Apple ルート証明書のピン留め・Play Integrity 判定基準は各社の一次ドキュメントで実装前に確認すること（`未確認事項`）。
+- **端末バインディングだけでは中継（リレー）を防げない。** session token は bearer なので、転送されればどの端末からでも使える。**口座開設等の eKYC では、プラットフォームに応じた端末整合性アテステーション検証を既定にする**。iOS では Apple の App Attest（`DCAppAttestService` の `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`、DeviceCheck の `DCDevice` は用途が異なり単独では不足）、Android では **Google Play Integrity API**（または Key Attestation）を用いる。サーバーが発行した **challenge を、初回鍵登録（`attestKey`）時はこのセッションの nonce（または `nonce || user_id || operation_type` のハッシュ）に、署名提出等の状態変更リクエスト（`generateAssertion` / `requestHash`）時は下記「クロスアーティファクト」の正準ペイロードハッシュ（`SHA256(artifact || nonce || session_id)` 等）にコミット**し、iOS では `clientDataHash` に、Android では `requestHash` にそれを含めて assertion / token を作り、サーバーが challenge の一致・アテステーション署名（iOS では Apple ルートへの連鎖、`rpIdHash == SHA256("<TeamID>.<BundleID>")`、本番用 `aaguid`〔開発環境用 `appattestdevelop` の本番拒否〕、Android では Google Play Integrity API レスポンスの `packageName`・`certificateSha256Digest`・`appLicensingVerdict` 検証）・カウンタ単調増加・端末適合性（`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 等）を検証する。これで「正規アプリの、この端末インスタンスが、このセッションの nonce と送信ペイロードに対して」署名したことまで縛れる。非対応端末（古い OS 等）向けのフォールバックを持つ場合は、そのセッションを目視審査キューへ回すなど扱いを分ける。attestation object / authenticator data の各フィールド検証・カウンタ許容差・キー失効時の再登録・Apple ルート証明書のピン留め・Play Integrity 判定基準は各社の一次ドキュメントで実装前に確認すること（`未確認事項`）。
 - 端末バインディングは「アプリが正規」を示すだけで、「カードと PIN を持つ人間が本人」を示すものではない。後者は JPKI の署名検証と有効性確認、および（ヘ方式時は）容貌の突合で担保する。
 
 ## リプレイ・中継対策
 
-- **nonce の単回性 ＋ 短 TTL**（上記）。同じ nonce・同じ署名値が二度出てきたら再利用として `rejected`。過去に受理した署名のハッシュを一定期間記録し、突合する。
+- **nonce の単回性 ＋ 短 TTL**（上記）。異なる `Idempotency-Key`（または別セッション）で同じ nonce・同じ署名値が二度出てきた場合、非終端セッションであれば再利用として `rejected` へ遷移させ、既に終端状態（`completed` / `rejected` / `expired`）に達しているセッションに対するリプレイ要求は終端状態を変更せずに HTTP 4xx で拒否する（同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送は下記 `## 冪等性` に従う）。過去に受理した署名のハッシュを一定期間記録し、突合する。
 - **署名結果を「このセッションの nonce」に束縛。** `verifying` で、署名対象データに含まれる nonce が「サーバーが当該セッションに払い出した値そのもの」であることを照合する（`signature-verification` の nonce 突合ステップ）。別セッションで正当に作られた署名をこのセッションに持ち込めない。
 - **タイムスタンプ／有効期限チェック。** セッション作成時刻・nonce 発行時刻を記録し、各遷移で全体 TTL / nonce TTL を検査する。クロックはサーバー基準。
 - **アプリインスタンス束縛（App Attest / Play Integrity API）を既定にする**（上記「端末バインディング」）。転送された署名 blob ＋ token を非正規アプリから持ち込む経路は、challenge ＝ nonce のアテステーション検証で塞ぐ。
@@ -74,7 +74,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 ## 冪等性
 
 - **状態変更する各呼び出し（開始、署名提出、再検証トリガ等）に Idempotency-Key を要求する。** アプリがリトライ時に同じ key を送れるようにし、サーバーは key ＋ セッション ID ＋ 対象状態 ＋ **正準リクエストボディの SHA-256 ハッシュ**の組で「最初の結果」を記録する。
-- **同じ key の再送はリクエストボディハッシュの一致を確認したうえで最初の結果をそのまま返す（または未完了の下流処理を再開する）。** 同一 `Idempotency-Key` で異なるペイロードが送られた場合は `409 Conflict`（または `422`）で即拒否する。2 度目の呼び出しで状態を二重に前進させない（`signed` を 2 回受けて 2 回検証しない、`completed` を 2 回確定しない）。同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送時は、既に保存済みの冪等レコードを先に解決してから App Attest の `counter > stored_counter` 検証を評価する（初回処理でカウンタ更新後に起きた通信断リトライを自己拒否しないため）。特に署名提出時は、**原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying`）の永続化を同一の原子的 DB トランザクションで実行**する。これにより、下流の `jlis-yukousei-kakunin` が一時的な 5xx・ネットワークエラーで失敗しても、同じ `Idempotency-Key` によるリトライが「nonce 消費済み」エラーにならず `verifying` から有効性確認を再開できる。なお、セッションが終端状態（`completed` / `rejected` / `expired`）に達した時点で、冪等ストア／`verifying` 状態に一時保持していた証明書 DER および生署名値は即座にパージ（暗号消去／削除）し、分離された犯収法・古物営業法証跡ストア以外には残さない（`signature-verification` / `doui-jouhou-kanri`）。
+- **同じ key の再送はリクエストボディハッシュの一致を確認したうえで最初の結果をそのまま返す（または未完了の下流処理を再開する）。** 同一 `Idempotency-Key` で異なるペイロードが送られた場合は `409 Conflict`（または `422`）で即拒否する。2 度目の呼び出しで状態を二重に前進させない（`signed` を 2 回受けて 2 回検証しない、`completed` を 2 回確定しない）。同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送時は、既に保存済みの冪等レコードを先に解決してから App Attest の `counter > stored_counter` 検証を評価する（初回処理でカウンタ更新後に起きた通信断リトライを自己拒否しないため。なお終端到達後は新規遷移用の `session_token` は失効済みであるが、同一 `Idempotency-Key` ＋同一ペイロードハッシュの再送時は束縛された `(session_id, user_id / applicant_id, app_instance_id)` コンテキストの認証を検証したうえでキャッシュ済み結果を返す）。特に署名提出時は、**原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying`）の永続化を同一の原子的 DB トランザクションで実行**する。これにより、下流の `jlis-yukousei-kakunin` が一時的な 5xx・ネットワークエラーで失敗しても、同じ `Idempotency-Key` によるリトライが「nonce 消費済み」エラーにならず `verifying` から有効性確認を再開できる。なお、セッションが終端状態（`completed` / `rejected` / `expired`）に達した時点で、冪等ストア／`verifying` 状態に一時保持していた証明書 DER および生署名値は即座にパージ（暗号消去／削除）し、分離された犯収法・古物営業法証跡ストア以外には残さない（`signature-verification` / `doui-jouhou-kanri`）。
 - 処理中に同じ key が来た場合は「処理中」を返し、並行実行しない（セッション単位のロック）。
 - 確定した結果（`rejected` / `completed` / 有効性確認の判定）はリトライで別の結果に化けさせない（`jlis-yukousei-kakunin` の「結果を別の結果に化けさせない」と同じ原則）。
 - PF事業者 API 呼び出しにも別途 Idempotency-Key を伝播し、二重課金・二重記録を防ぐ（`jlis-yukousei-kakunin`）。
@@ -127,7 +127,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-05
+## 最終確認日: 2026-12-06
 
 ## 未確認事項
 

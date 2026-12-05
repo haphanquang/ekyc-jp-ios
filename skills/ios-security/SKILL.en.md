@@ -59,6 +59,7 @@ public final class SecureBytes: @unchecked Sendable {
         }
     }
 
+    /// For high-sensitivity secrets (PINs, My Number, etc.), prefer writing directly via withUnsafeMutableBytes to avoid caller [UInt8] copies
     public convenience init(copying bytes: [UInt8]) {
         self.init(count: bytes.count)
         if let buffer = self.buffer, !bytes.isEmpty {
@@ -104,8 +105,9 @@ public final class SecureBytes: @unchecked Sendable {
 
     deinit { wipe() }
 }
-// When bridging to CoreNFC (NFCISO7816APDU), use Data(bytesNoCopy:rawPtr, count:buf.count, deallocator:.none) inside withUnsafeMutableBytes
-// to avoid extra heap copies while constructing the APDU, and call wipe() immediately after sendCommand completes (noting CoreNFC/XPC still copies internally).
+// When bridging to CoreNFC (NFCISO7816APDU), guard `let rawPtr = buf.baseAddress, buf.count > 0` inside withUnsafeMutableBytes,
+// use Data(bytesNoCopy:rawPtr, count:buf.count, deallocator:.none) to avoid extra heap copies while constructing the APDU,
+// and ensure NFCISO7816APDU is no longer retained before calling wipe() immediately after sendCommand completes (noting CoreNFC/XPC still copies internally).
 ```
 
 ## Communication (TLS and Pinning)
@@ -257,7 +259,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/> (iOS local data storage test. Don't put sensitive data in `UserDefaults` / plist / Core Data plaintext, Keychain `kSecAttrAccessible` should be least privilege. Retrieved 2026-09-08)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` (p.10 "JPKI+ (facial) overview," p.19 "Advanced fraud detection functions," p.20 "Liquid PAD / ISO/IEC 30107" — facial presentation attack detection (PAD for display/photo attacks), camera injection attack detection (hijacking camera control to inject virtual video), and face/identity reuse & warning-list checks; all server-side functions, not device app responsibilities)
 
-## Last Verified: 2026-12-04
+## Last Verified: 2026-12-06
 
 ## Unverified Items
 

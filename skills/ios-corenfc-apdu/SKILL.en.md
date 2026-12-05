@@ -194,6 +194,7 @@ extension CardReader {
     // Reads a single TLV (like a certificate's DER) at the beginning of the selected EF, exactly to the length indicated by the header.
     // Does not read the rest of the EF (padding). Throws if anything other than 90 00 / 62 82 (after handling 6C XX once) is returned at any point
     func readSelectedTLV(tag: NFCISO7816Tag, chunk: Int = 256) async throws -> Data {
+        guard (1...256).contains(chunk) else { throw ReaderError.invalidInput }
         let head = try await readBinary(offset: 0, length: 8, tag: tag)   // Sufficient for tag + length fields
         let total = try Self.tlvTotalLength(head)                         // Total length including header
         var result = Data(head.prefix(total))
@@ -257,7 +258,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — My Number Card is NFC Type-B, communication is ISO/IEC 7816-4 APDU. iOS implementation code is not in Vol.1 but checked as a premise. Retrieved on 2026-09-08)
 - `references/apdu-cheatsheet.md` (Byte arrays for SELECT / READ BINARY `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`, AIDs, SW1SW2 and certainty of each value)
 
-## Last Verified: 2026-12-03
+## Last Verified: 2026-12-06
 
 ## Unverified Items
 

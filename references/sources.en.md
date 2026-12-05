@@ -1,6 +1,6 @@
 # Source List (sources manifest)
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 The `sources-refresh` skill reads this file to detect changes in primary sources.
 If a URL changes, a document disappears, or a new document is added, update this table
@@ -34,7 +34,7 @@ Article excerpts are in `hourei-eKYC.md`. The `refresh.sh` script of `sources-re
 | L6 | Ordinance for Enforcement of the Secondhand Articles Dealer Act (current) (古物営業法施行規則（現行）) | 407M50400000010 | 407M50400000010_20260812_508M60400000017 | https://laws.e-gov.go.jp/law/407M50400000010 | 2026-10-05 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |
 | L7 | Secondhand Articles Dealer Act (the Act itself) (古物営業法（本法）) | 324AC0000000108 | 324AC0000000108_20250601_504AC0000000068 | https://laws.e-gov.go.jp/law/324AC0000000108 | 2026-10-05 | honnin-kakunin-houhou, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |
 | L8 | Mobile Phone Fraud Prevention Act (the Act itself) (携帯電話不正利用防止法（本法）) | 417AC1000000031 | 417AC1000000031_20260529_508AC0000000025 | https://laws.e-gov.go.jp/law/417AC1000000031 | 2026-11-24 | honnin-kakunin-houhou, doui-jouhou-kanri |
-| L9 | Ordinance for Enforcement of the Public Personal Authentication Act (current) (公的個人認証法施行規則（現行）) | 415M60000008120 | 415M60000008120_20260614_508M60004008011 | https://laws.e-gov.go.jp/law/415M60000008120 | 2026-11-24 | honnin-kakunin-houhou, platform-jigyousha, kihon-4-jouhou-doui, signature-verification, jlis-yukousei-kakunin, jpki-ap-riyousha, doui-jouhou-kanri |
+| L9 | Ordinance for Enforcement of the Public Personal Authentication Act (current) (公的個人認証法施行規則（現行）) | 415M60000008120 | 415M60000008120_20260614_508M60004008011 | https://laws.e-gov.go.jp/law/415M60000008120 | 2026-11-24 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, kihon-4-jouhou-doui, signature-verification, jlis-yukousei-kakunin, jpki-ap-riyousha, doui-jouhou-kanri |
 
 L5 (the Act on Prevention of Transfer of Criminal Proceeds itself) has no verbatim extract or recorded revision in `hourei-eKYC.md` and is not cross-checked by `refresh.sh` (L1–L3, L3b, L4, and L6–L9 are automatically cross-checked by `refresh.sh`).
 During `sources-refresh`, check `https://laws.e-gov.go.jp/api/2/law_revisions/419AC0000000022` if needed (as of 2026-11-27, the current enforced revision is `419AC0000000022_20260812_508AC0000000064`, and none of the 4 unenforced future revisions on e-Gov [2027-04-01 / 2027-06-09 Act No. 34 of 2026 / 2027-07-22 / 2027-10-01] amend Articles 4, 6, or 7 on verification and verification records). Note that L8 (Mobile Phone Fraud Prevention Act `417AC1000000031`) has 1 unenforced revision effective `2027-05-28` (`417AC1000000031_20270528_508AC0000000025`), updating terminology (e.g., "mobile voice communications carrier" → "mobile communications carrier") while retaining the 3-year preservation period in Article 4(2) (verified via e-Gov API v2 on 2026-12-01).

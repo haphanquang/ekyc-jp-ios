@@ -1,6 +1,6 @@
 # Primary Legal Text Excerpts for eKYC-Related Laws and Ordinances (e-Gov Law Search)
 
-Last Verified: 2026-12-04 (§2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
+Last Verified: 2026-12-06 (§1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
 
 This file contains excerpts retrieved from the primary source (e-Gov Law Search API) used by `method-map.md` and `skills/honnin-kakunin-houhou/SKILL.md` to establish method designations and effective dates. **Method designations shift with legal amendments.**
 Before implementation or legal determination, always re-verify the text of the relevant revision on e-Gov Law Search below.
@@ -47,9 +47,11 @@ Quoting the proviso at the end of the provision **verbatim** (confirmed via e-Go
 → The JPKI method ((ka) (カ)) cannot be used for confirmation at the time of transaction unless **the specified business operator itself is a "signature verifier."**
 See Section 4 below for the definition of "signature verifier." A platform operator may handle the setup of signature verification equipment and act as an agent for accreditation/notification, but the title of accreditation/notification belongs to the specified business operator (`platform-jigyousha`).
 
-### Article 19, Paragraph 1, Item 2 (ri) (リ) (Attachment of Electromagnetic Records to Confirmation Records)
+### Article 19, Paragraph 1, Item 2 (ha), (chi), and (ri) (ハ・チ・リ) (Attachment of Records/Electromagnetic Records to Confirmation Records)
 
-When verification of identifying matters is conducted by a method from **(wa) (ワ) to (yo) (ヨ)** (= (wa) (ワ), (ka) (カ), (yo) (ヨ); including (ka) (カ) = JPKI) of Article 6, Paragraph 1, Item 1, an "electromagnetic record sufficient to prove that verification of identifying matters was conducted by said method" must be attached to the confirmation record (in practice, the electronic signature and the signing certificate). The retention period for confirmation records is 7 years from the contract termination date, etc., pursuant to Article 6, Paragraph 2 of the Act on Prevention of Transfer of Criminal Proceeds.
+- **(ha) (ハ) (Method He = Art. 6, Para. 1, Item 1 (he) (ヘ))**: Attach "said facial image information for identity verification as well as the name, address, date of birth, and photograph information recorded on said semiconductor integrated circuit, or a copy thereof" (Art. 19, Para. 1, Item 2 (ha)).
+- **(chi) (チ) (Current Method Ru = Art. 6, Para. 1, Item 1 (ru) (ル))**: Attach "said specified electromagnetic record or a copy thereof" (Art. 19, Para. 1, Item 2 (chi)).
+- **(ri) (リ) ((wa) (ワ)–(yo) (ヨ) = Art. 6, Para. 1, Item 1 (wa)–(yo), including (ka) (カ) = JPKI)**: An "electromagnetic record sufficient to prove that verification of identifying matters was conducted by said method" (in practice, the electronic signature and the signing certificate) must be attached to the confirmation record **using an electromagnetic record** (Art. 19, Para. 1, Item 2 (ri)). The retention period for confirmation records is 7 years from the contract termination date, etc., pursuant to Article 6, Paragraph 2 of the Act on Prevention of Transfer of Criminal Proceeds.
 → The principle that "the consent service does not retain signing certificates" is **separate from this evidence attachment obligation under the Act on Prevention of Transfer of Criminal Proceeds**.
 Design the two in separate stores (`signature-verification` / `doui-jouhou-kanri`).
 

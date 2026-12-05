@@ -194,6 +194,7 @@ extension CardReader {
     // 選択中の EF の先頭にある TLV（電子証明書の DER など）1 個を、ヘッダが示す長さどおりに読む。
     // EF の残り（パディング）は読まない。どこかで 90 00 / 62 82（および 6C XX 再送後）以外が返れば throw する
     func readSelectedTLV(tag: NFCISO7816Tag, chunk: Int = 256) async throws -> Data {
+        guard (1...256).contains(chunk) else { throw ReaderError.invalidInput }
         let head = try await readBinary(offset: 0, length: 8, tag: tag)   // タグ＋長さフィールドに十分
         let total = try Self.tlvTotalLength(head)                         // ヘッダ込みの全長
         var result = Data(head.prefix(total))
@@ -257,7 +258,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— マイナンバーカードが NFC Type-B、通信は ISO/IEC 7816-4 の APDU。iOS 実装コードは Vol.1 には無いが前提として確認。取得日 2026-09-08）
 - `references/apdu-cheatsheet.md`（SELECT / READ BINARY のバイト列 `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`、AID、SW1SW2 と各値の確度）
 
-## 最終確認日: 2026-12-03
+## 最終確認日: 2026-12-06
 
 ## 未確認事項
 
