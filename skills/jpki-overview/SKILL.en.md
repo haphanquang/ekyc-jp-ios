@@ -29,7 +29,7 @@ There are two types of electronic certificates.
 | Signing certificate | Creation and transmission of electronic documents such as applications and contracts. Can verify that it is an "authentic document created and transmitted by the person themselves" | In principle age 15+ (*) | **Retains** | Expiration of validity period, change in four basic attributes (moving, marriage, etc.), death or moving overseas of the person, etc. |
 | User-authentication certificate | Logging into websites, etc. Proves only that "the person is the user themselves". Identifies the logged-in person by the issue number | No age limit (from age 0) | Does not retain | Expiration of validity period, death or moving overseas of the person, etc. (Not revoked by changes in the four basic attributes) |
 
-* Because a signing certificate is equivalent to a registered seal (*jitsuin*), under Ministry of Internal Affairs and Communications (MIC) operational rules, signing certificates are in principle not issued to persons under 15 years of age or adult wards (excluding exceptional applications accompanied by a statutory agent at the municipal counter, etc.; this is not a statutory provision of Article 3, Paragraph 2 of the Public Personal Authentication Act).
+Note: Because a signing certificate is equivalent to a registered seal (*jitsuin*), under Ministry of Internal Affairs and Communications (MIC) operational rules, signing certificates are in principle not issued to persons under 15 years of age or adult wards (excluding exceptional applications accompanied by a statutory agent at the municipal counter, etc.; this is not a statutory provision of Article 3, Paragraph 2 of the Public Personal Authentication Act).
 Electronic signatures using signing certificates can be subject to Article 3 (Presumption of Authentic Execution) of the Electronic Signatures Act.
 
 ## Actors and 2 Introduction Methods
@@ -115,7 +115,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://www.soumu.go.jp/kojinbango_card/03.html> (Ministry of Internal Affairs and Communications "Structure of the My Number Card under the Individual Number System, etc." — Signing certificates are equivalent to a registered seal and therefore in principle not issued to persons under 15. Retrieved 2026-11-28)
 - `references/hourei-eKYC.md` / `references/method-map.md` (Primary statutory excerpts for the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act, Secondhand Articles Dealer Act, and Public Personal Authentication Act, including method designations and enforcement dates)
 
-## Last Verified: 2026-12-05
+## Last Verified: 2026-12-07
 
 ## Unverified Items
 

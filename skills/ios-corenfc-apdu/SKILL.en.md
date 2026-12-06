@@ -29,7 +29,8 @@ For JPKI PIN verification and electronic signature generation procedures, see `j
 ```swift
 import CoreNFC
 
-final class CardReader: NSObject, NFCTagReaderSessionDelegate {
+// Marked @unchecked Sendable because session is guarded by sessionLock (@preconcurrency import CoreNFC may be needed depending on the Xcode SDK)
+final class CardReader: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendable {
     private var session: NFCTagReaderSession?
     private let sessionLock = NSLock()
 
@@ -258,7 +259,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — My Number Card is NFC Type-B, communication is ISO/IEC 7816-4 APDU. iOS implementation code is not in Vol.1 but checked as a premise. Retrieved on 2026-09-08)
 - `references/apdu-cheatsheet.md` (Byte arrays for SELECT / READ BINARY `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`, AIDs, SW1SW2 and certainty of each value)
 
-## Last Verified: 2026-12-06
+## Last Verified: 2026-12-07
 
 ## Unverified Items
 

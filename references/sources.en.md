@@ -1,6 +1,6 @@
 # Source List (sources manifest)
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 The `sources-refresh` skill reads this file to detect changes in primary sources.
 If a URL changes, a document disappears, or a new document is added, update this table
@@ -41,7 +41,7 @@ During `sources-refresh`, check `https://laws.e-gov.go.jp/api/2/law_revisions/41
 
 ## PDF Documents
 
-The `Skills Used` column lists the directory names of skills that cite the PDF in their `## Sources` section or refer to it in the body text as supporting material
+The `Skills Used` column lists the directory names of skills that cite the PDF in their `## References` section or refer to it in the body text as supporting material
 (e.g., `platform-jigyousha` refers to each operator "guide" (ご案内) from the operator list in the table in its body text).
 `(unused)` marks documents not currently referenced by any skill. They are candidate materials for future skills
 and are not deleted.

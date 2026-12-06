@@ -29,7 +29,8 @@ JPKI の PIN 照合・電子署名生成の手順が必要なら `jpki-ap-shomei
 ```swift
 import CoreNFC
 
-final class CardReader: NSObject, NFCTagReaderSessionDelegate {
+// session は sessionLock で保護されているため @unchecked Sendable とする（Xcode の CoreNFC SDK 定義により @preconcurrency import CoreNFC が必要な場合あり）
+final class CardReader: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendable {
     private var session: NFCTagReaderSession?
     private let sessionLock = NSLock()
 
@@ -258,7 +259,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— マイナンバーカードが NFC Type-B、通信は ISO/IEC 7816-4 の APDU。iOS 実装コードは Vol.1 には無いが前提として確認。取得日 2026-09-08）
 - `references/apdu-cheatsheet.md`（SELECT / READ BINARY のバイト列 `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`、AID、SW1SW2 と各値の確度）
 
-## 最終確認日: 2026-12-06
+## 最終確認日: 2026-12-07
 
 ## 未確認事項
 

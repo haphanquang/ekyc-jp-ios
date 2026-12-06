@@ -141,7 +141,7 @@ func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = 
 ```
 
 The input field should use `.numberPad` (4, 12, or 14 digits) / `.asciiCapable` (for signature), `isSecureTextEntry = true`, and `textContentType` should not be set (do not target for automatic password entry/saving). The above code was tested in Swift 6 language mode on 2026-09-25 (full-width input, digit count violations, `63 C0` / `63 C2` / `63 00` / `69 83`).
-* Note: `pinBytes` in this sample code takes `String` for demonstration purposes. In financial-grade production implementations, to avoid heap copies (Copy-on-Write) managed by Swift's String/Array ARC, use `SecureBytes` (`UnsafeMutablePointer` + `memset_s`) as described in `ios-security` directly from the UI input layer and zero it immediately after APDU transmission.
+Note: `pinBytes` in this sample code takes `String` for demonstration purposes. In financial-grade production implementations, to avoid heap copies (Copy-on-Write) managed by Swift's String/Array ARC, use `SecureBytes` (`UnsafeMutablePointer` + `memset_s`) as described in `ios-security` directly from the UI input layer and zero it immediately after APDU transmission.
 
 ## UX Guidelines
 
@@ -189,7 +189,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - https://services.digital.go.jp/mynumbercard/info-passcode/ (Digital Agency "My Number Card Surface Input Assistance PIN" — 4 digits, locks after 3. Card surface AP reading 14-digit inquiry number locks after 10 consecutive errors. HTTP 200. Retrieved 2026-09-08)
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html (Matsuyama City "Releasing Inquiry Number B Lock" — Inquiry Number B (14 digits) locks after 10 consecutive errors, face recognition locks after 10 consecutive failures, release at municipal office. HTTP 200. Retrieved 2026-09-08)
 
-## Last Verified: 2026-12-04
+## Last Verified: 2026-12-07
 
 ## Unverified Items
 

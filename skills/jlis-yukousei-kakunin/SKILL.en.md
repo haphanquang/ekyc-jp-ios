@@ -36,7 +36,7 @@ There are two methods for referring to revocation information: "CRL provision me
 | Update Frequency | Updated daily (**about once a day, exact time unverified**) | Updated every 15 minutes |
 | Immediacy | Time lag of up to about 1 day due to periodic updates | Close to real-time |
 | Offline | Offline verification possible on PF operator side | Communication to responder required |
-| Fees | 20 yen/case for signing, 2 yen/case for user-authentication (Free for the time being from Jan 2023; CRL is permanently free and OCSP is free until 2027-03-31 per Guidelines v1.8 Ch. 4(3)イ. Details in `platform-jigyousha` / `jpki-overview`) | Same as left (Difference by method in `platform-jigyousha` / `jpki-overview`) |
+| Fees | 20 yen/case for signing, 2 yen/case for user-authentication (Free for the time being from Jan 2023; CRL is permanently free and OCSP is free until 2027-03-31 per Guidelines v1.8 Chapter 4(3)b. Details in `platform-jigyousha` / `jpki-overview`) | Same as left (Difference by method in `platform-jigyousha` / `jpki-overview`) |
 
 - For eKYC (like opening an account), you want to check the **latest status at the time of application**, so the highly real-time **OCSP responder method is often suitable**. If using the CRL method, record the `thisUpdate` / `nextUpdate` of the referenced CRL (or the reference time provided by the PF operator) and the acquisition time in the audit log, to be able to explain the time lag.
 - **In the CRL method, treat as fail closed (RFC 5280) if any of the following fail or trigger: CRL digital signature verification against the exact issuing J-LIS CA public key (matching CA type and generation with `cRLSign`, per `references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① (ｱ) c, printed p.56), exact DER match between CRL `issuer` and issuing CA `subject`, monotonic `crlNumber` check (rejecting rollback to an older `crlNumber`), rejection of unrecognized critical CRL extensions or critical CRL entry extensions (RFC 5280 §5.2–5.3), or freshness checks (`thisUpdate` in the future, `nextUpdate` before the current time [expired CRL], or `nextUpdate` omitted [permitted by RFC 5280 syntax; do not cache indefinitely—treat as fail-closed when exceeding a bounded freshness window from `thisUpdate`]).** (Apply these CRL parsing, signature verification, and freshness checks strictly on the PF operator / self-certified signature verifier side—or when the PF API exposes CRL metadata—without directly querying J-LIS in violation of Rule 1). Except for allowable clock skew (around 1–2 minutes, strictly at most 5 minutes), never interpret absence from an unverified, rolled-back, out-of-validity, or stale revocation list as "valid". Keep server time synchronized accurately via NTP. If the PF operator specifies a reference time, evaluate based on that.
@@ -114,7 +114,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 
 (Note) Revocation reasons and reason codes are consolidated in PDF 06 which summarizes the primary descriptions. See `platform-jigyousha` for operator lists and implementation examples.
 
-## Last Verified: 2026-12-06
+## Last Verified: 2026-12-07
 
 ## Unverified Items
 

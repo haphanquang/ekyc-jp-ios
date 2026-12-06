@@ -92,9 +92,9 @@ PDF 09 Detailed Explanation 4, PDF 05 §5(6) A ②.
 
 ## 15-Item Compliance Checklist
 
-Verify that the 15 items of PDF 09 "II Details and Supplementary Explanations of Consent Matters" are reflected on the consent screen and in your operations. **For the wording of each item and whether it is [Required] / [Optional], `kihon-4-jouhou-doui` "15 items described in 'Details and Supplementary Explanations of Consent Matters'" is the source of truth.** Here, only the implementation verification perspectives are listed.
+Verify that the 15 items of PDF 09 "II Details and Supplementary Explanations of Consent Matters" are reflected on the consent screen and in your operations. **For the wording of each item and whether it is [Required] / [Optional], `kihon-4-jouhou-doui` "15 Items to State in 'Details and Supplementary Explanations of Consent Items'" is the source of truth.** Here, only the implementation verification perspectives are listed.
 
-- [ ] **1 Provision Agency -> Head Office [Required]:** Does it state that it will request via a PF operator from the Agency, and that consented info + issuance number will be provided? Does it include that it won't be provided while the certificate is revoked?
+- [ ] **1 Provision Agency -> Head Office [Required]:** Does it state that it will request via a PF operator from the Agency, and that the Agency provides consented info + issuance number to the PF operator (with provision scope to the SP operator)? Does it include that it won't be provided while the certificate is revoked?
 - [ ] **2 Provision PF Operator -> Head Office [Optional]:** If applicable, is it stated?
 - [ ] **3 Purpose of Use [Required]:** Is the purpose of using the latest 4 info acquired from the Agency specifically defined and published on a website, etc.? Is there a procedure to notify/publish changes?
 - [ ] **4 Disclosure Request Procedure [Required]:** Are the procedures in `## Handling Disclosure Requests` (identity verification, prescribed format, fee, later reply) prepared and guided in the consent matters?
@@ -109,7 +109,7 @@ Verify that the 15 items of PDF 09 "II Details and Supplementary Explanations of
 - [ ] **13 Inquiries/Revocation via User Client Software [Required]:** Does it state that the user can inquire/revoke themselves via JPKI Mobile, with the Agency's download URL? Is there a flow to fetch revocation info (via PF operator)?
 - [ ] **14 Re-consent after Revocation via User Client Software [Optional]:** Does it state that re-consenting via JPKI Mobile is not possible, and must be done at the head office My Page / contact point?
 - [ ] **15 Contact Point [Required]:** Are company name, address, and TEL listed?
-- [ ] **Structure of Consent Screen:** Does it meet the "Requirements for the Consent Screen" in `kihon-4-jouhou-doui` (independent title, summary, Agree/Disagree, link to detailed explanation)?
+- [ ] **Structure of Consent Screen:** Does it meet the "Consent Screen Requirements" in `kihon-4-jouhou-doui` (independent title, summary, Agree/Disagree, link to detailed explanation)?
 - [ ] Did you consider using Mynaportal's "Personal Consent Acquisition Support Service" to acquire consent from existing customers? (PDF 11, `kihon-4-jouhou-doui`).
 
 ## References
@@ -123,7 +123,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/jpki-introduction.ja.md` (§6.1 "Latest User Info (4 Attributes) Provision Service" started May 16, 2023, §6.1.1 "Personal Consent Acquisition Support Service" started Oct 29, 2024. Digital Agency, retrieved 2026-09-07).
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)". §6.1 has overview of this service, consent notes docs, link to PF operator list. Retrieved 2026-09-07)
 
-## Last Verified: 2026-12-06
+## Last Verified: 2026-12-07
 
 ## Unverified Items
 

@@ -1,6 +1,6 @@
 # APDU / AID / SW1SW2 Cheat Sheet
 
-Last Verified: 2026-12-04
+Last Verified: 2026-12-07
 
 > Official J-LIS (Japan Agency for Local Authority Information Systems) technical specifications require an NDA. This table is compiled from public information (TrustDock explanatory articles, personal blogs,
 > and OSS implementations), and items marked `unverified` must be verified before implementation.
@@ -70,7 +70,7 @@ Last Verified: 2026-12-04
 | For Individual Number (Verification Number A, 12 digits) | 12-digit My Number (an inquiry number based on values printed on the card face, not a memorized fixed PIN) | unverified (highly likely to be "10 times" like Verification Number B, but no primary source explicitly stating the lock attempt limit for Verification Number A could be confirmed) | digital.go.jp AP configuration document. The 12 digits are used to verify the accuracy of visual entry from the card face. Use of the Individual Number is restricted to administrative affairs listed in the Appended Table of the My Number Act |
 | (Reference) For Basic Resident Register | 4 digits | 3 (single source only, needs verification: Nerima Ward. Multiple municipal websites state "3 times") | Not normally used in eKYC. J-LIS primary documentation is `unverified` |
 
-## Sources
+## References
 
 - https://zenn.dev/trustdock/articles/66a228895294bc (TrustDock "Introduction to Public Personal Authentication (JPKI)") — NFC Type-B, ISO 7816 APDU, signing PIN 6–16 alphanumeric characters (5 failures), user-authentication 4 digits, card-face input-assist PIN 3 failures. No hexadecimal values for AID or APDU listed.
 - https://tex2e.github.io/blog/protocol/jpki-mynumbercard-with-apdu ("Creating Signature Data with My Number Card and APDU") — JPKI-AP AID `D3 92 F0 00 26 01 00 00 00 01`, SELECT `00 A4 04 0C` / `00 A4 02 0C`, VERIFY `00 20 00 80`, COMPUTE DIGITAL SIGNATURE `80 2A 00 80`, READ BINARY INS `B0`, EF-ID examples (signing private key `00 1A`, signing PIN `00 1B`, signing certificate `00 01`, authentication = user-authentication private key `00 17`, authentication = user-authentication PIN `00 18`, authentication = user-authentication certificate `00 0A`), uses `80 2A 00 80` for authentication (user-authentication) as well (VERIFY example `00 20 00 80 04 31 32 33 34` in 4-digit ASCII), implementation example sending SHA-256 DigestInfo (RFC 8017 compliant prefix `30 31 30 0D 06 09 60 86 48 01 65 03 04 02 01 05 00 04 20` + 32B; where tex2e writes `0B`, it is a typo) to `80 2A 00 80` with Lc=`33`, `SHA256withRSA` / PKCS#1 v1.5, obtaining total length of certificate from leading 4B length and splitting READ BINARY, `90 00`. Retrieved 2026-09-08.

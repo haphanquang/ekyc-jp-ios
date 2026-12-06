@@ -117,7 +117,7 @@ certificate（subject または JPKI 拡張領域）の表記と利用者入力�
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」。§5 認証の仕組み、有効性確認の方式、電子証明書の種類、機能拡充。取得日 2026-09-08）
 - <https://www.jpki.go.jp/ca/ca_rules4.html>（利用者証明用認証局の運営に関する情報。自己署名証明書 `authca01.cer`（2015-10-20 〜 2025-10-19 期限切れ・除外）、`authca02.cer`（2019–2029）、`authca03.cer`（2023–2033）、フィンガープリント `auth_fingerprint.pdf`、運用規程 CP/CPS。再確認日 2026-12-03）
 
-## 最終確認日: 2026-12-06
+## 最終確認日: 2026-12-07
 
 ## 未確認事項
 
