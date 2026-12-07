@@ -42,7 +42,7 @@ description: マイナンバーカードの署名用電子証明書 読み取り
   - `63 CX`: 不一致。下位ニブル `X` が残り試行回数（ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認`）。**自動リトライしない。** 残回数の提示・ロック手前の警告・ロック時の解錠導線は `pin-lock-handling` に委譲する。
   - `69 83` / `69 84` / `63 C0`: ロック済み／使用不可。`pin-lock-handling` 参照。
 - [ ] **4. 署名用秘密鍵の EF を SELECT** — `00 A4 02 0C 02 00 1A`（EF-ID は tex2e。MSE / Manage Security Environment は tex2e の手順には無い。`未確認`）。
-- [ ] **5. COMPUTE DIGITAL SIGNATURE** — `80 2A 00 80` + アプリが to-be-signed から計算した SHA-256 ハッシュ（「前提」の 3）で作った DigestInfo（DER）。tex2e の実装例では SHA-256 の DigestInfo プレフィックス（RFC 8017 準拠）`30 31 30 0D 06 09 60 86 48 01 65 03 04 02 01 05 00 04 20` に 32 バイトのハッシュを連結し、Lc=`33`（0x33 = 51 = プレフィックス 19 + ハッシュ 32）で送る（`入力を DigestInfo とする点は tex2e 1 ソースのみ・要検証`）。応答データが RSA-2048 の署名値（256 バイト・要検証）、末尾 SW が `90 00`。
+- [ ] **5. COMPUTE DIGITAL SIGNATURE** — `80 2A 00 80` + アプリが to-be-signed から計算した SHA-256 ハッシュ（「前提」の 3）で作った DigestInfo（DER）。tex2e の実装例では SHA-256 の DigestInfo プレフィックス（RFC 8017 準拠）`30 31 30 0D 06 09 60 86 48 01 65 03 04 02 01 05 00 04 20` に 32 バイトのハッシュを連結し、Lc=`33`（0x33 = 51 = プレフィックス 19 + ハッシュ 32）および末尾 Le=`00`（Case 4S、`references/apdu-cheatsheet.md`）で送る（`入力を DigestInfo とする点は tex2e 1 ソースのみ・要検証`）。応答データが RSA-2048 の署名値（256 バイト・要検証）、末尾 SW が `90 00`。
 
 ```swift
 extension CardReader {
@@ -127,7 +127,7 @@ READ BINARY で 256 バイト超を読む際のマイナンバーカードの正
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— NFC Type-B、ISO 7816 APDU、署名用 暗証番号 6〜16 英数字・失敗 5 回でロック。取得日 2026-09-08）
 - <https://www.jpki.go.jp/procedure/password.html>（J-LIS「公的個人認証サービス ポータルサイト」— 署名用電子証明書のパスワード（6〜16桁の英数字）は 5 回連続で間違えるとロック。取得日 2026-09-08）
 
-## 最終確認日: 2026-12-02
+## 最終確認日: 2026-12-08
 
 ## 未確認事項
 

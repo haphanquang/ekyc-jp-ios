@@ -42,7 +42,7 @@ Send the following sequentially within a single session. Abort if the response S
   - `63 CX`: Mismatch. The lower nibble `X` is the remaining trial count (ISO/IEC 7816-4 standard value. Primary source for JPKI specifics is `Unverified`). **Do not auto-retry.** Delegate presenting the remaining count, warning before lock, and unlocking flow at lock to `pin-lock-handling`.
   - `69 83` / `69 84` / `63 C0`: Locked / unusable. See `pin-lock-handling`.
 - [ ] **4. SELECT the EF for signing private key** — `00 A4 02 0C 02 00 1A` (EF-ID is from tex2e. MSE / Manage Security Environment is not in tex2e's procedure. `Unverified`).
-- [ ] **5. COMPUTE DIGITAL SIGNATURE** — `80 2A 00 80` + DigestInfo (DER) built from the SHA-256 hash that the app computed from the to-be-signed data (item 3 of "Prerequisites"). In tex2e's implementation example, the 32-byte hash is appended to the SHA-256 DigestInfo prefix (RFC 8017 compliant) `30 31 30 0D 06 09 60 86 48 01 65 03 04 02 01 05 00 04 20`, and sent with Lc=`33` (0x33 = 51 = prefix 19 + hash 32) (`using DigestInfo as input is from tex2e only, 1 source, requires verification`). The response data is the RSA-2048 signature value (256 bytes, requires verification), and the trailing SW is `90 00`.
+- [ ] **5. COMPUTE DIGITAL SIGNATURE** — `80 2A 00 80` + DigestInfo (DER) built from the SHA-256 hash that the app computed from the to-be-signed data (item 3 of "Prerequisites"). In tex2e's implementation example, the 32-byte hash is appended to the SHA-256 DigestInfo prefix (RFC 8017 compliant) `30 31 30 0D 06 09 60 86 48 01 65 03 04 02 01 05 00 04 20`, and sent with Lc=`33` (0x33 = 51 = prefix 19 + hash 32) and trailing Le=`00` (Case 4S, `references/apdu-cheatsheet.md`) (`using DigestInfo as input is from tex2e only, 1 source, requires verification`). The response data is the RSA-2048 signature value (256 bytes, requires verification), and the trailing SW is `90 00`.
 
 ```swift
 extension CardReader {
@@ -127,7 +127,7 @@ The exact termination conditions (`61 xx` / `6C xx` presence, maximum length per
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — NFC Type-B, ISO 7816 APDU, signing PIN 6-16 alphanumeric chars, locks after 5 failures. Retrieved on 2026-09-08)
 - <https://www.jpki.go.jp/procedure/password.html> (J-LIS "Public Personal Authentication Service Portal Site" — Password for signing certificate (6 to 16 alphanumeric characters) locks upon 5 consecutive incorrect attempts. Retrieved on 2026-09-08)
 
-## Last Verified: 2026-12-02
+## Last Verified: 2026-12-08
 
 ## Unverified Items
 

@@ -18,7 +18,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - session token をアプリインスタンスに束縛し、別コンテキストからの再利用を弾く設計をするとき
 - リプレイ・中継（中継＝リレー）攻撃に対して、署名結果を「このセッションの nonce」に縛る仕組みを入れるとき
 - 状態変更する各呼び出しに Idempotency-Key を付け、リトライで二重に前進しないようにするとき
-- 容貌撮影を含むフロー（ヘ方式時）で、liveness / 真贋判定をサーバー側の責務として設計するとき
+- 容貌撮影を含むフロー（`JPKI+（容貌）` やヘ方式等）で、liveness / 真贋判定をサーバー側の責務として設計するとき
 - 状態遷移ごとの監査ログに何を残すか決めるとき
 
 アプリ側の IC 読取・署名生成は `jpki-ap-shomei` / `jpki-ap-riyousha`、署名検証は `signature-verification`、有効性確認は `jlis-yukousei-kakunin`、PF事業者 / SP事業者の役割分担は `platform-jigyousha` を参照。
@@ -29,10 +29,10 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 
 | 状態 | 何が起きた | 次に許される遷移 | タイムアウト |
 |---|---|---|---|
-| `created` | アプリがセッション開始を要求。サーバーが session token を発行し、要求元の `(user_id / applicant_id, operation_type, app_instance_id)` に束縛。まだ nonce は無い | `nonce_issued` / `card_read`（ヘ方式等の PAD 先行時） / `rejected` / `expired` | 全体 TTL |
-| `nonce_issued` | サーバーが CSPRNG で nonce を生成してセッションおよび `(user_id / applicant_id, operation_type, app_instance_id)` に束縛し、署名対象データ（本文 ＋ nonce の to-be-signed）を用意してアプリへ返した | `card_read` / `signed` / `rejected` / `expired` | nonce TTL（短。例: 数分） |
-| `card_read` | アプリが IC チップ読取と暗証番号 VERIFY を完了（ヘ方式時は容貌撮影＋サーバー側 PAD 判定も完了）。なお純粋な JPKI（カ方式／`jpki-ap-shomei`・`jpki-ap-riyousha`）では 1 回の NFC かざしで PIN `VERIFY`・署名生成・証明書読取が不可分に完了するため、独立通信せず `nonce_issued` → `signed` 直接遷移（または `{ signature, certificate }` 到着時に `card_read` ＋ `signed` を同時記録）してよい。ヘ方式等では容貌撮影とサーバー側 PAD（`card_read`）がカードかざし前の短い署名用 `nonce` TTL を消費しないよう、`created` → `card_read`（PAD 完了）→ `nonce_issued` → `signed` の順序を採ってよい | `nonce_issued`（PAD 先行時） / `signed` / `rejected` / `expired` | 全体 TTL |
-| `signed` | アプリが nonce 入りデータへの電子署名（＋証明書 DER、ヘ方式時は署名付き容貌画像）をサーバーへ送信した（純粋な JPKI の 1 回 NFC かざしでは `nonce_issued` → `signed` の直接遷移、または `card_read` ＋ `signed` の一括記録を許容し、状態飛ばしとして拒否しない） | `verifying` / `rejected` / `expired` | 全体 TTL |
+| `created` | アプリがセッション開始を要求。サーバーが session token を発行し、要求元の `(user_id / applicant_id, operation_type, app_instance_id)` に束縛。まだ nonce は無い | `nonce_issued` / `card_read`（`JPKI+（容貌）` やヘ方式等の PAD 先行時） / `rejected` / `expired` | 全体 TTL |
+| `nonce_issued` | サーバーが CSPRNG で nonce を生成してセッションおよび `(user_id / applicant_id, operation_type, app_instance_id)` に束縛し、署名対象データ（JPKI 時は本文 ＋ nonce の to-be-signed、ヘ方式等の非 JPKI 時は提出ペイロード紐付け用チャレンジ）を用意してアプリへ返した | `card_read` / `signed` / `rejected` / `expired` | nonce TTL（短。例: 数分） |
+| `card_read` | アプリが IC チップ読取と暗証番号 VERIFY を完了（容貌撮影を含むフロー時は容貌撮影＋サーバー側 PAD 判定も完了）。なお純粋な JPKI（カ方式／`jpki-ap-shomei`・`jpki-ap-riyousha`）では 1 回の NFC かざしで PIN `VERIFY`・署名生成・証明書読取が不可分に完了するため、独立通信せず `nonce_issued` → `signed` 直接遷移（または `{ signature, certificate }` 到着時に `card_read` ＋ `signed` を同時記録）してよい。`JPKI+（容貌）`（カ方式＋容貌撮影）等の署名付き容貌フローでは容貌撮影とサーバー側 PAD（`card_read`）がカードかざし前の短い署名用 `nonce` TTL を消費しないよう、`created` → `card_read`（PAD 完了）→ `nonce_issued` → `signed` の順序を採ってよい（なお純粋なヘ方式〔`kenmen-nyuryoku-hojo-ap`＋`kenmen-jikou-kakunin-ap`＋容貌〕自体は JPKI 電子署名・証明書 DER・`jlis-yukousei-kakunin` を伴わない） | `nonce_issued`（PAD 先行時） / `signed` / `verifying`（非 JPKI のヘ方式等） / `rejected` / `expired` | 全体 TTL |
+| `signed` | アプリが JPKI 署名フロー（カ方式、`JPKI+（容貌）`〔容貌画像に JPKI 電子署名を付与〕、利用者証明等）において nonce 入りデータへの電子署名＋証明書 DER をサーバーへ送信した（純粋な JPKI の 1 回 NFC かざしでは `nonce_issued` → `signed` の直接遷移、または `card_read` ＋ `signed` の一括記録を許容し、状態飛ばしとして拒否しない）。純粋なヘ方式（非 JPKI）では電子署名を生成しないため本状態を経由せず `card_read` から `verifying`（App Attest/Play Integrity で nonce に束縛した IC 読取情報・顔写真・容貌の突合）へ進み、`jlis-yukousei-kakunin`（CRL/OCSP）は呼ばない | `verifying` / `rejected` / `expired` | 全体 TTL |
 | `verifying` | サーバーが署名検証・証明書チェーン・有効期限・**nonce 突合**・基本4情報突合を実行中（`signature-verification`） | `validity_checked` / `rejected` / `expired` | 処理タイムアウト＋全体 TTL |
 | `validity_checked` | PF事業者 API 経由で電子証明書の有効性確認が完了し「有効」だった（`jlis-yukousei-kakunin`）。失効・期限切れ・ネットワークエラー・タイムアウト時は fail-closed で `rejected` に落とし、決して `completed` に進めない | `completed` / `rejected` / `expired` | 処理タイムアウト＋全体 TTL |
 | `completed` | 全ステップ成功。確認記録を確定し、session token を失効 | （終端） | — |
@@ -40,7 +40,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 | `expired` | 全体 TTL または nonce TTL を超過。事由を記録し session token を失効 | （終端） | — |
 
 - **全体 TTL は短く保つ**（IC 読取・撮影・通信の現実的な所要時間 ＋ 余裕。長時間開いたセッションは攻撃者の作業時間になる）。具体値は運用・離脱率とのトレードオフで決め（標準推奨ベースラインは下記「nonce / チャレンジ」の「TTL の推奨基準」参照）、公式な一次推奨 SLA が存在しない点は `未確認事項` に残す。
-- 状態を飛ばす不正な遷移（`created` → `signed` 等）、許可されていない後退遷移、終端からの遷移はすべて拒否し `rejected` として監査に残す。正規の遷移パスは `operation_type` / フロー種別のゲーティングにより次の 2 系統のいずれかに厳格限定し、**`nonce_issued` ↔ `card_read` 間の循環遷移を禁止する**: (a) 純粋な JPKI（カ方式／`jpki-ap-shomei`・`jpki-ap-riyousha`）: `created` → `nonce_issued` → `signed`（1 回の NFC セッション内で PIN `VERIFY`・署名生成・証明書読取が不可分に実行されるため、直接遷移または `card_read` ＋ `signed` 一括記録を正当とみなし、状態飛ばしとして拒否しない）、(b) ヘ方式等の PAD 先行フロー: `created` → `card_read`（容貌撮影・PAD 完了）→ `nonce_issued` → `signed`（または `created` → `nonce_issued` → `card_read` → `signed` のいずれか一方向のみを許可）。
+- 状態を飛ばす不正な遷移（`created` → `signed` 等）、許可されていない後退遷移、終端からの遷移はすべて拒否し `rejected` として監査に残す。正規の遷移パスは `operation_type` / フロー種別のゲーティングにより次の 3 系統のいずれかに厳格限定し、**`nonce_issued` ↔ `card_read` 間の循環遷移を禁止する**: (a) 純粋な JPKI（カ方式／`jpki-ap-shomei`・`jpki-ap-riyousha`）: `created` → `nonce_issued` → `signed`（1 回の NFC セッション内で PIN `VERIFY`・署名生成・証明書読取が不可分に実行されるため、直接遷移または `card_read` ＋ `signed` 一括記録を正当とみなし、状態飛ばしとして拒否しない）、(b) JPKI 署名＋容貌撮影（ベンダー資料の `JPKI+（容貌）`＝法制上はカ方式＋容貌）等の PAD 先行フロー: `created` → `card_read`（容貌撮影・PAD 完了）→ `nonce_issued` → `signed`（または `created` → `nonce_issued` → `card_read` → `signed` のいずれか一方向のみを許可）、(c) 純粋なヘ方式（IC 読取＋容貌撮影、JPKI 電子署名なし）: `created` → `card_read`（容貌撮影・PAD 完了・IC 読取）→ `verifying`（または事前に `nonce_issued` を挟み App Attest / Play Integrity に nonce をコミットさせて `card_read` → `verifying` とし、`signed` および `jlis-yukousei-kakunin` は通らない）。
 - **セッション作成・nonce 発行のレート制限と同時セッション数制限**: `(user_id / applicant_id, operation_type)` ごとに同時アクティブセッション数の上限（例: 1 件、新規開始時は旧セッションを失効）と、セッション作成・nonce 発行・署名提出のレート制限を設ける。検証失敗時に nonce が消費済みとなる設計上、無制限な新規 nonce 再発行による CPU／PF事業者 API 枯渇を防ぎ、連続失敗や `pin-lock-handling` のカード閉塞シグナル時はセッションを停止・クールダウンする。
 - `verifying` / `validity_checked` での失敗は再試行の余地があるもの（ネットワーク・5xx）と確定失敗（署名不一致・失効）を区別する。確定失敗は即 `rejected`。再試行は `jlis-yukousei-kakunin` の有界リトライ設計に従い、上限到達で `rejected`。このとき、原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying` への遷移）の保存は**同一の原子的 DB トランザクション**で行い、下流の `jlis-yukousei-kakunin` 呼び出しが一時的な 5xx／ネットワークエラーで失敗した際に、同じ `Idempotency-Key` でのリトライが「nonce 消費済み」で失敗せず `verifying` から再開できるようにする。
 - **滞留セッションの回収（reaper）**: `created`〜`validity_checked` のどの状態でも、作成時刻からの全体 TTL・`nonce_issued` からの nonce TTL・各処理状態の処理タイムアウトを**バックグラウンドの定期ジョブ**でも検査し、超過したセッションを `expired`（処理中に下流が応答しない場合は `rejected`）へ落として監査エントリを残す。プロセス再起動・クラッシュ・下流の無応答で `verifying` / `validity_checked` のまま宙に浮くセッションを残さない。終端化のたびに session token を失効させる。
@@ -74,12 +74,12 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 ## 冪等性
 
 - **状態変更する各呼び出し（開始、署名提出、再検証トリガ等）に Idempotency-Key を要求する。** アプリがリトライ時に同じ key を送れるようにし、サーバーは key ＋ セッション ID ＋ 対象状態 ＋ **正準リクエストボディの SHA-256 ハッシュ**の組で「最初の結果」を記録する。
-- **同じ key の再送はリクエストボディハッシュの一致を確認したうえで最初の結果をそのまま返す（または未完了の下流処理を再開する）。** 同一 `Idempotency-Key` で異なるペイロードが送られた場合は `409 Conflict`（または `422`）で即拒否する。2 度目の呼び出しで状態を二重に前進させない（`signed` を 2 回受けて 2 回検証しない、`completed` を 2 回確定しない）。同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送時は、既に保存済みの冪等レコードを先に解決してから App Attest の `counter > stored_counter` 検証を評価する（初回処理でカウンタ更新後に起きた通信断リトライを自己拒否しないため。なお終端到達後は新規遷移用の `session_token` は失効済みであるが、同一 `Idempotency-Key` ＋同一ペイロードハッシュの再送時は束縛された `(session_id, user_id / applicant_id, app_instance_id)` コンテキストの認証を検証したうえでキャッシュ済み結果を返す）。特に署名提出時は、**原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying`）の永続化を同一の原子的 DB トランザクションで実行**する。これにより、下流の `jlis-yukousei-kakunin` が一時的な 5xx・ネットワークエラーで失敗しても、同じ `Idempotency-Key` によるリトライが「nonce 消費済み」エラーにならず `verifying` から有効性確認を再開できる。なお、セッションが終端状態（`completed` / `rejected` / `expired`）に達した時点で、冪等ストア／`verifying` 状態に一時保持していた証明書 DER および生署名値は即座にパージ（暗号消去／削除）し、分離された犯収法・古物営業法証跡ストア以外には残さない（`signature-verification` / `doui-jouhou-kanri`）。
+- **同じ key の再送はリクエストボディハッシュの一致を確認したうえで最初の結果をそのまま返す（または未完了の下流処理を再開する）。** 同一 `Idempotency-Key` で異なるペイロードが送られた場合は `409 Conflict`（または `422`）で即拒否する。2 度目の呼び出しで状態を二重に前進させない（`signed` を 2 回受けて 2 回検証しない、`completed` を 2 回確定しない）。同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送時は、既に保存済みの冪等レコードを先に解決してから App Attest の `counter > stored_counter` 厳格増加チェックを免除する（初回処理でカウンタ更新後に起きた通信断リトライを自己拒否しないため）。**ただし、冪等キャッシュへのヒットのみをもってアテステーション検証自体を省略してはならず**、非終端（`verifying` 再開）および終端後のいずれの再送においても、束縛された `(session_id, user_id / applicant_id, app_instance_id)` コンテキストの認証に加えて、App Attest assertion の署名および `clientDataHash` を暗号的に検証したうえで、**同一リクエストの純粋な再送（`counter == stored_counter` かつ保存済み assertion ハッシュと一致）または新規 assertion（`counter > stored_counter`）** のみを受け入れる（カウンタ逆行は即拒否）。特に署名提出時は、**原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying`）の永続化を同一の原子的 DB トランザクションで実行**する。これにより、下流の `jlis-yukousei-kakunin` が一時的な 5xx・ネットワークエラーで失敗しても、同じ `Idempotency-Key` によるリトライが「nonce 消費済み」エラーにならず `verifying` から有効性確認を再開できる。なお、セッションが終端状態（`completed` / `rejected` / `expired`）に達した時点で、冪等ストア／`verifying` 状態に一時保持していた証明書 DER および生署名値は即座にパージ（暗号消去／削除）し、分離された犯収法・古物営業法証跡ストア以外には残さない（`signature-verification` / `doui-jouhou-kanri`）。
 - 処理中に同じ key が来た場合は「処理中」を返し、並行実行しない（セッション単位のロック）。
 - 確定した結果（`rejected` / `completed` / 有効性確認の判定）はリトライで別の結果に化けさせない（`jlis-yukousei-kakunin` の「結果を別の結果に化けさせない」と同じ原則）。
 - PF事業者 API 呼び出しにも別途 Idempotency-Key を伝播し、二重課金・二重記録を防ぐ（`jlis-yukousei-kakunin`）。
 
-## 画像インジェクション対策（ヘ方式時）
+## 画像インジェクション対策（容貌撮影を含むフロー時）
 
 フローに容貌撮影を含む場合（IC チップ読取に容貌撮影を組み合わせる方法。「ヘ方式」等の号記号・適用時期は `honnin-kakunin-houhou` を参照）、**liveness / 真贋判定 / カメラインジェクション検知はサーバー側の責務**とする。
 
@@ -90,7 +90,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
   - **容貌パッシブ判定** — ランダムアクション（表情筋 ＋ フラッシュ）を省いても真贋を確認できる有償オプション。スコアが低い場合は目視確認へ（同 p10）。
   - 過去ユーザー同一人物判定・顔／本人特定事項の使いまわし判定・警告リスト判定（約 10,000 件の容貌データ等）との突合（同 p10・p19）。
 - **PAD（Presentation Attack Detection）の国際規格 `ISO/IEC 30107`** は実在の標準。LIQUID は「Liquid PAD」が第三者評価機関 Fime 社から `ISO/IEC 30107` の公式確認書を受領したとしている（同 p20）。自前実装・他ベンダー採用いずれでも、真贋判定の評価軸として `ISO/IEC 30107` を基準にできる。
-- 設計上の扱い: 容貌撮影を含むフロー（ヘ方式、または容貌撮影＋サーバー側 PAD を組み合わせるフロー）では `card_read` の完了条件に「サーバー側 liveness / 真贋判定（PAD）に合格」を含め、不合格は `rejected`。このとき、容貌撮影とサーバー側 PAD（`card_read`）がカードかざし前の短い署名用 `nonce` TTL を食い潰して期限切れにしないよう、撮影・PAD 完了後に署名用 `nonce` を払い出すか TTL を分離する。スコアが閾値未満のグレーゾーンは目視審査キューへ回し、自動で `completed` にしない。判定結果（スコア、判定モデル、警告リスト該当有無）を監査ログに残す。
+- 設計上の扱い: 容貌撮影を含むフロー（`JPKI+（容貌）`〔カ方式＋容貌撮影〕、または純粋なヘ方式〔IC 読取＋容貌撮影、JPKI 署名なし〕等）では `card_read` の完了条件に「サーバー側 liveness / 真贋判定（PAD）に合格」を含め、不合格は `rejected`。このうち `JPKI+（容貌）` のように JPKI 署名を伴うフローでは、容貌撮影とサーバー側 PAD（`card_read`）がカードかざし前の短い署名用 `nonce` TTL を食い潰して期限切れにしないよう、撮影・PAD 完了後に署名用 `nonce` を払い出すか TTL を分離する（一方、純粋なヘ方式は JPKI 電子署名を伴わず IC 内基本4情報・顔写真とセルフィーの突合を行う）。スコアが閾値未満のグレーゾーンは目視審査キューへ回し、自動で `completed` にしない。判定結果（スコア、判定モデル、警告リスト該当有無）を監査ログに残す。
 - 犯収法ヘ方式等における容貌画像の確認記録への添付・保存期間（契約終了日等から 7 年。施行規則第19条第1項第2号）は `honnin-kakunin-houhou`「確認記録の作成・保存」および `references/hourei-eKYC.md` を参照（同意情報ストアとの分離設計は `doui-jouhou-kanri`）。
 
 ## 監査
@@ -105,7 +105,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - 事由（成功、または失敗・拒否の理由コード: `nonce_mismatch` / `nonce_expired` / `signature_invalid` / `chain_invalid` / `four_info_mismatch` / `revoked` / `expired_cert` / `liveness_failed` / `token_context_mismatch` / `ttl_exceeded` / `idempotency_replay` 等）
 - nonce の識別子（生値は残さない）、Idempotency-Key
 - 関連する下流結果の参照 ID: 署名検証の結果 ID（`signature-verification`）、有効性確認の参照 ID・照会日時・確認方式（`jlis-yukousei-kakunin`）、liveness / 真贋判定のスコアと判定
-- ヘ方式時: 容貌の突合結果・警告リスト該当有無
+- 容貌撮影を含むフロー時（ヘ方式／`JPKI+（容貌）`）: 容貌の突合結果・警告リスト該当有無
 
 - ログは後から編集・削除できない設計にする（追記のみ、ハッシュチェーン／WORM ストレージ等。具体手段は運用要件で決める）。
 - 監査ログは犯収法の確認記録・確認方法の証跡につながる。**保存期間（確認記録は契約終了日等から 7 年）は `honnin-kakunin-houhou` の「確認記録の作成・保存」、方法の号記号は `honnin-kakunin-houhou` / `references/method-map.md` を参照し、このスキルで断定しない。**
@@ -127,7 +127,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-07
+## 最終確認日: 2026-12-08
 
 ## 未確認事項
 

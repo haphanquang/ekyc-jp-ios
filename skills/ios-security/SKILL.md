@@ -217,6 +217,7 @@ captureObserver = NotificationCenter.default.addObserver(
 ) { [weak self] _ in
     self?.updateScreenCaptureState()
 }
+// deinit 内で `if let captureObserver { NotificationCenter.default.removeObserver(captureObserver) }` により解放する
 ```
 
 ## 端末の健全性（任意）
@@ -261,7 +262,7 @@ captureObserver = NotificationCenter.default.addObserver(
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/>（iOS ローカルデータ保存テスト。`UserDefaults` / plist / Core Data 平文に機微データを置かない、Keychain の `kSecAttrAccessible` は最小権限。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（p.10「JPKI+（容貌）概要」、p.19「高度な不正検知判定機能」、p.20「Liquid PAD / ISO/IEC 30107」— 容貌真贋判定（ディスプレイ攻撃・写真攻撃の PAD）、カメラインジェクション攻撃判定（カメラ制御をハッキングし仮想映像に差し替える攻撃）、顔／本人特定事項の使いまわし・警告リスト判定。いずれもサーバー側機能で端末アプリの責務ではない）
 
-## 最終確認日: 2026-12-07
+## 最終確認日: 2026-12-08
 
 ## 未確認事項
 

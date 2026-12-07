@@ -29,7 +29,7 @@ An orientation reference that lists what information can be obtained from which 
 | JPKI-AP (Public Personal Authentication AP) / User-authentication | User-authentication certificate (no four basic attributes, includes issue number), signature value by private key | User-authentication PIN (4 digits) | 3 (Verified: J-LIS `jpki.go.jp`) | jpki-ap-riyousha |
 | Card-face input-assist AP | Four basic attributes (name, address, date of birth, gender), personal number (all text) | Card-face input-assist PIN (4 digits) or verification number B (14 digits = date of birth 6 digits + expiration year 4 digits + security code 4 digits; details in `pin-lock-handling`) | 4-digit PIN: 3 (Verified: My Number Card general site `kojinbango-card.go.jp`, Mynaportal FAQ, Digital Agency `services.digital.go.jp`) / Verification number B: 10 (Verified; details in `pin-lock-handling`) | kenmen-nyuryoku-hojo-ap |
 | Card-face verification AP | Card-face images (front, back), facial photo image, personal number (reading also requires input of an inquiry number) | Card-face verification (verification number B, 14 digits = date of birth 6 + expiration date 4 + security code 4) / Personal number (verification number A, My Number 12 digits) | Verification number B 10 (Verified: Digital Agency, municipalities, multiple vendor materials match) / Verification number A unverified | kenmen-jikou-kakunin-ap |
-| Juki AP | Basic Resident Register network related data (details unverified) | Basic Resident Register PIN (4 digits) | 3 (Standard municipal counter setting; typically not used in eKYC) | This skill (no dedicated skill) |
+| Juki AP | Basic Resident Register network related data (details unverified) | Basic Resident Register PIN (4 digits) | 3 (Standard municipal counter setting, 1 source only / needs verification; typically not used in eKYC) | This skill (no dedicated skill) |
 
 The lock count column is based on the "Number of Digits and Lock Counts for PINs" table in `references/apdu-cheatsheet.md` (that table is the primary record of values, sources, and certainties). Signing 5 times / User-authentication 3 times (J-LIS `jpki.go.jp`), the 4-digit PIN for card-face input-assist 3 times (`kojinbango-card.go.jp`, Digital Agency), and verification number B (14 digits) for the card-face verification AP 10 times (Digital Agency, municipalities, multiple vendors) have been verified through primary/official sites. The lock count for verification number A (My Number 12 digits), as well as AIDs and EF identifiers, are also marked as `未確認` (unverified) or `（1ソースのみ・要検証）` (single source, needs verification) in the same file.
 
@@ -55,7 +55,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - Live URL: <https://www.kojinbango-card.go.jp/faq_pin2/> (My Number Card General Site FAQ — The PIN for the card-face items input-assist app is 4 digits, locks after 3 incorrect entries. Acquired 2026-09-08)
 - Live URL: <https://services.digital.go.jp/mynumbercard/info-passcode/> (Digital Agency — Card-face input-assist PIN is 4 digits/locks after 3 times, 14-digit inquiry number for card-face AP reading locks after 10 times. Acquired 2026-09-08)
 
-## Last Verified: 2026-12-05
+## Last Verified: 2026-12-08
 
 ## Unverified Items
 
