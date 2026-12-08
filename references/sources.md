@@ -1,6 +1,6 @@
 # 出典一覧（sources manifest）
 
-最終更新: 2026-12-07
+最終更新: 2026-12-09
 
 `sources-refresh` スキルが本ファイルを読み取り、一次資料の差分を検出します。
 URL が変わった・資料が消えた・新規追加された場合は本表を更新し、
@@ -29,7 +29,7 @@ PDF は第三者の著作物のためリポジトリに含めません。`refres
 | L2 | 犯罪収益移転防止法施行規則（2027-04-01 未施行版） | 420M60000F5A001 | 420M60000F5A001_20270401_508M60000F5A005 | https://laws.e-gov.go.jp/law/420M60000F5A001?asof=2027-04-01 | 2026-09-10 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |
 | L3 | 携帯電話不正利用防止法施行規則（現行） | 417M60000008167 | 417M60000008167_20260806_508M60000008099 | https://laws.e-gov.go.jp/law/417M60000008167 | 2026-09-10 | honnin-kakunin-houhou |
 | L3b | 携帯電話不正利用防止法施行規則（2027-04-01 未施行版） | 417M60000008167 | 417M60000008167_20270401_508M60000008094 | https://laws.e-gov.go.jp/law/417M60000008167?asof=2027-04-01 | 2026-11-02 | honnin-kakunin-houhou |
-| L4 | 電子署名等に係る地方公共団体情報システム機構の認証業務に関する法律（公的個人認証法） | 414AC0000000153 | 414AC0000000153_20260614_506AC0000000059 | https://laws.e-gov.go.jp/law/414AC0000000153 | 2026-09-10 | honnin-kakunin-houhou, platform-jigyousha, jpki-overview, kihon-4-jouhou-doui, jlis-yukousei-kakunin, doui-jouhou-kanri |
+| L4 | 電子署名等に係る地方公共団体情報システム機構の認証業務に関する法律（公的個人認証法） | 414AC0000000153 | 414AC0000000153_20260614_506AC0000000059 | https://laws.e-gov.go.jp/law/414AC0000000153 | 2026-09-10 | honnin-kakunin-houhou, platform-jigyousha, jpki-overview, kihon-4-jouhou-doui, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |
 | L5 | 犯罪による収益の移転防止に関する法律（本法） | 419AC0000000022 | ― | https://laws.e-gov.go.jp/law/419AC0000000022 | 2026-09-09 | honnin-kakunin-houhou, platform-jigyousha, signature-verification, doui-jouhou-kanri |
 | L6 | 古物営業法施行規則（現行） | 407M50400000010 | 407M50400000010_20260812_508M60400000017 | https://laws.e-gov.go.jp/law/407M50400000010 | 2026-10-05 | honnin-kakunin-houhou, jpki-overview, platform-jigyousha, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |
 | L7 | 古物営業法（本法） | 324AC0000000108 | 324AC0000000108_20250601_504AC0000000068 | https://laws.e-gov.go.jp/law/324AC0000000108 | 2026-10-05 | honnin-kakunin-houhou, signature-verification, jlis-yukousei-kakunin, doui-jouhou-kanri |

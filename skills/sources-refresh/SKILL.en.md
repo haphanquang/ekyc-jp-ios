@@ -74,7 +74,7 @@ The script prints its messages in Japanese. The first column shows them verbatim
 | `!! PDF ではない/小さすぎる応答` (not a PDF / too small) | The response lacks a PDF header or is under 1KB (error page, etc.). The local PDF **was not modified**. | Same as above. The script does not `cp` to avoid erroneous overwrites. |
 | `same <法令名> (<リビジョン ID>)` (law name, revision ID) | The e-Gov law revision matches the record in `hourei-eKYC.md`. | No action needed. |
 | `CHANGED <法令名>` + `記録 = … / 現在 = …` (recorded / current) | The e-Gov law was amended, and the revision ID changed. | Execute step 8 (Update excerpts/IDs in `hourei-eKYC.md` -> Human matches method designations in `method-map.md` / `honnin-kakunin-houhou`). |
-| `?? 記録リビジョンが見つからない` (recorded revision not found) | The matching section of `hourei-eKYC.md` (`## 1.`–`## 7.`) has no `取得リビジョン` line. Happens when sections are renumbered. | Align the section numbers in `hourei-eKYC.md` with the 4th argument of `check_law` at the end of `refresh.sh`. |
+| `?? 記録リビジョンが見つからない` (recorded revision not found) | The matching section of `hourei-eKYC.md` (`## 1.`–`## 7.`, including `## 3b.`) has no `取得リビジョン` line. Happens when sections are renumbered. | Align the section numbers in `hourei-eKYC.md` with the 4th argument of `check_law` at the end of `refresh.sh`. |
 | `?? リビジョン ID を抽出できず` (revision ID not extracted) | No revision ID could be extracted from the e-Gov API response. | Check manually whether the API v2 response format has changed. |
 
 ## What to Do After CHANGED
@@ -94,7 +94,7 @@ The script prints its messages in Japanese. The first column shows them verbatim
 - Public Personal Authentication Service (For private businesses): https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction (Verified 2026-09-08)
 - e-Gov Law Search API v2: https://laws.e-gov.go.jp/api/2/law_data/ (Destination for matching revision IDs. Verified 2026-09-10)
 
-## Last Verified: 2026-12-03
+## Last Verified: 2026-12-09
 
 ## Unverified Items
 

@@ -69,7 +69,7 @@ description: 一次資料（digital.go.jp の JPKI 関連ページ・PDF、お�
 | `!! PDF ではない/小さすぎる応答` | 応答が PDF ヘッダを持たない、または 1KB 未満（エラーページ等）。ローカル PDF は**変更していない**。 | 同上。誤った上書きを避けるためスクリプトは `cp` しない。 |
 | `same <法令名> (<リビジョン ID>)` | e-Gov 法令のリビジョンが `hourei-eKYC.md` の記録と同一。 | 対応不要。 |
 | `CHANGED <法令名>` ＋ `記録 = … / 現在 = …` | e-Gov 法令が改正され、リビジョン ID が変わった。 | 手順 8 を実施（`hourei-eKYC.md` の抜粋・ID を更新 → `method-map.md`・`honnin-kakunin-houhou` の号記号を人が突合）。 |
-| `?? 記録リビジョンが見つからない` | `hourei-eKYC.md` の該当節（`## 1.`〜`## 7.`）に「取得リビジョン」行が無い。節番号を変えたときに起きる。 | `hourei-eKYC.md` の節番号と `refresh.sh` 末尾の `check_law` の第 4 引数を揃える。 |
+| `?? 記録リビジョンが見つからない` | `hourei-eKYC.md` の該当節（`## 1.`〜`## 7.`、`## 3b.` を含む）に「取得リビジョン」行が無い。節番号を変えたときに起きる。 | `hourei-eKYC.md` の節番号と `refresh.sh` 末尾の `check_law` の第 4 引数を揃える。 |
 | `?? リビジョン ID を抽出できず` | e-Gov API の応答からリビジョン ID を取り出せない。 | API v2 の応答形式が変わっていないか手動で確認する。 |
 
 ## CHANGED のあとにやること
@@ -91,7 +91,7 @@ description: 一次資料（digital.go.jp の JPKI 関連ページ・PDF、お�
 - 公的個人認証サービス（民間事業者向け）: https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction （2026-09-08 確認）
 - e-Gov 法令検索 API v2: https://laws.e-gov.go.jp/api/2/law_data/ （リビジョン ID の突合先。2026-09-10 確認）
 
-## 最終確認日: 2026-12-03
+## 最終確認日: 2026-12-09
 
 ## 未確認事項
 
