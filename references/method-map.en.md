@@ -260,6 +260,7 @@ not the to (ト) type (bank inquiry / small-amount transfer)**. Other than that,
 - e-Gov e-Laws: <https://laws.e-gov.go.jp/law/420M60000F5A001> (Ordinance for Enforcement of the Act on Prevention of Transfer of Criminal Proceeds; version not yet in force is
   `?asof=2027-04-01`), <https://laws.e-gov.go.jp/law/417M60000008167> (Ordinance for Enforcement of the Mobile Phone Fraud Prevention Act; version not yet in force is `?asof=2027-04-01`),
   <https://laws.e-gov.go.jp/law/414AC0000000153> (Public Personal Authentication Act),
+  <https://laws.e-gov.go.jp/law/419AC0000000022> (Act on Prevention of Transfer of Criminal Proceeds [Main Act], Article 6(2), etc.),
   <https://laws.e-gov.go.jp/law/407M50400000010> (Ordinance for Enforcement of the Secondhand Articles Dealer Act),
   <https://laws.e-gov.go.jp/law/324AC0000000108> (Secondhand Articles Dealer Act).
 - Ministerial Meeting on Crime Countermeasures, "Comprehensive Measures to Protect the Public from Fraud" (Decided June 18, 2024 (Reiwa 6)) — Government policy decision establishing the principle of unifying non-face-to-face identity verification for mobile phone subscriptions and financial account opening to IC chip reading of My Number Cards, etc. (phasing out image transmission methods).

@@ -61,7 +61,7 @@ description: 日本のeKYC（マイナンバーカード・公的個人認証JPK
 | PF／SP事業者の選定、CRL/OCSP、導入手続きを検討したい | `platform-jigyousha` |
 | iOSでICチップ読み取りを始めたい（プロジェクト設定・CoreNFC/APDU） | `ios-corenfc-apdu` |
 | 署名用電子証明書で電子署名を生成し、サーバーで検証したい | `ekyc-session-orchestration` → `ios-corenfc-apdu` → `jpki-ap-shomei` → `signature-verification` → `jlis-yukousei-kakunin` |
-| 利用者証明用電子証明書でチャレンジレスポンス認証をしたい | `ios-corenfc-apdu` → `jpki-ap-riyousha` → `ekyc-session-orchestration` |
+| 利用者証明用電子証明書でチャレンジレスポンス認証をしたい | `ekyc-session-orchestration` → `ios-corenfc-apdu` → `jpki-ap-riyousha` → `signature-verification` → `jlis-yukousei-kakunin` |
 | 券面入力補助APで基本4情報を取得したい | `ios-corenfc-apdu` → `kenmen-nyuryoku-hojo-ap` |
 | 券面画像・顔写真・個人番号を取得したい（※個人番号の取得は番号法上の根拠が必要。犯収法eKYCでは取得不可） | `ios-corenfc-apdu` → `kenmen-jikou-kakunin-ap` |
 | 暗証番号のロック・SW1SW2・ロック解除案内を扱いたい | `pin-lock-handling` |
@@ -92,7 +92,7 @@ description: 日本のeKYC（マイナンバーカード・公的個人認証JPK
 - `references/jpki-introduction.ja.md` — デジタル庁「公的個人認証サービス（JPKI）」
 - ライブ URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（取得日 2026-09-07）
 
-## 最終確認日: 2026-11-28
+## 最終確認日: 2026-12-11
 
 ## 未確認事項
 

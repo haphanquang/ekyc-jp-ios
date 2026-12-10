@@ -61,7 +61,7 @@ Total of 19 skills in 3 tiers + maintenance (including this router). First, iden
 | Consider PF/SP operator selection, CRL/OCSP, and introduction procedures | `platform-jigyousha` |
 | Start IC chip reading on iOS (project setup, CoreNFC/APDU) | `ios-corenfc-apdu` |
 | Generate an electronic signature with a signing certificate and verify it on the server | `ekyc-session-orchestration` → `ios-corenfc-apdu` → `jpki-ap-shomei` → `signature-verification` → `jlis-yukousei-kakunin` |
-| Perform challenge-response authentication with a user-authentication certificate | `ios-corenfc-apdu` → `jpki-ap-riyousha` → `ekyc-session-orchestration` |
+| Perform challenge-response authentication with a user-authentication certificate | `ekyc-session-orchestration` → `ios-corenfc-apdu` → `jpki-ap-riyousha` → `signature-verification` → `jlis-yukousei-kakunin` |
 | Acquire the four basic attributes with the card-face input-assist application | `ios-corenfc-apdu` → `kenmen-nyuryoku-hojo-ap` |
 | Acquire card-face images, facial photos, and personal numbers (*Acquiring Personal Number requires legal basis under My Number Act; prohibited in AML (Act on Prevention of Transfer of Criminal Proceeds) eKYC) | `ios-corenfc-apdu` → `kenmen-jikou-kakunin-ap` |
 | Handle PIN locks, SW1SW2, and unlock guidance | `pin-lock-handling` |
@@ -92,7 +92,7 @@ This skill does not hold detailed knowledge. Refer to each skill and `references
 - `references/jpki-introduction.ja.md` — Digital Agency "Public Personal Authentication Service (JPKI)"
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Acquired 2026-09-07)
 
-## Last Verified: 2026-11-28
+## Last Verified: 2026-12-11
 
 ## Unverified Items
 

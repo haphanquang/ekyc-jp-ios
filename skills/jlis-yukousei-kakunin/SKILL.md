@@ -41,7 +41,7 @@ PF事業者 / SP事業者の役割分担・CRL方式とOCSP方式の一般論・
 - eKYC（口座開設申込など）は**申込時点の最新状態**を確認したい用途のため、リアルタイム性の高い **OCSPレスポンダ方式が適することが多い**。CRL方式を使う場合は、参照した CRL の `thisUpdate` / `nextUpdate`（または PF事業者が示す基準時刻）と取得時刻を監査ログに残し、タイムラグを説明できるようにする。
 - **CRL方式では、J-LIS（機構）の自己署名 CA 公開鍵（対象証明書を発行した同一の CA 種別・世代で `cRLSign` を持つもの）による CRL 電子署名検証（`references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① (ｱ) c、56ページ；あわせてピン留め CA 自体の失効有無は同 APPENDIX ① (ｱ) a 注記 *1〔54ページ〕の ARL：Authority Revocation List で確認）、CRL の弱い署名アルゴリズム（`sha1WithRSAEncryption` / `md5WithRSAEncryption` 等）の拒否、CRL `issuer` と発行 CA `subject` の DER 完全一致、`crlNumber` の単調増加（より古い `crlNumber` へのロールバック拒否）、未認識の Critical CRL 拡張または Critical CRL エントリ拡張の拒否（RFC 5280 §5.2–5.3）、および時刻鮮度チェック（`thisUpdate` が未来、または `nextUpdate` が現在時刻より前（期限切れ CRL）、または `nextUpdate` が省略されている場合（RFC 5280 上省略可能だが無期限キャッシュを許さず `thisUpdate` からの上限鮮度窓を超過した場合等））のいずれかに該当すれば fail closed 扱いにする（RFC 5280）。**（CRL 解析・署名検証・有効性評価は PF事業者側／認定済み署名検証者側、または PF API が CRL メタデータを返す場合に厳格適用し、ルール 1 に反して自社から J-LIS へ直接照会しない）。許容する clock skew（1〜2分程度、最大でも5分以内）を除き、署名未検証・ロールバック・有効期間外・鮮度不明の失効一覧に載っていないことを「有効」と解釈してはならない。サーバー時刻は NTP 等で厳格に同期する。PF事業者が基準時刻を示す場合はそれで判定する。
 - **OCSPレスポンダ方式における fail closed 基準**: レスポンダの応答において（PF事業者側／認定済み署名検証者側での取得・検証、または PF API が生 OCSP 応答／メタデータを返す場合の検証基準）、(0) `OCSPResponseStatus` が `successful (0)` 以外（`tryLater`, `internalError` 等）、(1) `SingleResponse.certID`（`hashAlgorithm`, `issuerNameHash`, `issuerKeyHash`, `serialNumber`）が対象リーフ証明書および発行 CA と一致しない、(2) `thisUpdate` が未来または `nextUpdate` が現在時刻より前（期限切れ OCSP 応答。RFC 6960 有効期間外。許容 clock skew は最大5分以内。なお `nextUpdate` 省略時は `thisUpdate` からの上限鮮度窓を超過した場合または無制限キャッシュを許さず fail closed 扱い）、(3) 証明書状態（RFC 6960 `CertStatus`）が `good` 以外（`revoked`〔`certificateHold` 等の失効理由を含む〕または `unknown`）、(4) `BasicOCSPResponse` の弱い署名アルゴリズム（`sha1WithRSAEncryption` / `md5WithRSAEncryption` 等）・署名検証失敗、またはレスポンダ証明書の失効・期限切れ・非信頼（RFC 6960 §4.2.2.2 に従い、対象証明書を直接発行した**同一の発行 CA**〔署名用／利用者証明用および同一世代〕による直接署名、または当該同一発行 CA が直接発行し `id-kp-OCSPSigning` 拡張・有効期間内・非失効〔または `id-pkix-ocsp-nocheck`〕を満たす正規レスポンダ証明書への連鎖不能）、(5) ネットワークタイムアウトや HTTP 5xx エラーが発生した場合は、**すべて fail closed（未確認・無効）として扱い、セッションを完了（completed）にしてはならない（いかなる障害時もフェイルオープンしてはならない）**。
-- **CRL/OCSP による消極的証明の限界（Negative Proof Fallacy）**: 失効照会は「失効リストに載っていないこと（消極的証明）」を確認するだけであり、「その証明書が J-LIS によって正当に発行されたこと（積極的証明）」は証明しない。悪意ある攻撃者が任意のシリアル番号を偽造したオレオレ証明書を持ち込んでも、失効リストには載っていないため失効照会だけでは通過してしまう。また、**有効期間を超過している電子証明書については J-LIS から失効情報が提供されないため、民間事業者側で必ず有効期間の検証を行う必要がある**（`references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① b / ② b）。したがって、**本スキルの失効確認を行う大前提として、必ず `signature-verification` の手順 3（ピン留めした J-LIS ルート CA への暗号的チェーン検証）および手順 4（有効期限 `notBefore <= 検証時刻 <= notAfter` の検証）の双方に成功していなければならない**。
+- **CRL/OCSP による消極的証明の限界（Negative Proof Fallacy）**: 失効照会は「失効リストに載っていないこと（消極的証明）」を確認するだけであり、「その証明書が J-LIS によって正当に発行されたこと（積極的証明）」は証明しない。悪意ある攻撃者が任意のシリアル番号を偽造したオレオレ証明書を持ち込んでも、失効リストには載っていないため失効照会だけでは通過してしまう。また、**有効期間を超過している電子証明書については J-LIS から失効情報が提供されないため、民間事業者側で必ず有効期間の検証を行う必要がある**（`references/pdfs/05_private-sector-guidelines-v1.8.pdf` APPENDIX ① (ｱ) b / ② (ｲ) b、54・57ページ）。したがって、**本スキルの失効確認を行う大前提として、必ず `signature-verification` の手順 3（ピン留めした J-LIS ルート CA への暗号的チェーン検証）および手順 4（有効期限 `notBefore <= 検証時刻 <= notAfter` の検証）の双方に成功していなければならない**。
 - 方式にかかわらず、自社サーバーの実装は「PF事業者 API の判定結果と参照IDを受け取り、下記の分岐に落とす」ことに集約する。
 
 ## 失効時の分岐とユーザー向け文言
@@ -105,16 +105,18 @@ CA世代と発行番号（シリアル）の組 `(issuer DER, 発行番号)` は
 
 - `references/jpki-introduction.ja.md`（§5.1 電子証明書の有効性とは、§5.1.1 電子証明書の失効条件〔有効期間の満了・基本4情報の変更・本人死亡等、署名用と利用者証明用で失効条件が異なる〕、§5.1.2 CRL提供方式／OCSPレスポンダ方式〔CRL は1日単位で更新、OCSP は15分単位で更新、発行番号との照合〕、§5.2 電子証明書の種類、§8.2 署名検証者等失効情報提供手続フロー）
 - `references/pdfs/04_jpki-platform-operator-system.pdf`（プラットフォーム事業者制度。「電子証明書の受付・有効性確認等のためのシステム」を PF事業者が整備し各民間事業者が利用する構図、主務大臣認定・機構への届出の委託、割り勘効果）
-- `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（公的個人認証サービス利用のための民間事業者向けガイドライン 第1.8版 APPENDIX ① b / ② b — 有効期間超過証明書は J-LIS 失効情報が提供されないため民間事業者側で有効期間検証が必須；APPENDIX ① (ｱ) a 注記 *1〔54ページ〕— 機構自己署名証明書の ARL 確認；APPENDIX ① (ｱ) c〔56ページ〕— CRL 自体の電子署名検証が必須）
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（公的個人認証サービス利用のための民間事業者向けガイドライン 第1.8版 APPENDIX ① (ｱ) b / ② (ｲ) b〔54・57ページ〕— 有効期間超過証明書は J-LIS 失効情報が提供されないため民間事業者側で有効期間検証が必須；APPENDIX ① (ｱ) a 注記 *1〔54ページ〕— 機構自己署名証明書の ARL 確認；APPENDIX ① (ｱ) c〔56ページ〕— CRL 自体の電子署名検証が必須）
 - `references/pdfs/06_certificate-expiry-what-to-do.pdf`（電子証明書が失効する場合とその対応。①氏名・住所等の変更〔署名用のみ失効〕②本人の死亡等〔住民票消除：死亡・国外転出・住基法適用外〕③本人の申出〔カードの紛失・盗難・有効期限到来・個人番号変更に伴う利用停止、電子証明書の利用停止、秘密鍵漏えい〕④有効期限到来〔原則5年〕、失効時の対応〔住所・氏名等の確認手続へ誘導、更新後の署名用電子証明書または券面入力補助APの記録情報の再送信〕、失効理由コード `affiliationChanged` / `cessationOfOperation` / `superseded` / `certificateHold` の列挙）
 - `references/pdfs/29_guide-trustdock-jpki.pdf`（SP事業者から見た構成図。貴社アプリ／貴社サーバ → PF事業者の「サービスプロバイダ機能」「プラットフォーム機能」→ J-LIS サーバ・住民基本台帳ネットワークシステム、失効情報確認、署名対象データの送付、基本4情報取得。2017年からの SP事業者の例）
+- `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条、§4・§7 公的個人認証法・同施行規則第29条・第35条の2）
 - ライブ URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」。§5 認証の仕組み、有効性確認の方式。取得日 2026-09-08）
+- `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条、§4・§7 公的個人認証法・同施行規則第29条・第35条の2）
 - ライブ URL: <https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/6e4fa365/20221219_private-businessjpki-introduction_outline_01.pdf>（「電子証明書が失効する場合とその対応」PDF の一次配布元＝`references/pdfs/06_*` の原典。取得日 2026-09-08）
 - 参考 URL: <https://www.j-lis.go.jp/jpki/minkan/procedure1_2_2.html>（J-LIS「電子証明書の有効性確認等を利用したい場合の手続き（民間利用）」。2026-09-08 時点で 403 のためデジタル庁ページ経由で参照。手続フローは `jpki-introduction.ja.md` §8.2 の J-LIS 資料 `20221027minkan.pdf` を参照）
 
 （注）失効事由・失効理由コードは一次記述がまとまっている PDF 06 に集約している。事業者一覧・導入例は `platform-jigyousha` を参照。
 
-## 最終確認日: 2026-12-08
+## 最終確認日: 2026-12-11
 
 ## 未確認事項
 

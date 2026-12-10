@@ -127,7 +127,7 @@ The exact termination conditions (`61 xx` / `6C xx` presence, maximum length per
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — NFC Type-B, ISO 7816 APDU, signing PIN 6-16 alphanumeric chars, locks after 5 failures. Retrieved on 2026-09-08)
 - <https://www.jpki.go.jp/procedure/password.html> (J-LIS "Public Personal Authentication Service Portal Site" — Password for signing certificate (6 to 16 alphanumeric characters) locks upon 5 consecutive incorrect attempts. Retrieved on 2026-09-08)
 
-## Last Verified: 2026-12-08
+## Last Verified: 2026-12-11
 
 ## Unverified Items
 
@@ -138,4 +138,4 @@ The exact termination conditions (`61 xx` / `6C xx` presence, maximum length per
 - EF-IDs for signing private key EF `00 1A`, PIN EF `00 1B`, and certificate EF `00 01` (tex2e is a single source).
 - Whether the lower nibble of `63 CX` is the remaining trial count, and whether `69 83` means locked (ISO/IEC 7816-4 standard values. Primary sources for JPKI specifics are `Unverified`). The 5-time failure lock limit for signing has been confirmed on J-LIS `jpki.go.jp` (`pin-lock-handling` / `references/apdu-cheatsheet.md`).
 - Termination conditions and maximum read length when reading the certificate EF (over 256 bytes) using READ BINARY.
-- **Prior VERIFY required to READ the signing certificate (EF `00 01`).** Because the signing certificate contains the Basic 4 Information, reading it requires prior `VERIFY` of the **signing PIN (EF `00 1B`, 6–16 uppercase alphanumeric chars)** in the same NFC session; calling `READ BINARY` before `VERIFY` returns `69 82` (Security status not satisfied) (whereas the user-authentication certificate EF `00 0A` in `jpki-ap-riyousha` does not require a PIN). Therefore, `readShomeiCertificate(tag:)` must be called after Steps 2–3 (`verifyShomeiPIN`), matching tex2e's procedure.
+- **Prior VERIFY required to READ the signing certificate (EF `00 01`).** Because the signing certificate contains the Basic 4 Information, reading it requires prior `VERIFY` of the **signing PIN (EF `00 1B`, 6–16 uppercase alphanumeric chars)** in the same NFC session; calling `READ BINARY` before `VERIFY` returns `69 82` (Security status not satisfied) (whereas the user-authentication certificate EF `00 0A` in `jpki-ap-riyousha` does not require a PIN). Therefore, `readShomeiCertificate(tag:)` must be called after Steps 2–3 (`verifyShomeiPIN`), matching tex2e's procedure (1 source only, requires verification).

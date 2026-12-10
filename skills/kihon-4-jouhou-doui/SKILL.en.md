@@ -27,7 +27,7 @@ Scope of each item (Based on consent screen examples *1 and *2 in PDF 09):
 
 | Item | Scope / Notes |
 |---|---|
-| Name | If a former surname is jointly written, **the former surname is also included**. **Since May 26, Reiwa 8 (2026-05-26), the phonetic spelling (furigana) of the name and former surname is also included** (Text of PDF 09 *1: "On or after May 26, Reiwa 8, the phonetic spelling of the name and former surname will also be included."). |
+| Name | If a former surname is jointly written, **the former surname is also included**. **Since May 26, Reiwa 8 (2026-05-26), the phonetic spelling (furigana) of the name and former surname is also included** (Text of PDF 09 *1: "On or after May 26, Reiwa 8, the phonetic spelling of the name and former surname will also be included."; moreover, per PDF 05 FAQ Q.16/A.16 [printed p.63], consents to "name" given prior to that date also extend to furigana included in newly issued certificates). |
 | Address | If the person has moved overseas, "**the fact that they have moved overseas**" and "**the scheduled date of moving out**" are also included (PDF 09 *2). |
 | Date of Birth | — |
 | Gender | — |
@@ -145,12 +145,12 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/08_latest-information-4-types.pdf` — "Latest User Information (4 Attributes) Provision Service Using the Public Personal Authentication Service". Comparison before and after service utilization, overview via PF operator and J-LIS, 4 attributes = address, name, date of birth, gender.
 - `references/pdfs/10_platform-operators-4-info-list.pdf` — "List of Platform Operators Supporting the Latest User Information (4 Attributes) Provision Service" (As of June 10, Reiwa 8).
 - `references/pdfs/11_personal-consent-support-mynaportal.pdf` — "'User Consent Acquisition Support Service' for the 'Four Basic Attributes Provision Service' Leveraging Mynaportal". Consent flow via QR/links, linked information (consent information, electronic certificate information, PPID, etc.).
-- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` §5 "Overview of the Latest User Information (Four Basic Attributes) Provision Service Based on User Consent" (pages 44–51, Version 1.8, 2026-04-13). Mechanism (Figure 5-2), acquisition and cancellation of consent, example of calculating the 10-year validity period (§5(3)⑤), User Client Software (Windows/Android/Mac/iOS versions), fee 20 yen per case.
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` §5 "Overview of the Latest User Information (Four Basic Attributes) Provision Service Based on User Consent" (pages 44–51, Version 1.8, 2026-04-13). Mechanism (Figure 5-2), acquisition and cancellation of consent, example of calculating the 10-year validity period (§5(3)⑤), User Client Software (Windows/Android/Mac/iOS versions), fee 20 yen per case, FAQ Q.16/A.16 (printed p.63: consents to name given before May 26, 2026 also cover furigana in newly issued certificates).
 - `references/jpki-introduction.ja.md` (§6.1 "Latest User Information (4 Attributes) Provision Service" started May 16, 2023, §6.1.1 "User Consent Acquisition Support Service" started October 29, 2024. Digital Agency, acquired 2026-09-07).
 - `references/hourei-eKYC.md` (§4 Public Personal Authentication Act `414AC0000000153_20260614_506AC0000000059`, §7 Enforcement Ordinance Article 35-2(4)–(5) [10-year validity and anytime cancellation of consent for latest 4-attributes provision] `415M60000008120_20260614_508M60004008011`).
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Acquired 2026-09-07)
 
-## Last Verified: 2026-11-28
+## Last Verified: 2026-12-11
 
 ## Unverified Items
 

@@ -128,7 +128,7 @@ func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = 
     guard sw1Sel == 0x90, sw2Sel == 0x00 else {
         return .other(sw1: sw1Sel, sw2: sw2Sel)
     }
-    // Case 1 APDU (4 bytes: 00 20 00 [p2]; prevents 67 00 Wrong Length on IC chips when Le=00 is included)
+    // Case 1 APDU (4 bytes: 00 20 00 [p2]; omits Le to prevent 67 00 Wrong Length on some IC chips when Le=00 is included)
     let emptyVerify = NFCISO7816APDU(instructionClass: 0x00,
                                     instructionCode: 0x20,
                                     p1Parameter: 0x00,
@@ -151,7 +151,7 @@ Note: `pinBytes` in this sample code takes `String` for demonstration purposes. 
 - [ ] **Do not waste attempts** — Perform full-width to half-width normalization, and check for empty strings, insufficient digits, and wrong character types before sending to the card (`pinBytes`). Do not let the wrong type of PIN be sent
 - [ ] **If SW is not received, do not assume it was "consumed"** — On communication error or session disconnect, retrieve the remaining count on the next screen before displaying (however, physical card support for empty-body VERIFY is unverified, so if unsupported, guide cautiously without assuming an attempt was consumed)
 - [ ] **Do not retain PIN** — Wipe immediately after VERIFY; require re-entry on retry (`ios-security`)
-- [ ] **Close entry field on lock** — When `69 83` is received, hide the PIN re-entry field and switch to lock release guidance
+- [ ] **Close entry field on lock** — When `69 83` (or `69 84` / `63 C0`) is received, hide the PIN re-entry field and switch to lock release guidance
 - [ ] **Do not confuse PIN types** — Do not show 6–16 digit instructions on a screen requesting 4 digits, and vice versa
 
 ## Lock Release Guidance
@@ -173,7 +173,7 @@ The app cannot perform lock release or initialization. Guide the user to the fol
 
 **Distinguishing "Temporarily Unable to Enter" from "Initialization Required"**
 
-- Card blocking (`69 83`) does not resolve with time. A successful VERIFY with the correct PIN, or initialization at a counter/convenience store, is required.
+- Card blocking (`69 83` / `69 84` / `63 C0`) does not resolve with time. A successful VERIFY with the correct PIN, or initialization at a counter/convenience store, is required.
 - App-side temporary input suspension is a dropout/misoperation prevention measure separate from the card's lock state. If the card is blocked, clearly state "waiting will not resolve this" and guide to counter/convenience store channels.
 
 ## References
@@ -189,7 +189,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - https://services.digital.go.jp/mynumbercard/info-passcode/ (Digital Agency "My Number Card Surface Input Assistance PIN" — 4 digits, locks after 3. Card surface AP reading 14-digit inquiry number locks after 10 consecutive errors. HTTP 200. Retrieved 2026-09-08)
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html (Matsuyama City "Releasing Inquiry Number B Lock" — Inquiry Number B (14 digits) locks after 10 consecutive errors, face recognition locks after 10 consecutive failures, release at municipal office. HTTP 200. Retrieved 2026-09-08)
 
-## Last Verified: 2026-12-07
+## Last Verified: 2026-12-11
 
 ## Unverified Items
 
