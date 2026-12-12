@@ -107,8 +107,8 @@ public final class SecureBytes: @unchecked Sendable {
 }
 // When bridging to CoreNFC (NFCISO7816APDU), guard `let rawPtr = buf.baseAddress, buf.count > 0` inside withUnsafeMutableBytes
 // and use Data(bytesNoCopy:rawPtr, count:buf.count, deallocator:.none) to avoid extra heap copies while constructing the APDU.
-// Because the lock is released before async sendCommand awaits, prevent any concurrent wipe() while `rawPtr` is referenced (e.g., bound `apdu` inside `do { ... }`),
-// and ensure NFCISO7816APDU is no longer retained after sendCommand completes before calling wipe() immediately (noting CoreNFC/XPC still copies internally).
+// Because the lock is released before async sendCommand awaits, wrap the outer scope in `defer { secureBytes.wipe() }` and bind `apdu` inside an inner `do { ... }` block
+// to prevent concurrent wipe() while `rawPtr` is referenced and ensure immediate zeroization once NFCISO7816APDU is released—even if sendCommand throws (noting CoreNFC/XPC still copies internally).
 ```
 
 ## Communication (TLS and Pinning)
@@ -156,7 +156,7 @@ In addition to TLS pinning on communication paths, to prevent unauthorized relay
 
 1. **Key Pair Generation**: Check `DCAppAttestService.shared.isSupported` first (returns `false` on Simulator and unsupported devices; route per the unsupported-device fallback policy in `ekyc-session-orchestration`, such as manual review), create a hardware-protected key inside the Secure Enclave via `DCAppAttestService.shared.generateKey()`, and store the `keyId` in the Data Protection Keychain with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` (or `...AfterFirstUnlockThisDeviceOnly` only if background assertions are required) to exclude it from backups and cross-device sync (matching its hardware binding; note also that Keychain/App Attest keys are scoped separately between an App Clip and the full app).
 2. **Obtaining Attestation**: Pass the SHA-256 hash of the initial attestation challenge received from the server (or a separate challenge issued at session initiation before the signing nonce is issued, e.g., in PAD-first flows) as `clientDataHash`, obtain Apple's Attestation object via `attestKey(keyId, clientDataHash:)`, and register it with the server.
-3. **Generating Assertion**: When sending a JPKI signature or authentication request, pass the SHA-256 hash of the request payload (nonce + signature value + timestamp, etc.) as `clientDataHash`, generate an assertion via `generateAssertion(keyId, clientDataHash:)`, and attach it to an HTTP header (such as `X-App-Attest-Assertion`).
+3. **Generating Assertion**: When sending a JPKI signature or authentication request, pass the SHA-256 hash of the request payload (e.g., length-prefixed/structured canonical encoding `SHA256(canonical_encode(artifact, nonce, session_id))` per `ekyc-session-orchestration`) as `clientDataHash`, generate an assertion via `generateAssertion(keyId, clientDataHash:)`, and attach it to an HTTP header (such as `X-App-Attest-Assertion`).
 4. **Server Verification**: The server verifies the monotonic counter increment and matches the `clientDataHash`, confirming that the request was transmitted directly from a legitimate app instance.
 
 ## Items That Must Not Be Logged
@@ -214,9 +214,12 @@ func updateScreenCaptureState() {
 captureObserver = NotificationCenter.default.addObserver(
     forName: UIScreen.capturedDidChangeNotification, object: nil, queue: .main
 ) { [weak self] _ in
-    self?.updateScreenCaptureState()
+    // Under Swift 6 strict concurrency the closure is @Sendable, so hop onto @MainActor explicitly
+    Task { @MainActor [weak self] in
+        self?.updateScreenCaptureState()
+    }
 }
-// Remove the token in `deinit`: `if let captureObserver { NotificationCenter.default.removeObserver(captureObserver) }`
+// Remove the token on @MainActor (e.g. viewDidDisappear, Swift 6.2 `isolated deinit`, or via a nonisolated wrapper): NotificationCenter.default.removeObserver(captureObserver)
 ```
 
 ## Device Integrity (Optional)
@@ -261,7 +264,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/> (iOS local data storage test. Don't put sensitive data in `UserDefaults` / plist / Core Data plaintext, Keychain `kSecAttrAccessible` should be least privilege. Retrieved 2026-09-08)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` (p.10 "JPKI+ (facial) overview," p.19 "Advanced fraud detection functions," p.20 "Liquid PAD / ISO/IEC 30107" — facial presentation attack detection (PAD for display/photo attacks), camera injection attack detection (hijacking camera control to inject virtual video), and face/identity reuse & warning-list checks; all server-side functions, not device app responsibilities)
 
-## Last Verified: 2026-12-08
+## Last Verified: 2026-12-13
 
 ## Unverified Items
 

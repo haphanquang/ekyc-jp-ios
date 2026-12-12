@@ -110,13 +110,12 @@ CA世代と発行番号（シリアル）の組 `(issuer DER, 発行番号)` は
 - `references/pdfs/29_guide-trustdock-jpki.pdf`（SP事業者から見た構成図。貴社アプリ／貴社サーバ → PF事業者の「サービスプロバイダ機能」「プラットフォーム機能」→ J-LIS サーバ・住民基本台帳ネットワークシステム、失効情報確認、署名対象データの送付、基本4情報取得。2017年からの SP事業者の例）
 - `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条、§4・§7 公的個人認証法・同施行規則第29条・第35条の2）
 - ライブ URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」。§5 認証の仕組み、有効性確認の方式。取得日 2026-09-08）
-- `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条、§4・§7 公的個人認証法・同施行規則第29条・第35条の2）
 - ライブ URL: <https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/6e4fa365/20221219_private-businessjpki-introduction_outline_01.pdf>（「電子証明書が失効する場合とその対応」PDF の一次配布元＝`references/pdfs/06_*` の原典。取得日 2026-09-08）
 - 参考 URL: <https://www.j-lis.go.jp/jpki/minkan/procedure1_2_2.html>（J-LIS「電子証明書の有効性確認等を利用したい場合の手続き（民間利用）」。2026-09-08 時点で 403 のためデジタル庁ページ経由で参照。手続フローは `jpki-introduction.ja.md` §8.2 の J-LIS 資料 `20221027minkan.pdf` を参照）
 
 （注）失効事由・失効理由コードは一次記述がまとまっている PDF 06 に集約している。事業者一覧・導入例は `platform-jigyousha` を参照。
 
-## 最終確認日: 2026-12-11
+## 最終確認日: 2026-12-13
 
 ## 未確認事項
 

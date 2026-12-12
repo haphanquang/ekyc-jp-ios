@@ -110,13 +110,12 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/29_guide-trustdock-jpki.pdf` (Configuration diagram from the SP operator's perspective. Your app/server -> PF operator's "service provider function" / "platform function" -> J-LIS server / Basic Resident Register Network System, revocation info check, sending data to be signed, acquisition of 4 basic attributes. Example of SP operator from 2017)
 - `references/hourei-eKYC.md` (§1–§2 AML Enforcement Ordinance Art. 6(1)(i) & Art. 19, §5 Secondhand Articles Dealer Act Enforcement Ordinance Art. 15(3) Item 11 & Act Art. 16/18, §4 & §7 Public Personal Authentication Act & Enforcement Ordinance Art. 29 & 35-2)
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)". §5 Authentication mechanism, validity verification methods. Retrieved 2026-09-08)
-- `references/hourei-eKYC.md` (§1–§2 AML Enforcement Ordinance Art. 6(1)(i) & Art. 19, §5 Secondhand Articles Dealer Act Enforcement Ordinance Art. 15(3) Item 11 & Act Art. 16/18, §4 & §7 Public Personal Authentication Act & Enforcement Ordinance Art. 29 & 35-2)
 - Live URL: <https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/6e4fa365/20221219_private-businessjpki-introduction_outline_01.pdf> (Primary distributor of the "Cases where electronic certificates are revoked and responses" PDF = source of `references/pdfs/06_*`. Retrieved 2026-09-08)
 - Ref URL: <https://www.j-lis.go.jp/jpki/minkan/procedure1_2_2.html> (J-LIS "Procedures when wishing to use certificate validity verification, etc. (private use)". 403 as of 2026-09-08, so referred via Digital Agency page. For procedure flow, see J-LIS document `20221027minkan.pdf` in `jpki-introduction.ja.md` §8.2)
 
 (Note) Revocation reasons and reason codes are consolidated in PDF 06 which summarizes the primary descriptions. See `platform-jigyousha` for operator lists and implementation examples.
 
-## Last Verified: 2026-12-11
+## Last Verified: 2026-12-13
 
 ## Unverified Items
 

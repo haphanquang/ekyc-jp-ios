@@ -107,9 +107,9 @@ public final class SecureBytes: @unchecked Sendable {
 }
 // CoreNFC（NFCISO7816APDU）等へ渡す際は、withUnsafeMutableBytes 内で `guard let rawPtr = buf.baseAddress, buf.count > 0` を確認のうえ
 // Data(bytesNoCopy:rawPtr, count:buf.count, deallocator:.none) を用いて不要な中間ヒープコピーを抑えつつ APDU を組み立てる。
-// ただしロック解放後の async な sendCommand 中に別スレッドが wipe() するとダングリングポインタとなるため、
-// `do { let apdu = ...; _ = try await tag.sendCommand(apdu: apdu) }` 等で生存期間を限定して並行 wipe() を防ぎ、
-// sendCommand 完了後に NFCISO7816APDU インスタンスが解放されたことを確認してから直ちに wipe() を呼ぶ（CoreNFC/XPC 内部コピーは残る点に留意）。
+// ロック解放後の async な sendCommand 中に別スレッドが wipe() するとダングリングポインタとなるため、
+// 外側を `defer { secureBytes.wipe() }` で囲みつつ内側を `do { let apdu = ...; _ = try await tag.sendCommand(apdu: apdu) }` で
+// 生存期間を限定して並行 wipe() を防ぎ、例外送出時も含めて NFCISO7816APDU 解放直後に確実にゼロ化する（CoreNFC/XPC 内部コピーは残る点に留意）。
 ```
 
 ## 通信（TLS とピンニング）
@@ -157,7 +157,7 @@ func urlSession(_ session: URLSession,
 
 1. **鍵ペアの生成**: 事前に `DCAppAttestService.shared.isSupported` を確認し（非対応端末・シミュレータでは `false` となるため、`ekyc-session-orchestration` の非対応端末フォールバック方針に従い目視審査等へ分岐）、`DCAppAttestService.shared.generateKey()` で Secure Enclave 内にハードウェア保護されたキーを作成し、`keyId` を Data Protection Keychain に `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`（バックグラウンドアサーションが必要な場合のみ `...AfterFirstUnlockThisDeviceOnly`）属性付きで保存する（ハードウェア束縛のためバックアップ・他端末同期から除外。App Clip とフルアプリでは Keychain / App Attest 鍵のスコープが分離される点にも留意）。
 2. **Attestation の取得**: サーバーから受け取った初回アテステーション用チャレンジ（または署名用 nonce 未発行段階ではセッション開始時に取得した別チャレンジ）の SHA-256 ハッシュを `clientDataHash` として渡し、`attestKey(keyId, clientDataHash:)` で Apple の Attestation オブジェクトを取得してサーバーへ登録する。
-3. **Assertion の生成**: JPKI 署名や認証リクエストを送信する際、リクエストペイロード（nonce ＋ 署名値 ＋ タイムスタンプ等）の SHA-256 ハッシュを `clientDataHash` として渡し、`generateAssertion(keyId, clientDataHash:)` で Assertion を生成して HTTP ヘッダ（`X-App-Attest-Assertion` 等）に付与する。
+3. **Assertion の生成**: JPKI 署名や認証リクエストを送信する際、リクエストペイロード（例: `ekyc-session-orchestration` の長さプレフィックス付き構造化正準エンコード `SHA256(canonical_encode(artifact, nonce, session_id))`）の SHA-256 ハッシュを `clientDataHash` として渡し、`generateAssertion(keyId, clientDataHash:)` で Assertion を生成して HTTP ヘッダ（`X-App-Attest-Assertion` 等）に付与する。
 4. **サーバーでの検証**: サーバー側で counter の単調増加チェックおよび `clientDataHash` の突合を行い、正当なアプリインスタンスから直接送られたリクエストであることを検証する。
 
 ## ログに残してはいけない項目
@@ -215,9 +215,12 @@ func updateScreenCaptureState() {
 captureObserver = NotificationCenter.default.addObserver(
     forName: UIScreen.capturedDidChangeNotification, object: nil, queue: .main
 ) { [weak self] _ in
-    self?.updateScreenCaptureState()
+    // Swift 6 厳格並行性ではクロージャが @Sendable となるため、@MainActor メソッド呼び出しを明示的に隔離境界内へ渡す
+    Task { @MainActor [weak self] in
+        self?.updateScreenCaptureState()
+    }
 }
-// deinit 内で `if let captureObserver { NotificationCenter.default.removeObserver(captureObserver) }` により解放する
+// 破棄時は @MainActor 上（viewDidDisappear、Swift 6.2 の isolated deinit、または非隔離ラッパ経由）で NotificationCenter.default.removeObserver(captureObserver) により解放する
 ```
 
 ## 端末の健全性（任意）
@@ -262,7 +265,7 @@ captureObserver = NotificationCenter.default.addObserver(
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/>（iOS ローカルデータ保存テスト。`UserDefaults` / plist / Core Data 平文に機微データを置かない、Keychain の `kSecAttrAccessible` は最小権限。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（p.10「JPKI+（容貌）概要」、p.19「高度な不正検知判定機能」、p.20「Liquid PAD / ISO/IEC 30107」— 容貌真贋判定（ディスプレイ攻撃・写真攻撃の PAD）、カメラインジェクション攻撃判定（カメラ制御をハッキングし仮想映像に差し替える攻撃）、顔／本人特定事項の使いまわし・警告リスト判定。いずれもサーバー側機能で端末アプリの責務ではない）
 
-## 最終確認日: 2026-12-08
+## 最終確認日: 2026-12-13
 
 ## 未確認事項
 
