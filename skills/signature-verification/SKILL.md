@@ -107,6 +107,7 @@ certificate（subject または JPKI 拡張領域）の表記と利用者入力�
 `references/pdfs/` の PDF は第三者の著作物のためリポジトリに含めない。手元に無ければ `bash references/refresh.sh` で取得する（URL・SHA256 は `references/sources.md`）。
 
 - `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（第4章 §4(2)ア(ｴ)〔30ページ〕— みなし規定による SP事業者の電子証明書保持・発行番号取得保持禁止；APPENDIX ① (ｱ) a 注記 *1〔54ページ〕— 機構の自己署名証明書の失効確認に用いる ARL：Authority Revocation List；FAQ Q.9/A.9〔62ページ〕— 国外転出者向けマイナンバーカード継続利用時の署名用電子証明書住所欄「国外転出 ○年○月○日」）
+- `references/pdfs/06_certificate-expiry-what-to-do.pdf`（電子証明書の失効事由と CRL 理由コードの対応 — 死亡・国外転出の `affliationChanged`〔RFC 5280 表記 `affiliationChanged`〕等）
 - `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条〔7年確認記録添付〕、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条〔3年保存〕、§4・§7 公的個人認証法・同施行規則）
 - `references/pdfs/07_types-of-electronic-certificate.pdf`（署名用電子証明書／利用者証明用電子証明書の性質・記載データ。署名用は基本4情報（氏名・住所・生年月日・性別）を記録。公開鍵暗号方式による改ざん検知・有効性照会のフロー）
 - `references/pdfs/09_latest-user-info-obtaining-consent.pdf`（p.2 ※1 氏名・旧氏の振り仮名は令和8年5月26日以降に提供開始）
@@ -119,7 +120,7 @@ certificate（subject または JPKI 拡張領域）の表記と利用者入力�
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」。§5 認証の仕組み、有効性確認の方式、電子証明書の種類、機能拡充。取得日 2026-09-08）
 - <https://www.jpki.go.jp/ca/ca_rules4.html>（利用者証明用認証局の運営に関する情報。自己署名証明書 `authca01.cer`（2015-10-20 〜 2025-10-19 期限切れ・除外）、`authca02.cer`（2019–2029）、`authca03.cer`（2023–2033）、フィンガープリント `auth_fingerprint.pdf`、運用規程 CP/CPS。再確認日 2026-12-03）
 
-## 最終確認日: 2026-12-13
+## 最終確認日: 2026-12-14
 
 ## 未確認事項
 

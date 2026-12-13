@@ -107,6 +107,7 @@ However, there are exceptions. **When conducting transaction verification using 
 PDFs under `references/pdfs/` are third-party works and are not shipped with the plugin. If a file is missing, run `bash references/refresh.sh` to download it (URLs and SHA256 are in `references/sources.md`).
 
 - `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Chapter 4 §4(2)ア(ｴ) [printed p.30] — prohibition on deemed SP operators retaining certificates or acquiring/retaining issuance numbers; APPENDIX ① (ｱ) a note *1 [printed p.54] — Authority Revocation List [ARL] used to verify whether J-LIS's self-signed CA certificate is revoked; FAQ Q.9/A.9 [printed p.62] — address field encoding `"国外転出 ○年○月○日"` on continued-use signing certificates for overseas residents)
+- `references/pdfs/06_certificate-expiry-what-to-do.pdf` (Certificate revocation cases and CRL reason codes — including `affliationChanged` [spelled `affiliationChanged` in RFC 5280] for death or moving abroad)
 - `references/hourei-eKYC.md` (§1–§2 AML Enforcement Ordinance Art. 6(1)(i) & Art. 19 [7-year verification record attachment], §5 Secondhand Articles Dealer Act Enforcement Ordinance Art. 15(3) Item 11 & Act Art. 16/18 [3-year retention], §4 & §7 Public Personal Authentication Act & Enforcement Ordinance)
 - `references/pdfs/07_types-of-electronic-certificate.pdf` (Properties and recorded data of Signature Digital Certificates / User Authentication Digital Certificates. Signature one records basic 4 information (name, address, date of birth, sex). Flow of tamper detection and validity querying using public key cryptography)
 - `references/pdfs/09_latest-user-info-obtaining-consent.pdf` (p.2 Note 1: furigana for name and former surname added from May 26, 2026 [Reiwa 8])
@@ -119,7 +120,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)". §5 Authentication mechanism, validity confirmation method, types of digital certificates, feature expansion. Retrieved 2026-09-08)
 - <https://www.jpki.go.jp/ca/ca_rules4.html> (Information regarding the operation of the User Authentication CA. Self-signed certificates `authca01.cer` (2015-10-20 to 2025-10-19; expired/excluded), `authca02.cer` (2019–2029), `authca03.cer` (2023–2033), fingerprints `auth_fingerprint.pdf`, CP/CPS operational rules. Re-verified 2026-12-03)
 
-## Last Verified: 2026-12-13
+## Last Verified: 2026-12-14
 
 ## Unverified Items
 

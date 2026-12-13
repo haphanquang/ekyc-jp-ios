@@ -30,7 +30,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 | 状態 | 何が起きた | 次に許される遷移 | タイムアウト |
 |---|---|---|---|
 | `created` | アプリがセッション開始を要求。サーバーが session token を発行し、要求元の `(user_id / applicant_id, operation_type, app_instance_id)` に束縛。まだ nonce は無い | `nonce_issued` / `card_read`（`JPKI+（容貌）` やヘ方式等の PAD 先行時） / `rejected` / `expired` | 全体 TTL |
-| `nonce_issued` | サーバーが CSPRNG で nonce を生成してセッションおよび `(user_id / applicant_id, operation_type, app_instance_id)` に束縛し、署名対象データ（JPKI 時は本文 ＋ nonce の to-be-signed、ヘ方式等の非 JPKI 時は提出ペイロード紐付け用チャレンジ）を用意してアプリへ返した | `card_read` / `signed` / `rejected` / `expired` | nonce TTL（短。例: 数分） |
+| `nonce_issued` | サーバーが CSPRNG で nonce を生成してセッションおよび `(user_id / applicant_id, operation_type, app_instance_id)` に束縛し、署名対象データ（JPKI 時は本文 ＋ nonce の to-be-signed、ヘ方式等の非 JPKI 時は提出ペイロード紐付け用チャレンジ）を用意してアプリへ返した | `card_read` / `signed` / `verifying`（PAD 先行で `card_read` 済みの非 JPKI ヘ方式時） / `rejected` / `expired` | nonce TTL（短。例: 数分） |
 | `card_read` | アプリが IC チップ読取と暗証番号 VERIFY を完了（容貌撮影を含むフロー時は容貌撮影＋サーバー側 PAD 判定も完了）。なお純粋な JPKI（カ方式／`jpki-ap-shomei`・`jpki-ap-riyousha`）では 1 回の NFC かざしで PIN `VERIFY`・署名生成・証明書読取が不可分に完了するため、独立通信せず `nonce_issued` → `signed` 直接遷移（または `{ signature, certificate }` 到着時に `card_read` ＋ `signed` を同時記録）してよい。`JPKI+（容貌）`（カ方式＋容貌撮影）等の署名付き容貌フローでは容貌撮影とサーバー側 PAD（`card_read`）がカードかざし前の短い署名用 `nonce` TTL を消費しないよう、`created` → `card_read`（PAD 完了）→ `nonce_issued` → `signed` の順序を採ってよい（なお純粋なヘ方式〔`kenmen-nyuryoku-hojo-ap`＋`kenmen-jikou-kakunin-ap`＋容貌〕自体は JPKI 電子署名・証明書 DER・`jlis-yukousei-kakunin` を伴わないが、事前に `nonce_issued` を経ていれば `verifying` へ進み、PAD 先行で `card_read` を先に行った場合は必ず `nonce_issued` を経てアテステーションにチャレンジをコミットさせてから `verifying` へ進む） | `nonce_issued`（PAD 先行時） / `signed`（JPKI フロー） / `verifying`（`nonce_issued` 済みの非 JPKI ヘ方式等） / `rejected` / `expired` | 全体 TTL |
 | `signed` | アプリが JPKI 署名フロー（カ方式、`JPKI+（容貌）`〔容貌画像に JPKI 電子署名を付与〕、利用者証明等）において nonce 入りデータへの電子署名＋証明書 DER（**第29条みなし規定による SP事業者ではアプリ／PF事業者 SDK から PF事業者側へ直接送信し、SPサーバーは不透明な検証結果トークンのみを受領**）をサーバーへ送信した（純粋な JPKI の 1 回 NFC かざしでは `nonce_issued` → `signed` の直接遷移、または `card_read` ＋ `signed` の一括記録を許容し、状態飛ばしとして拒否しない）。純粋なヘ方式（非 JPKI）では電子署名を生成しないため本状態を経由せず、`nonce_issued` および `card_read` を完了したうえで `verifying`（App Attest/Play Integrity で nonce に束縛した IC 読取情報・顔写真・容貌の突合）へ進み、`jlis-yukousei-kakunin`（CRL/OCSP）は呼ばない | `verifying` / `rejected` / `expired` | 全体 TTL |
 | `verifying` | サーバーが JPKI 検証（署名検証・証明書チェーン・有効期限・**nonce 突合**・基本4情報突合〔`signature-verification`〕）、または純粋なヘ方式（非 JPKI）の IC 読取情報（基本4情報・顔写真）・容貌・アテステーション結合 nonce 検証を実行中 | `validity_checked`（JPKI フロー時） / `completed`（純粋なヘ方式等の非 JPKI フロー時のみ、`operation_type` で限定し JPKI フローの直接遷移は禁止） / `rejected` / `expired` | 処理タイムアウト＋全体 TTL |
@@ -127,7 +127,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-13
+## 最終確認日: 2026-12-14
 
 ## 未確認事項
 
