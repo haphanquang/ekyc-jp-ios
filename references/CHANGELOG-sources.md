@@ -306,3 +306,12 @@
   - **Tier 2 (iOS CoreNFC, APDU & 端末セキュリティ)**: 全 APDU バイト列・AID・EF-ID・`DigestInfo`（51B）・`SW1SW2`・PIN ロック上限（3/5/10回）・Swift 6 厳格並行性型チェック（`iPhoneOS.sdk` / Swift 6.4.2）・`SecureBytes`（`memset_s`）・App Attest・TLS ピンニング・`未確認` ラベルの厳格な保持を検証（欠陥 0 件）。
   - **Tier 3 (サーバー暗号, 失効確認 & セッションセキュリティ)**: `skills/ekyc-session-orchestration/` の状態遷移表 `nonce_issued` 行の「次に許される遷移」に、PAD 先行で `card_read` 済みの非 JPKI ヘ方式が辿る `verifying` 遷移を補完して同表 `card_read` 行および本文制約と整合化（RSA-2048 PKCS#1 v1.5・Trust Store 分離・CRL/OCSP fail-closed・原子的 nonce 消費・4ストア分離は欠陥 0 件）。
   - **Tier 4 (プラグイン構造, 日英対訳 & Evals)**: `README.md` / `README.en.md` の最終レビュー日、`references/sources.md` / `.en.md` の最終更新日、および更新したスキル・リファレンスの最終確認日を `2026-12-14` に更新。全27組の日英対訳・38ファイル frontmatter・115テストケース/230 graders・相対リンク・`claude plugin validate .`・`refresh.sh` 構文を検証。
+
+## 2026-12-15
+- 午前4:00 定期メンテナンスおよび4つの独立監査サブエージェント（Tier 1〜Tier 4）による全19スキル・リファレンス・評価セットのクロスチェック・アップグレードを実施。
+- `refresh.sh` 実行により、一次ページ 2 点、PDF 33 点の SHA-256 突合を実施、すべて一致（`same`）。法令リビジョン（L1〜L4, L3b, L6〜L9）もすべて一致（`same`）。e-Gov API v2 にて L5（犯収法本法 `419AC0000000022`）を確認し、現行施行リビジョン（`419AC0000000022_20260812_508AC0000000064`）および未施行 4 件（2027-04-01 / 2027-06-09 / 2027-07-22 / 2027-10-01）に変更がないことを確認。新規・消滅・CHANGED 資料なし。
+- 独立監査（Tier 1〜Tier 4）で検出・確認した事項を全日英ペアに反映:
+  - **Tier 1 (法令 & ドメイン)**: 5つの不変ルール・犯収法・携帯法・古物営業法・公的個人認証法・最新4情報同意要件および一次 PDF 引用を全突合（欠陥 0 件）。
+  - **Tier 2 (iOS CoreNFC, APDU & 端末セキュリティ)**: 全 APDU バイト列・AID・EF-ID・`DigestInfo`（51B）・`SW1SW2`・PIN ロック上限（3/5/10回）・`SecureBytes`（`memset_s`）・TLS ピンニング・`未確認` ラベルの厳格な保持を検証（欠陥 0 件）。
+  - **Tier 3 (サーバー暗号, 失効確認 & セッションセキュリティ)**: 第29条みなし規定による SP事業者の発行番号取得・保持禁止の根拠表記を精密化し、`skills/signature-verification/` L50 および `skills/doui-jouhou-kanri/` L37・L132 の併記 `PDF 05 §4(2)ア(ｴ)・§6(2)ア` を直接根拠である `PDF 05 §4(2)ア(ｴ)` へ整理（`§6(2)ア` は非検証者による外部提供 DB 等の利用制限）。あわせて `skills/ekyc-session-orchestration/SKILL.md` L28 の余剰記号 `|` を除去（RSA-2048 PKCS#1 v1.5・Trust Store 分離・CRL/OCSP fail-closed・原子的 nonce 消費・4ストア分離は欠陥 0 件）。
+  - **Tier 4 (プラグイン構造, 日英対訳 & Evals)**: `README.md` / `README.en.md` の最終レビュー日、`references/sources.md` / `.en.md` の最終更新日、および更新したスキルの最終確認日を `2026-12-15` に更新。全27組の日英対訳・38ファイル frontmatter・115テストケース/230 graders・相対リンク・`refresh.sh` 構文を検証。

@@ -127,7 +127,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server> (Apple "Validating apps that connect to your server" — Verification of server-issued challenge, verification of assertion counter. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.android.com/google/play/integrity/overview> (Google "Play Integrity API" — Android device integrity and app tampering verification, request binding via `requestHash`, `MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` verdicts. Retrieved 2026-12-02, HTTP 200)
 
-## Last Verified: 2026-12-14
+## Last Verified: 2026-12-15
 
 ## Unverified Items
 

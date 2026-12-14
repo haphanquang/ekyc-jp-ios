@@ -25,7 +25,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 
 ## セッションの状態遷移
 
-1 セッション ＝ 1 つの状態機械。**前方向の遷移のみ**を許し、いずれかのステップが失敗したら `rejected`、全体 TTL または nonce TTL を超えたら `expired` に落とす。| `completed` / `rejected` / `expired` は終端で、そこから他状態へは戻らない。終端に達したら session token を失効させ（以後いかなる新規操作・状態遷移も拒否。ただし直前の通信断に対する安全な回復のため、規定の短時間ウィンドウ内における有効な一次ユーザー認証コンテキスト（失効済み eKYC session token 単体での認可は不可）＋同一 `(session_id, user_id / applicant_id, app_instance_id)`・同一 `Idempotency-Key`・同一正準ペイロードハッシュ＋有効な端末整合性アテステーション（iOS App Attest assertion または Android Play Integrity トークン）検証済みのリトライに限り、完全に読み取り専用の冪等結果参照のみを許可する）、状態変更を締め切る。
+1 セッション ＝ 1 つの状態機械。**前方向の遷移のみ**を許し、いずれかのステップが失敗したら `rejected`、全体 TTL または nonce TTL を超えたら `expired` に落とす。`completed` / `rejected` / `expired` は終端で、そこから他状態へは戻らない。終端に達したら session token を失効させ（以後いかなる新規操作・状態遷移も拒否。ただし直前の通信断に対する安全な回復のため、規定の短時間ウィンドウ内における有効な一次ユーザー認証コンテキスト（失効済み eKYC session token 単体での認可は不可）＋同一 `(session_id, user_id / applicant_id, app_instance_id)`・同一 `Idempotency-Key`・同一正準ペイロードハッシュ＋有効な端末整合性アテステーション（iOS App Attest assertion または Android Play Integrity トークン）検証済みのリトライに限り、完全に読み取り専用の冪等結果参照のみを許可する）、状態変更を締め切る。
 
 | 状態 | 何が起きた | 次に許される遷移 | タイムアウト |
 |---|---|---|---|
@@ -127,7 +127,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-14
+## 最終確認日: 2026-12-15
 
 ## 未確認事項
 
