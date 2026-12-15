@@ -259,12 +259,13 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://developer.apple.com/documentation/security/ksecattraccessible> (`kSecAttrAccessibleWhenUnlocked` / `...WhenUnlockedThisDeviceOnly` / `kSecAttrAccessibleAfterFirstUnlock` / `...AfterFirstUnlockThisDeviceOnly` / `...WhenPasscodeSetThisDeviceOnly`, `ThisDeviceOnly` prevents sync to other devices. Retrieved 2026-09-08)
 - <https://developer.apple.com/documentation/security/preventing-insecure-network-connections> (App Transport Security, `NSAppTransportSecurity` / `NSAllowsArbitraryLoads` / `NSExceptionDomains` / `NSExceptionMinimumTLSVersion`, default TLS 1.2+ / PFS / RSA2048/ECC256 / SHA-256+, `URLSession` server trust evaluation can be tightened for pinning. Retrieved 2026-09-08)
 - <https://developer.apple.com/news/?id=g9ejcf8y> (Identity Pinning: `NSAppTransportSecurity > NSPinnedDomains > <domain> > NSPinnedCAIdentities` / `NSPinnedLeafIdentities` / `SPKI-SHA256-BASE64` / `NSIncludesSubdomains`, iOS 14+, pinning is not mandatory and should be introduced carefully. Retrieved 2026-09-08)
+- <https://developer.apple.com/documentation/devicecheck/dcappattestservice> (Apple "DCAppAttestService" — App Attest `isSupported` / `generateKey()` / `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`. HTTP 200 verified 2026-12-16)
 - <https://developer.apple.com/documentation/os/generating-log-messages-from-your-code> (`Logger` interpolation `privacy:`, dynamic strings/objects are redacted by default while numbers are not, `%{public}` / `%{private}`, `privacy: .private(mask: .hash)`. Retrieved 2026-09-08)
 - <https://mas.owasp.org/MASVS/> (OWASP MASVS. MASVS-STORAGE (sensitive data stored in Keychain or envelope encryption, avoid plaintext persistence), MASVS-NETWORK (TLS, server authentication). Retrieved 2026-09-08)
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/> (iOS local data storage test. Don't put sensitive data in `UserDefaults` / plist / Core Data plaintext, Keychain `kSecAttrAccessible` should be least privilege. Retrieved 2026-09-08)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` (p.10 "JPKI+ (facial) overview," p.19 "Advanced fraud detection functions," p.20 "Liquid PAD / ISO/IEC 30107" — facial presentation attack detection (PAD for display/photo attacks), camera injection attack detection (hijacking camera control to inject virtual video), and face/identity reuse & warning-list checks; all server-side functions, not device app responsibilities)
 
-## Last Verified: 2026-12-13
+## Last Verified: 2026-12-16
 
 ## Unverified Items
 

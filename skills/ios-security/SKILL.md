@@ -260,12 +260,13 @@ captureObserver = NotificationCenter.default.addObserver(
 - <https://developer.apple.com/documentation/security/ksecattraccessible>（`kSecAttrAccessibleWhenUnlocked` / `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` / `kSecAttrAccessibleAfterFirstUnlock` / `kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly` / `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`、`ThisDeviceOnly` は他デバイスへ同期不可。取得日 2026-09-08）
 - <https://developer.apple.com/documentation/security/preventing-insecure-network-connections>（App Transport Security、`NSAppTransportSecurity` / `NSAllowsArbitraryLoads` / `NSExceptionDomains` / `NSExceptionMinimumTLSVersion`、既定で TLS 1.2+・PFS・RSA2048/ECC256・SHA-256+、`URLSession` の server trust 評価はタイト化してピンニング可。取得日 2026-09-08）
 - <https://developer.apple.com/news/?id=g9ejcf8y>（Identity Pinning: `NSAppTransportSecurity > NSPinnedDomains > <domain> > NSPinnedCAIdentities` / `NSPinnedLeafIdentities` / `SPKI-SHA256-BASE64` / `NSIncludesSubdomains`、iOS 14+、ピンニングは必須ではなく慎重に導入。取得日 2026-09-08）
+- <https://developer.apple.com/documentation/devicecheck/dcappattestservice>（Apple「DCAppAttestService」— App Attest の `isSupported` / `generateKey()` / `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`。HTTP 200 確認日 2026-12-16）
 - <https://developer.apple.com/documentation/os/generating-log-messages-from-your-code>（`Logger` 補間の `privacy:`、動的文字列・オブジェクトは既定で伏せられ数値は伏せられない、`%{public}` / `%{private}`、`privacy: .private(mask: .hash)`。取得日 2026-09-08）
 - <https://mas.owasp.org/MASVS/>（OWASP MASVS。MASVS-STORAGE（機微データは Keychain または封筒暗号化で保存、平文の永続化を避ける）、MASVS-NETWORK（TLS・サーバー認証）。取得日 2026-09-08）
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/>（iOS ローカルデータ保存テスト。`UserDefaults` / plist / Core Data 平文に機微データを置かない、Keychain の `kSecAttrAccessible` は最小権限。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（p.10「JPKI+（容貌）概要」、p.19「高度な不正検知判定機能」、p.20「Liquid PAD / ISO/IEC 30107」— 容貌真贋判定（ディスプレイ攻撃・写真攻撃の PAD）、カメラインジェクション攻撃判定（カメラ制御をハッキングし仮想映像に差し替える攻撃）、顔／本人特定事項の使いまわし・警告リスト判定。いずれもサーバー側機能で端末アプリの責務ではない）
 
-## 最終確認日: 2026-12-13
+## 最終確認日: 2026-12-16
 
 ## 未確認事項
 

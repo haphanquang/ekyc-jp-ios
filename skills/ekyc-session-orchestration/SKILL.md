@@ -74,7 +74,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 ## 冪等性
 
 - **状態変更する各呼び出し（開始、署名提出、再検証トリガ等）に Idempotency-Key を要求する。** アプリがリトライ時に同じ key を送れるようにし、サーバーは key ＋ セッション ID ＋ 対象状態 ＋ **正準リクエストボディの SHA-256 ハッシュ**の組で「最初の結果」を記録する。
-- **同じ key の再送はリクエストボディハッシュの一致を確認したうえで最初の結果をそのまま返す（または未完了の下流処理を再開する）。** 同一 `Idempotency-Key` で異なるペイロードが送られた場合は `409 Conflict`（または `422`）で即拒否する。2 度目の呼び出しで状態を二重に前進させない（`signed` を 2 回受けて 2 回検証しない、`completed` を 2 回確定しない）。同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送時は、既に保存済みの冪等レコードを先に解決してから App Attest の `counter > stored_counter` 厳格増加チェックを免除する（初回処理でカウンタ更新後に起きた通信断リトライを自己拒否しないため）。**ただし、冪等キャッシュへのヒットのみをもってアテステーション検証自体を省略してはならず**、非終端（`verifying` 再開）および終端後のいずれの再送（終端時は eKYC `session token` 失効後も規定の短時間ウィンドウ内における読み取り専用の冪等キャッシュ参照に限定し、失効済み eKYC トークン単体ではなく**有効な一次ユーザー認証コンテキスト**を必須とする）においても、束縛された `(session_id, user_id / applicant_id, app_instance_id)` コンテキストの認証に加えて、プラットフォーム別の端末整合性アテステーションを暗号的に検証する: iOS では App Attest assertion の署名および `clientDataHash` を検証したうえで**同一リクエストの純粋な再送（`counter == stored_counter` かつ保存済み assertion ハッシュと一致）または新規 assertion（`counter > stored_counter`）** のみを受け入れ（カウンタ逆行は即拒否）、Android では Google Play Integrity トークンの署名・`packageName`・`certificateSha256Digest`・`appLicensingVerdict`・`requestHash == SHA256(canonical_encode(...))` および規定ウィンドウ内の `timestampMillis` 鮮度を検証したうえで同一リクエストの再送または新規取得トークンのみを受け入れる。特に署名提出時は、**原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying`）の永続化を同一の原子的 DB トランザクションで実行**する。これにより、下流の `jlis-yukousei-kakunin` が一時的な 5xx・ネットワークエラーで失敗しても、同じ `Idempotency-Key` によるリトライが「nonce 消費済み」エラーにならず `verifying` から有効性確認を再開できる。なお、**自社名義の署名検証者において**セッションが終端状態（`completed` / `rejected` / `expired`）に達した時点で、冪等ストア／`verifying` 状態に一時保持していた証明書 DER および生署名値は即座にパージ（暗号消去／削除）し、分離された犯収法・古物営業法証跡ストア以外には残さない（`signature-verification` / `doui-jouhou-kanri`；第29条みなし規定による SP事業者のサーバーは最初から証明書 DER・発行番号を受領・一時保持しない）。
+- **同じ key の再送はリクエストボディハッシュの一致を確認したうえで最初の結果をそのまま返す（または未完了の下流処理を再開する）。** 同一 `Idempotency-Key` で異なるペイロードが送られた場合は `409 Conflict`（または `422`）で即拒否する。2 度目の呼び出しで状態を二重に前進させない（`signed` を 2 回受けて 2 回検証しない、`completed` を 2 回確定しない）。同一 `Idempotency-Key` かつ同一ペイロードハッシュの再送時は、既に保存済みの冪等レコードを先に解決してから App Attest の `counter > stored_counter` 厳格増加チェックを免除する（初回処理でカウンタ更新後に起きた通信断リトライを自己拒否しないため）。**ただし、冪等キャッシュへのヒットのみをもってアテステーション検証自体を省略してはならず**、非終端（`verifying` 再開）および終端後のいずれの再送（終端時は eKYC `session token` 失効後も規定の短時間ウィンドウ内における読み取り専用の冪等キャッシュ参照に限定し、失効済み eKYC トークン単体ではなく**有効な一次ユーザー認証コンテキスト**を必須とする）においても、束縛された `(session_id, user_id / applicant_id, app_instance_id)` コンテキストの認証に加えて、プラットフォーム別の端末整合性アテステーションを暗号的に検証する: iOS では App Attest assertion の署名および `clientDataHash` を検証したうえで**同一リクエストの純粋な再送（`counter == stored_counter` かつ保存済み assertion ハッシュと一致）または新規 assertion（`counter > stored_counter`）** のみを受け入れ（カウンタ逆行は即拒否）、Android では Google Play Integrity トークンの署名・`packageName`・`certificateSha256Digest`・`appLicensingVerdict`・`requestHash == SHA256(canonical_encode(...))` および規定ウィンドウ内の `timestampMillis` 鮮度を検証したうえで同一リクエストの再送または新規取得トークンのみを受け入れる。特に署名提出時は、**原子的な nonce 消費（`signature-verification`）と受信した `signed` ペイロード／冪等状態（`verifying`）の永続化を同一の原子的 DB トランザクションで実行**する。これにより、下流の `jlis-yukousei-kakunin` が一時的な 5xx・ネットワークエラーで失敗しても、同じ `Idempotency-Key` によるリトライが「nonce 消費済み」エラーにならず `verifying` から有効性確認を再開できる。なお、セッションが終端状態（`completed` / `rejected` / `expired`）に達した時点で、冪等ストア／`card_read`・`verifying` 状態に一時保持していた容貌画像・IC 内顔写真・基本4情報の生値（および**自社名義の署名検証者における**証明書 DER・生署名値）は即座にパージ（暗号消去／削除）し、法令上保存が義務付けられた分離済み証跡ストア（例: 犯収法ヘ方式の第19条第1項第2号ハ〔2027年4月以降はイ〕やカ方式／新ヌ・携帯法・古物営業法の各専用ストア）以外には残さない（`signature-verification` / `doui-jouhou-kanri`；第29条みなし規定による SP事業者のサーバーは最初から証明書 DER・発行番号を受領・一時保持しない）。
 - 処理中に同じ key が来た場合は「処理中」を返し、並行実行しない（セッション単位のロック）。
 - 確定した結果（`rejected` / `completed` / 有効性確認の判定）はリトライで別の結果に化けさせない（`jlis-yukousei-kakunin` の「結果を別の結果に化けさせない」と同じ原則）。
 - PF事業者 API 呼び出しにも別途 Idempotency-Key を伝播し、二重課金・二重記録を防ぐ（`jlis-yukousei-kakunin`）。
@@ -109,7 +109,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 
 - ログは後から編集・削除できない設計にする（追記のみ、ハッシュチェーン／WORM ストレージ等。具体手段は運用要件で決める）。
 - 監査ログは犯収法の確認記録・確認方法の証跡につながる。**保存期間（確認記録は契約終了日等から 7 年）は `honnin-kakunin-houhou` の「確認記録の作成・保存」、方法の号記号は `honnin-kakunin-houhou` / `references/method-map.md` を参照し、このスキルで断定しない。**
-- 監査ログに基本4情報の生値・個人番号（マイナンバー）・暗証番号・秘密鍵・証明書 DER を残さない（突合に必要な範囲を超えて保持しない。`signature-verification` / `jlis-yukousei-kakunin` / `doui-jouhou-kanri` の「保存しない」項目と一致させる）。
+- 監査ログに容貌画像・IC 内顔写真の生画像・基本4情報の生値・個人番号（マイナンバー）・暗証番号・秘密鍵・証明書 DER を残さない（突合に必要な範囲を超えて保持しない。`signature-verification` / `jlis-yukousei-kakunin` / `doui-jouhou-kanri` の「保存しない」項目と一致させる）。
 
 ## 出典
 
@@ -127,7 +127,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-15
+## 最終確認日: 2026-12-16
 
 ## 未確認事項
 
