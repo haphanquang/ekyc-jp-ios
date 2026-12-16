@@ -39,7 +39,7 @@ plausible guess. When a value is not confirmed, the skill says so.
 | Plugin | `ekyc-jp` v0.1.0 · 19 skills · knowledge and procedure only |
 | Skill language | Japanese (`SKILL.md`). Each skill also has a `SKILL.en.md` English reference translation, which Claude Code does not load |
 | Quality checks | `claude plugin validate` passes · 115 `claude plugin eval` triggering cases |
-| Last reviewed | 2026-12-16 |
+| Last reviewed | 2026-12-17 |
 | License | [MIT](LICENSE) (third-party documents excluded, see [License](#license)) |
 
 ## Key terms in 30 seconds
@@ -162,9 +162,9 @@ The router states these five rules:
 5. **Chain-verify a certificate to the JPKI CA before you trust it.** A signature that verifies
    against the certificate's own public key proves nothing by itself.
 
-Every skill ends with its sources (`## 出典`), a last-verified date (`## 最終確認日`) and a list
-of unverified items (`## 未確認事項`). Values that cannot be confirmed publicly (the JPKI technical
-specification is distributed by J-LIS under agreement) are marked `未確認` instead of guessed, for
+Every skill ends with its sources (`## 出典` / `## References`), a last-verified date (`## 最終確認日` / `## Last Verified`) and a list
+of unverified items (`## 未確認事項` / `## Unverified Items`). Values that cannot be confirmed publicly (the JPKI technical
+specification is distributed by J-LIS under agreement) are marked `未確認` / `Unverified` instead of guessed, for
 example the AIDs of the card-face applications and some status-word meanings.
 
 ## Legal method map, in short

@@ -77,7 +77,7 @@ jpki-introduction §7.2.5「プラットフォーム事業者の提供サービ�
 | NTTドコモビジネス株式会社 | ビジネスソリューション本部 ソーシャルイノベーション部 | `26_guide-smartlita.pdf`（SmartLiTA） |
 | 株式会社ACSiON | 営業部 | `27_guide-acsion-jpki.pdf`（ACSiON公的個人認証サービス） |
 | クラウドシップ株式会社 | （記載なし） | `28_guide-crowdshiptrust.pdf`（CrowdShipTrust） |
-| 株式会社TRUSTDOCK | （記載なし） | `29_guide-trustdock-jpki.pdf`（TRUSTDOCK公的個人認証） |
+| 株式会社TRUSTDOCK | （記載なし） | `29_guide-trustdock-jpki.pdf`（TRUSTDOCK公的個人認証サービス） |
 | マイナウォレット株式会社 | 開発部 | `30_guide-maina-wallet.pdf`（マイナウォレット） |
 | 株式会社JMDC | インシュアランス本部 | `31_insurance-division-guide.pdf`（JMDCのデジタル認証アプリを活用した公的個人認証サービス） |
 | 株式会社プリマジェスト | 新規事業推進部 | `32_guide-pridest-trust-services.pdf`（Primagest Trust Services） |
@@ -155,7 +155,7 @@ PF事業者と契約し、その SDK / API 経由で有効性確認を委託す�
 - `references/method-map.md`（ヘ方式・カ方式の定義。法令上の名称・時期はこのファイルと `honnin-kakunin-houhou` が唯一の定義箇所）
 - `references/hourei-eKYC.md`（犯収法・古物営業法・公的個人認証法および同法施行規則第29条の一次条文抜粋）
 
-## 最終確認日: 2026-12-08
+## 最終確認日: 2026-12-17
 
 ## 未確認事項
 

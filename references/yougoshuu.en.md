@@ -1,6 +1,6 @@
 # Glossary (yougoshuu)
 
-Last Verified: 2026-11-24
+Last Verified: 2026-12-17
 
 > This file is the shared terminology reference for all skills in the `ekyc-jp` plugin.
 > Once all 19 skills were complete, it was supplemented with the terms that actually appear in each skill.
@@ -16,7 +16,7 @@ Last Verified: 2026-11-24
 | Signing certificate (署名用電子証明書) | しょめいようでんししょうめいしょ | A certificate for applying electronic signatures to documents. Contains the four basic attributes. PIN of 6–16 characters. | jpki-ap-shomei, signature-verification |
 | User-authentication certificate (利用者証明用電子証明書) | りようしゃしょうめいようでんししょうめいしょ | For authenticating the holder, e.g., at login. Does not contain the four basic attributes. 4-digit PIN. | jpki-ap-riyousha |
 | Four basic attributes (基本4情報) | きほんよんじょうほう | Name, address, date of birth, and sex. | kihon-4-jouhou-doui |
-| Card-face input-assist application (券面入力補助AP) | けんめんにゅうりょくほじょAP | An application that assists with entering the items printed on the card face. Unlocked with either the 4-digit card-face input-assist PIN (券面入力補助用暗証番号) or the 14-digit card-face code Verification Number B (照合番号B: 6-digit date of birth + 4-digit expiration year + 4-digit security code). | kenmen-nyuryoku-hojo-ap |
+| Card-face input-assist application (券面入力補助AP) | けんめんにゅうりょくほじょAP | An application that assists with entering the items printed on the card face. Unlocked with either the 4-digit card-face input-assist PIN (券面入力補助用暗証番号) or the 14-digit card-face code Verification Number B (照合番号B: 6-digit date of birth + 4-digit expiration year + 4-digit security code; APDU unlock details are unverified — see `kenmen-nyuryoku-hojo-ap` / `apdu-cheatsheet.en.md`). | kenmen-nyuryoku-hojo-ap |
 | Card-face verification application (券面事項確認AP) | けんめんじこうかくにんAP | An application for retrieving the card-face image, facial photo, and Individual Number. | kenmen-jikou-kakunin-ap |
 | Revocation (失効) | しっこう | A certificate losing its validity (due to expiration, change of address, change of name, death, etc.). | jlis-yukousei-kakunin |
 | Competent minister's certification (主務大臣認定) | しゅむだいじんにんてい | The certification that a business operator performing signature verification itself must obtain. | platform-jigyousha |

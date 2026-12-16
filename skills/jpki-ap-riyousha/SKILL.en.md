@@ -128,8 +128,10 @@ extension CardReader {
 - `references/jpki-introduction.ja.md` (§5.2.2 — User-authentication certificates are mainly used for site logins, verify that "the person who logged in is the user themselves", do not hold the 4 basic attributes. §5.1.1 Revocation conditions, §5.1.2 Validity verification). Source: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Retrieved on 2026-09-07)
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — NFC Type-B, ISO 7816 APDU, user-authentication PIN is a 4-digit number, challenge-response (challenge from server → processing in IC card → response return → server verification) in 4 stages. No description of AID/APDU hex values or issuer number mechanism. Retrieved on 2026-09-08)
 - <https://www.jpki.go.jp/procedure/password.html> (J-LIS "Public Personal Authentication Service Portal Site" — Password for user-authentication certificate (4-digit number) locks upon 3 consecutive incorrect attempts, signing is 5 consecutive. Retrieved on 2026-09-08)
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (§4(2)ア(ｴ), §6(2)ア — prohibition on deemed SP operators under Article 29 acquiring or retaining issuer numbers, requiring binding on the PF operator side)
+- `references/hourei-eKYC.md` (§7 Ordinance for Enforcement of the Public Personal Authentication Act, Article 29, Paragraphs 1 and 5 — primary statutory text of the deemed-status rule for full entrustment of verification business)
 
-## Last Verified: 2026-12-11
+## Last Verified: 2026-12-17
 
 ## Unverified Items
 

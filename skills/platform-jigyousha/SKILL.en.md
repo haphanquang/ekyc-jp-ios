@@ -77,7 +77,7 @@ In jpki-introduction §7.2.5 "Inquiries regarding services provided by platform 
 | NTT DOCOMO BUSINESS, Inc. | Business Solution Div. Social Innovation Dept. | `26_guide-smartlita.pdf` (SmartLiTA) |
 | ACSiON, Ltd. | Sales Dept. | `27_guide-acsion-jpki.pdf` (ACSiON Public Personal Authentication Service) |
 | CrowdShip Co., Ltd. | (Not listed) | `28_guide-crowdshiptrust.pdf` (CrowdShipTrust) |
-| TRUSTDOCK Inc. | (Not listed) | `29_guide-trustdock-jpki.pdf` (TRUSTDOCK Public Personal Authentication) |
+| TRUSTDOCK Inc. | (Not listed) | `29_guide-trustdock-jpki.pdf` (TRUSTDOCK Public Personal Authentication Service) |
 | MynaWallet Inc. | Development Dept. | `30_guide-maina-wallet.pdf` (Myna Wallet) |
 | JMDC Inc. | Insurance Div. | `31_insurance-division-guide.pdf` (Public Personal Authentication Service Using JMDC's Digital Authentication App) |
 | Primagest, Inc. | New Business Promotion Dept. | `32_guide-pridest-trust-services.pdf` (Primagest Trust Services) |
@@ -155,7 +155,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/method-map.md` (Definitions of He-method/Ka-method. The legal names and timing are uniquely defined in this file and `honnin-kakunin-houhou`)
 - `references/hourei-eKYC.md` (Primary statutory excerpts for the Act on Prevention of Transfer of Criminal Proceeds, Secondhand Articles Dealer Act, Public Personal Authentication Act, and Article 29 of its Enforcement Ordinance)
 
-## Last Verified: 2026-12-08
+## Last Verified: 2026-12-17
 
 ## Unverified Items
 

@@ -1,6 +1,6 @@
 # Primary Legal Text Excerpts for eKYC-Related Laws and Ordinances (e-Gov Law Search)
 
-Last Verified: 2026-12-06 (§1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
+Last Verified: 2026-12-17 (§6 Mobile Phone Act unenforced amendment note: 2026-12-17, §1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act current & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
 
 This file contains excerpts retrieved from the primary source (e-Gov Law Search API) used by `method-map.md` and `skills/honnin-kakunin-houhou/SKILL.md` to establish method designations and effective dates. **Method designations shift with legal amendments.**
 Before implementation or legal determination, always re-verify the text of the relevant revision on e-Gov Law Search below.
@@ -331,6 +331,7 @@ The target signing certificate is one based on Article 3, Paragraph 6 (signing c
 - Retrieved Revision: `417AC1000000031_20260529_508AC0000000025`
 - e-Gov: <https://laws.e-gov.go.jp/law/417AC1000000031>
 - Retrieved Date: 2026-11-24
+- Unenforced Amendment Note: There is 1 unenforced revision effective 2027-05-28 (`417AC1000000031_20270528_508AC0000000025`), updating terminology (e.g., "mobile voice communications carrier" → "mobile communications carrier") while retaining the 3-year preservation period in Article 4(2) (verified via e-Gov API v2 on 2026-12-01).
 
 ### Article 4 (Obligation to Prepare Identity Verification Records, etc.)
 

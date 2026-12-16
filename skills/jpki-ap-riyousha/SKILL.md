@@ -128,8 +128,10 @@ extension CardReader {
 - `references/jpki-introduction.ja.md`（§5.2.2 — 利用者証明用電子証明書は主にサイトへのログインで利用、「ログインした者が利用者本人であること」を確認、基本4情報を保持しない。§5.1.1 失効条件、§5.1.2 有効性確認）。出典元: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（取得日 2026-09-07）
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— NFC Type-B、ISO 7816 APDU、利用者証明用暗証番号は 4桁 数字、チャレンジレスポンス（サーバーからのチャレンジ → IC カード内での処理 → 応答返却 → サーバー検証）の 4 段階。AID・APDU の 16 進値・発行番号の仕組みの記載なし。取得日 2026-09-08）
 - <https://www.jpki.go.jp/procedure/password.html>（J-LIS「公的個人認証サービス ポータルサイト」— 利用者証明用電子証明書のパスワード（4桁の数字）は 3 回連続で間違えるとロック、署名用は 5 回連続。取得日 2026-09-08）
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（§4(2)ア(ｴ)・§6(2)ア — 第29条みなし規定による SP事業者における発行番号の取得・保持禁止と PF事業者側での紐付け完結）
+- `references/hourei-eKYC.md`（§7 公的個人認証法施行規則第29条第1項・第5項 — 電子署名等確認業務の全部委託によるみなし規定の一次条文）
 
-## 最終確認日: 2026-12-11
+## 最終確認日: 2026-12-17
 
 ## 未確認事項
 
