@@ -74,7 +74,7 @@ Background of revocation reasons (`references/pdfs/06_*`, `jpki-introduction.ja.
 - [ ] **Fail closed** — "Unverifiable" means "Not valid". On network outages, timeouts, HTTP 5xx, or reaching retry limits, never fail open (treat as valid); mark the session as `rejected` (aligned with `ekyc-session-orchestration`), and never advance to `completed` (even if routed to a separate manual-review queue, terminate the active JPKI session as `rejected`).
 - [ ] **Receiving Reference ID** — Always receive and save the PF operator's response ID / reference ID / query date and time (see "Audit Log" below). Treat responses where these cannot be received as incomplete.
 - [ ] **Replay Protection** — If the OCSP method supports nonces, attach a nonce per session and verify the nonce in the response (check if the PF operator API supports this).
-- [ ] **Suppressing Duplicate Queries** — Do not query the same `(issuer DER, issuance number)` pair multiple times within the same session (for billing/rate-limit mitigation). Cache the result in the session.
+- [ ] **Suppressing Duplicate Queries** — Do not query the same `(issuer DER, issuance number)` pair (or, for an Article 29 deemed SP operator, the same `session_id` / PF operator reference ID) multiple times within the same session (for billing/rate-limit mitigation). Cache the result in the session.
 
 ## Audit Log
 
@@ -108,14 +108,14 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Businesses Using the Public Personal Authentication Service Version 1.8, APPENDIX ① (ｱ) b / ② (ｲ) b [printed pp. 54 & 57] — J-LIS does not provide revocation information for expired certificates, requiring private operators to verify validity periods; APPENDIX ① (ｱ) a note *1 [printed p.54] — ARL verification for J-LIS's self-signed CA certificate; APPENDIX ① (ｱ) c [printed p.56] — digital signature verification of the CRL itself is mandatory)
 - `references/pdfs/06_certificate-expiry-what-to-do.pdf` (Cases where electronic certificates are revoked and responses. (1) Change of name/address, etc. [only signing is revoked] (2) Death of the person, etc. [elimination of resident record: death, moving abroad, out of scope of Basic Resident Registration Act] (3) Request by the person [loss/theft of card, expiration date arrival, suspension of use due to My Number change, suspension of certificate use, private key leakage] (4) Expiration date arrival [in principle 5 years], Responses upon revocation [guide to procedure to confirm address/name, etc., resend updated signing certificate or recorded info from card-face input-assist AP], listing of revocation reason codes `affiliationChanged` / `cessationOfOperation` / `superseded` / `certificateHold`)
 - `references/pdfs/29_guide-trustdock-jpki.pdf` (Configuration diagram from the SP operator's perspective. Your app/server -> PF operator's "service provider function" / "platform function" -> J-LIS server / Basic Resident Register Network System, revocation info check, sending data to be signed, acquisition of 4 basic attributes. Example of SP operator from 2017)
-- `references/hourei-eKYC.md` (§1–§2 AML Enforcement Ordinance Art. 6(1)(i) & Art. 19, §5 Secondhand Articles Dealer Act Enforcement Ordinance Art. 15(3) Item 11 & Act Art. 16/18, §4 & §7 Public Personal Authentication Act & Enforcement Ordinance Art. 29 & 35-2)
+- `references/hourei-eKYC.md` (§1–§2 AML Enforcement Ordinance Art. 6(1)(i) & Art. 19, §5 Secondhand Articles Dealer Act Enforcement Ordinance Art. 15(3) Item 11 & Act Art. 16/18, §6 Mobile Phone Fraud Prevention Act Art. 4(2), §4 & §7 Public Personal Authentication Act & Enforcement Ordinance Art. 29 & 35-2)
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)". §5 Authentication mechanism, validity verification methods. Retrieved 2026-09-08)
 - Live URL: <https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/6e4fa365/20221219_private-businessjpki-introduction_outline_01.pdf> (Primary distributor of the "Cases where electronic certificates are revoked and responses" PDF = source of `references/pdfs/06_*`. Retrieved 2026-09-08)
 - Ref URL: <https://www.j-lis.go.jp/jpki/minkan/procedure1_2_2.html> (J-LIS "Procedures when wishing to use certificate validity verification, etc. (private use)". 403 as of 2026-09-08, so referred via Digital Agency page. For procedure flow, see J-LIS document `20221027minkan.pdf` in `jpki-introduction.ja.md` §8.2)
 
 (Note) Revocation reasons and reason codes are consolidated in PDF 06 which summarizes the primary descriptions. See `platform-jigyousha` for operator lists and implementation examples.
 
-## Last Verified: 2026-12-16
+## Last Verified: 2026-12-18
 
 ## Unverified Items
 

@@ -74,7 +74,7 @@ PF事業者 / SP事業者の役割分担・CRL方式とOCSP方式の一般論・
 - [ ] **fail closed** — 「確認できなかった」は「有効ではない」。ネットワーク断・タイムアウト・HTTP 5xx・リトライ上限到達時は決してフェイルオープン（有効判定として通過）にせず、セッションを却下（`rejected`。`ekyc-session-orchestration` に準拠）とし、`completed` に進めない（別の目視確認キュー等に回す場合も当該 JPKI セッション自体は `rejected` で終端させる）。
 - [ ] **参照IDの受領** — PF事業者の応答ID / 参照ID / 照会日時を必ず受け取り、保存する（下記「監査ログ」）。受け取れない応答は不完全として扱う。
 - [ ] **リプレイ対策** — OCSP方式で nonce 対応がある場合はセッションごとに nonce を付け、応答の nonce を検証する（PF事業者 API の対応可否は要確認）。
-- [ ] **重複照会の抑制** — 同一セッション内で同じ `(issuer DER, 発行番号)` の組を何度も照会しない（課金・レート制限対策）。結果はセッションにキャッシュする。
+- [ ] **重複照会の抑制** — 同一セッション内で同じ `(issuer DER, 発行番号)` の組（第29条みなし規定による SP事業者では `session_id`／PF事業者参照 ID 単位）を何度も照会しない（課金・レート制限対策）。結果はセッションにキャッシュする。
 
 ## 監査ログ
 
@@ -108,14 +108,14 @@ CA世代と発行番号（シリアル）の組 `(issuer DER, 発行番号)` は
 - `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（公的個人認証サービス利用のための民間事業者向けガイドライン 第1.8版 APPENDIX ① (ｱ) b / ② (ｲ) b〔54・57ページ〕— 有効期間超過証明書は J-LIS 失効情報が提供されないため民間事業者側で有効期間検証が必須；APPENDIX ① (ｱ) a 注記 *1〔54ページ〕— 機構自己署名証明書の ARL 確認；APPENDIX ① (ｱ) c〔56ページ〕— CRL 自体の電子署名検証が必須）
 - `references/pdfs/06_certificate-expiry-what-to-do.pdf`（電子証明書が失効する場合とその対応。①氏名・住所等の変更〔署名用のみ失効〕②本人の死亡等〔住民票消除：死亡・国外転出・住基法適用外〕③本人の申出〔カードの紛失・盗難・有効期限到来・個人番号変更に伴う利用停止、電子証明書の利用停止、秘密鍵漏えい〕④有効期限到来〔原則5年〕、失効時の対応〔住所・氏名等の確認手続へ誘導、更新後の署名用電子証明書または券面入力補助APの記録情報の再送信〕、失効理由コード `affiliationChanged` / `cessationOfOperation` / `superseded` / `certificateHold` の列挙）
 - `references/pdfs/29_guide-trustdock-jpki.pdf`（SP事業者から見た構成図。貴社アプリ／貴社サーバ → PF事業者の「サービスプロバイダ機能」「プラットフォーム機能」→ J-LIS サーバ・住民基本台帳ネットワークシステム、失効情報確認、署名対象データの送付、基本4情報取得。2017年からの SP事業者の例）
-- `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条、§4・§7 公的個人認証法・同施行規則第29条・第35条の2）
+- `references/hourei-eKYC.md`（§1・§2 犯収法施行規則第6条第1項第1号・第19条、§5 古物営業法施行規則第15条第3項第十一号・法第16条・第18条、§6 携帯電話不正利用防止法第4条第2項、§4・§7 公的個人認証法・同施行規則第29条・第35条の2）
 - ライブ URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」。§5 認証の仕組み、有効性確認の方式。取得日 2026-09-08）
 - ライブ URL: <https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/1f2fb150-febe-4bee-b691-f02f68c4e8d4/6e4fa365/20221219_private-businessjpki-introduction_outline_01.pdf>（「電子証明書が失効する場合とその対応」PDF の一次配布元＝`references/pdfs/06_*` の原典。取得日 2026-09-08）
 - 参考 URL: <https://www.j-lis.go.jp/jpki/minkan/procedure1_2_2.html>（J-LIS「電子証明書の有効性確認等を利用したい場合の手続き（民間利用）」。2026-09-08 時点で 403 のためデジタル庁ページ経由で参照。手続フローは `jpki-introduction.ja.md` §8.2 の J-LIS 資料 `20221027minkan.pdf` を参照）
 
 （注）失効事由・失効理由コードは一次記述がまとまっている PDF 06 に集約している。事業者一覧・導入例は `platform-jigyousha` を参照。
 
-## 最終確認日: 2026-12-16
+## 最終確認日: 2026-12-18
 
 ## 未確認事項
 
