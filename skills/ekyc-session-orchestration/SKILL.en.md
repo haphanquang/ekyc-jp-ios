@@ -1,6 +1,6 @@
 ---
 name: ekyc-session-orchestration
-description: Use when designing and implementing server-side eKYC session orchestration. Covers nonce/challenge generation and binding, state machine transitions (created -> nonce_issued -> card_read -> signed -> verifying -> validity_checked -> completed / rejected / expired), session/device binding (App Attest), replay/relay countermeasures, Idempotency-Key handling, server-side PAD/image-injection checks (such as JPKI+ (selfie) and Method He), and transition audit logs.
+description: Use when designing and implementing server-side eKYC session orchestration. Covers nonce/challenge generation and binding, state machine transitions (created -> nonce_issued -> card_read -> signed -> verifying -> validity_checked -> completed / rejected / expired), session/device binding (App Attest / Play Integrity), replay/relay countermeasures, Idempotency-Key handling, server-side PAD/image-injection checks (such as JPKI+ (selfie) and Method He), and transition audit logs.
 ---
 
 # Server-Side eKYC Session Design (Nonce, State Machine, Replay/Relay/Injection Countermeasures)
@@ -120,14 +120,14 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `jlis-yukousei-kakunin` (Validity verification via PF operator API in the `validity_checked` stage, bounded retry, idempotency key, fail closed, audit log items)
 - `jpki-ap-shomei` / `jpki-ap-riyousha` (Premises of IC reading/signature generation on the app side. "The server generates the challenge (nonce)", "The app does not issue the nonce")
 - `platform-jigyousha` (Role division between PF operators / SP operators, boundary of validity verification delegation)
-- `honnin-kakunin-houhou` / `references/method-map.md` (Sole definer of method designations and application dates under the Act on Prevention of Transfer of Criminal Proceeds. Positioning of methods involving IC reading + facial capture (Method He, etc.). For creation and preservation of verification/transaction records (7 years) under the Act, see "Creation and Preservation of Verification Records")
+- `honnin-kakunin-houhou` / `references/method-map.md` / `references/hourei-eKYC.md` (Sole definer of method designations and application dates under the Act on Prevention of Transfer of Criminal Proceeds. Positioning of methods involving IC reading + facial capture (Method He, etc.). Primary statutory excerpts for AML Reg Art. 19 & Act Art. 6(2) [7-year retention], Secondhand Articles Dealer Reg Art. 15(3)(xi) & Act Arts. 16 & 18(1) [3-year retention], Mobile Phone Fraud Prevention Act Art. 4(2) [3-year retention], and Public Personal Authentication Reg Arts. 29 & 35-2)
 - `doui-jouhou-kanri` (Management of consent information, isolation design between 10-year consent validity for the latest 4-info provision service and the 7-year AML verification record store)
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Digital Agency "Public Personal Authentication Service (JPKI)" §5 Authentication mechanism, challenge-response, validity verification methods. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.apple.com/documentation/devicecheck/dcappattestservice> (Apple "DCAppAttestService" — App Attest's `generateKey()` / `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server> (Apple "Validating apps that connect to your server" — Verification of server-issued challenge, verification of assertion counter. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.android.com/google/play/integrity/overview> (Google "Play Integrity API" — Android device integrity and app tampering verification, request binding via `requestHash`, `MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` verdicts. Retrieved 2026-12-02, HTTP 200)
 
-## Last Verified: 2026-12-18
+## Last Verified: 2026-12-19
 
 ## Unverified Items
 

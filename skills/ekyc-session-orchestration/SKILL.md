@@ -120,14 +120,14 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - `jlis-yukousei-kakunin`（`validity_checked` 段の PF事業者 API 経由の有効性確認、有界リトライ・冪等キー・fail closed・監査ログ項目）
 - `jpki-ap-shomei` / `jpki-ap-riyousha`（アプリ側の IC 読取・署名生成の前提。「チャレンジ（nonce）はサーバーが生成する」「アプリが nonce を発行しない」）
 - `platform-jigyousha`（PF事業者 / SP事業者の役割分担、有効性確認の委託境界）
-- `honnin-kakunin-houhou` / `references/method-map.md`（本人確認方法の号記号・施行時期の唯一の定義元。IC読取＋容貌撮影を伴う方法（ヘ方式等）の位置づけ。犯収法の確認記録・取引記録の作成・保存（7 年）は「確認記録の作成・保存」）
+- `honnin-kakunin-houhou` / `references/method-map.md` / `references/hourei-eKYC.md`（本人確認方法の号記号・施行時期の唯一の定義元。IC読取＋容貌撮影を伴う方法（ヘ方式等）の位置づけ。犯収法施行規則第19条・同法第6条第2項〔7 年保存〕、古物営業法施行規則第15条第3項第十一号・同法第16条・第18条第1項〔3 年保存〕、携帯電話不正利用防止法第4条第2項〔3 年保存〕、公的個人認証法施行規則第29条・第35条の2の一次条文）
 - `doui-jouhou-kanri`（同意情報の管理、最新4情報提供サービスの同意の有効期間 10 年と犯収法確認記録 7 年ストアの分離設計）
 - <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（デジタル庁「公的個人認証サービス（JPKI）」§5 認証の仕組み、チャレンジレスポンス、有効性確認の方式。取得日 2026-09-08、HTTP 200）
 - <https://developer.apple.com/documentation/devicecheck/dcappattestservice>（Apple「DCAppAttestService」— App Attest の `generateKey()` / `attestKey(_:clientDataHash:)` / `generateAssertion(_:clientDataHash:)`。取得日 2026-09-08、HTTP 200）
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-18
+## 最終確認日: 2026-12-19
 
 ## 未確認事項
 

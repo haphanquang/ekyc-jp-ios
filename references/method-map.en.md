@@ -1,6 +1,6 @@
 # Identity Verification Method Correspondence Table (method map)
 
-Last Verified: 2026-12-14 (Art. 19 excerpts: 2026-11-23; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
+Last Verified: 2026-12-19 (Art. 19 excerpts: 2026-11-23; Mobile Phone Main Act / Public Personal Authentication Enforcement Ordinance: 2026-11-24; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
 
 > This file and `skills/honnin-kakunin-houhou/SKILL.md` are the sole locations that define
 > "method names and dates" under the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act,
@@ -257,9 +257,12 @@ not the to (ト) type (bank inquiry / small-amount transfer)**. Other than that,
   (`414AC0000000153_20260614_506AC0000000059`). Primary source for method designations and provisos. Retrieved 2026-09-10 (Mobile Phone Act 2027 version on 2026-11-02).
   Article 15 of the Ordinance for Enforcement of the Secondhand Articles Dealer Act (`407M50400000010_20260812_508M60400000017`) and Articles 15, 16, and
   18 of the Secondhand Articles Dealer Act (`324AC0000000108_20250601_504AC0000000068`) are in §5, retrieved 2026-10-05.
+  Article 4 of the Mobile Phone Fraud Prevention Act (`417AC1000000031_20260529_508AC0000000025`) is in §6, and Articles 29 and 35-2 of the Ordinance for Enforcement of the Public Personal Authentication Act (`415M60000008120_20260614_508M60004008011`) are in §7, retrieved 2026-11-24.
 - e-Gov e-Laws: <https://laws.e-gov.go.jp/law/420M60000F5A001> (Ordinance for Enforcement of the Act on Prevention of Transfer of Criminal Proceeds; version not yet in force is
   `?asof=2027-04-01`), <https://laws.e-gov.go.jp/law/417M60000008167> (Ordinance for Enforcement of the Mobile Phone Fraud Prevention Act; version not yet in force is `?asof=2027-04-01`),
+  <https://laws.e-gov.go.jp/law/417AC1000000031> (Mobile Phone Fraud Prevention Act [Main Act], Article 4(2), etc.),
   <https://laws.e-gov.go.jp/law/414AC0000000153> (Public Personal Authentication Act),
+  <https://laws.e-gov.go.jp/law/415M60000008120> (Ordinance for Enforcement of the Public Personal Authentication Act),
   <https://laws.e-gov.go.jp/law/419AC0000000022> (Act on Prevention of Transfer of Criminal Proceeds [Main Act], Article 6(2), etc.),
   <https://laws.e-gov.go.jp/law/407M50400000010> (Ordinance for Enforcement of the Secondhand Articles Dealer Act),
   <https://laws.e-gov.go.jp/law/324AC0000000108> (Secondhand Articles Dealer Act).
