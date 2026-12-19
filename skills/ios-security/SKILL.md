@@ -30,7 +30,7 @@ description: iOS でマイナンバーカード eKYC のセキュリティ対策
 - **暗証番号はカードへの VERIFY APDU にだけ渡す。** サーバー・分析 SDK・ログ・ペーストボードへ一切送らない。Keychain（生体認証で保護した「暗証番号を記憶する」機能を含む）・UserDefaults・ファイルに保存しない。入力欄は `isSecureTextEntry`、VERIFY の応答を受けたら即破棄する。暗証番号をサーバーへ送る設計・保存する設計が出たら誤りとして正す。
 - カードから読み取る基本4情報・顔写真画像・個人番号・チャレンジ／署名対象データ・署名値は、**サーバーへ送るための一時データ**（暗証番号は上記のとおり送らない）。`Data` / `String`（特に個人番号などの高機微データは可能な限り `SecureBytes` を用い、不変 `String` のまま長期保持しない）で保持し、サーバー送信（またはセッション終了）直後に破棄・ゼロ消去する。
 - 保持は 1 リクエストの範囲に限定する。リトライ時は再度カードから読み直す。
-- 暗証番号や個人番号（マイナンバー 12桁）・照合番号A等の極めて機密性の高いデータは、Swift の `String` / `Array` の CoW（Copy-on-Write）によるメモリ複製残存リスクを排除するため、ネイティブヒープ（`UnsafeMutablePointer<UInt8>`）を直接管理する `SecureBytes` バッファ等で扱い、使用直後に `memset_s` で確実にゼロ埋め消去して解放する。UI 入力（`UITextField` 等）から受け取る際も、一時的な Swift `String` 変数を多重に生成せず、カスタムキーパッドやセキュア入力から直接 `SecureBytes` へ格納する設計が望ましい。最優先は「そもそも保存しない・ログに出さない」。
+- 暗証番号や個人番号（マイナンバー 12桁）・照合番号A等の極めて機密性の高いデータは、Swift の `String` / `Array` の CoW（Copy-on-Write）や `Data` のインライン格納（64ビット環境で 14 バイト以下は値型としてスタック／レジスタに複製が残り得るため、4〜14 バイトの暗証番号や個人番号を入れた `Data` に `resetBytes(in:)` を呼んでも完全消去できない）によるメモリ複製残存リスクを排除するため、ネイティブヒープ（`UnsafeMutablePointer<UInt8>`）を直接管理する `SecureBytes` バッファ等で扱い、使用直後に `memset_s` で確実にゼロ埋め消去して解放する。UI 入力（`UITextField` 等）から受け取る際も、一時的な Swift `String` 変数を多重に生成せず、カスタムキーパッドやセキュア入力から直接 `SecureBytes` へ格納する設計が望ましい。最優先は「そもそも保存しない・ログに出さない」。
 
 ```swift
 import Darwin
@@ -266,7 +266,7 @@ captureObserver = NotificationCenter.default.addObserver(
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/>（iOS ローカルデータ保存テスト。`UserDefaults` / plist / Core Data 平文に機微データを置かない、Keychain の `kSecAttrAccessible` は最小権限。取得日 2026-09-08）
 - `references/pdfs/33_guide-liquid-ekyc.pdf`（p.10「JPKI+（容貌）概要」、p.19「高度な不正検知判定機能」、p.20「Liquid PAD / ISO/IEC 30107」— 容貌真贋判定（ディスプレイ攻撃・写真攻撃の PAD）、カメラインジェクション攻撃判定（カメラ制御をハッキングし仮想映像に差し替える攻撃）、顔／本人特定事項の使いまわし・警告リスト判定。いずれもサーバー側機能で端末アプリの責務ではない）
 
-## 最終確認日: 2026-12-16
+## 最終確認日: 2026-12-20
 
 ## 未確認事項
 
@@ -274,5 +274,5 @@ captureObserver = NotificationCenter.default.addObserver(
 - `SecTrustCopyCertificateChain` は iOS 15+。より古い OS を対象にする場合の代替。
 - カードから読み取る顔写真・個人番号を端末に一時保存する必要が実際に生じるか（多くのフローは即時送信で保存不要）。保存が必要な場合の Data Protection クラスと暗号化方式の確定。
 - 脱獄・改ざん検知をサーバーへ報告する際のシグナル項目とスコアリングは `ekyc-session-orchestration` 側の設計に依存（未定）。
-- メモリ上の機微データのゼロ化が Swift の `String` / `Data` のコピーに対してどこまで有効か。`memset_s` を使っても中間コピーは残りうる。
+- メモリ上の機微データのゼロ化が Swift の `String` / `Data`（特に 14 バイト以下の `InlineData` 値コピー）に対してどこまで有効か。`memset_s` を使っても中間コピーは残りうる。
 - 犯収法上、eKYC アプリに求められる具体的なセキュリティ要件（該当する方法・条項はここで断定しない。`honnin-kakunin-houhou` / `references/method-map.md`）。

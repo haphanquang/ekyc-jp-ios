@@ -1,6 +1,6 @@
 # APDU / AID / SW1SW2 Cheat Sheet
 
-Last Verified: 2026-12-07
+Last Verified: 2026-12-20
 
 > Official J-LIS (Japan Agency for Local Authority Information Systems) technical specifications require an NDA. This table is compiled from public information (TrustDock explanatory articles, personal blogs,
 > and OSS implementations), and items marked `unverified` must be verified before implementation.
@@ -52,12 +52,14 @@ Last Verified: 2026-12-07
 | `69 82` | Security status not satisfied (PIN not verified, etc.) | Perform `VERIFY` for the required PIN (e.g., signing PIN before reading `EF 00 01` or computing a signature) before retrying. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `69 83` | Authentication method blocked (locked) | See pin-lock-handling. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `69 84` | Referenced data invalidated (alternative PIN lock representation) | See pin-lock-handling. ISO/IEC 7816-4 standard value (Referenced data invalidated). May be returned when the PIN is blocked |
+| `69 85` | Conditions of use not satisfied | Command preconditions not met (not a PIN mismatch). ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `6A 80` | Incorrect parameters in the data field | Malformed DigestInfo, invalid TLV structure, or body format anomaly. ISO/IEC 7816-4 standard value |
 | `6A 82` | File / AP not found | Check AID/EF. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `6A 86` | Incorrect parameters P1-P2 | Wrong P1/P2 parameter in SELECT, READ BINARY, VERIFY, etc. (implementation bug, not a PIN mismatch). ISO/IEC 7816-4 standard value |
 | `6A 88` | Referenced data not found (e.g., wrong keyref / EF) | See pin-lock-handling. ISO/IEC 7816-4 standard value. Suspect an implementation bug (review SELECTed AP, EF, and keyref). JPKI-specific primary source is `unverified` |
 | `6C XX` | Wrong Le (exact available length is `XX`) | Retry the command with Le set to `XX`. ISO/IEC 7816-4 standard value. JPKI-specific primary source is `unverified` |
 | `6D 00` | Instruction code not supported or invalid | INS not supported by the selected AP (e.g., signature computation on Card-face Input-assist AP). APDU implementation bug. Not a user PIN error. ISO/IEC 7816-4 standard value |
+| `6E 00` | Class not supported | Specified CLA (e.g., `00` / `80`) is not supported by the card/AP. APDU construction bug. Not a user PIN error. ISO/IEC 7816-4 standard value |
 
 ## PIN Length and Lock Attempt Limits
 

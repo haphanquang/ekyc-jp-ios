@@ -42,11 +42,12 @@ VERIFY の応答 SW1SW2。値は ISO/IEC 7816-4 の標準値で、マイナン�
 | `63 00` | 不一致（残り回数を返さない挙動の可能性） | 残り回数不明として扱い、慎重に警告。次が最後の可能性がある旨を提示 |
 | `69 82` | セキュリティステータス不満足（PIN未照合等） | 必要な暗証番号の VERIFY（例: EF 00 01 読取前の署名用 PIN 照合）を行ってから再実行する |
 | `69 83`, `69 84` | 認証方法がロック（閉塞）／参照データ無効 | 以降の VERIFY は無駄。暗証番号入力欄を閉じ、ロック解除の案内へ遷移 |
+| `69 85` | 利用条件不満足（Conditions of use not satisfied） | コマンド前提条件未達（`.other` 扱い）。暗証番号誤り・試行回数消費とみなさない |
 | `67 00` | データ長誤り（Wrong length） | Lc 桁数不整合等の実装バグを疑う。利用者の試行回数を消費した前提にしない |
 | `6A 80`, `6A 86` | データ部／P1-P2 パラメータ誤り（Incorrect parameters） | 送信データ・P1/P2 指定の実装バグ（`.other` 扱い）。暗証番号誤り・試行回数消費とみなさない |
 | `6A 88` | 参照すべきデータが見つからない（keyref／EF の誤り等） | 実装バグを疑う。SELECT した AP・EF を見直す。利用者に暗証番号の再入力を促さない |
 | `6A 82` | ファイル／AP が見つからない | AID・EF・`Info.plist` の `select-identifiers` を見直す（`ios-corenfc-apdu`） |
-| `6D 00` | 命令コード未サポート／無効（Instruction not supported） | 選択中 AP で非対応の INS。APDU ロジック実装バグを疑う。暗証番号誤り・試行回数消費とみなさない |
+| `6D 00`, `6E 00` | 命令コード／クラス未サポート（INS / CLA not supported） | 選択中 AP で非対応の INS / CLA。APDU ロジック実装バグを疑う（`.other` 扱い）。暗証番号誤り・試行回数消費とみなさない |
 | その他 | 未知の SW | 暗証番号の誤りと決めつけない。原因不明として扱い、試行回数を消費した前提にしない |
 
 **VERIFY の前後処理はこのスキルの定義を唯一の定義とする。** `jpki-ap-shomei` / `jpki-ap-riyousha` / `kenmen-nyuryoku-hojo-ap` / `kenmen-jikou-kakunin-ap` はここの `pinBytes` と `interpret` を呼ぶ（各スキルで別の enum を定義しない）。
@@ -109,6 +110,7 @@ func interpret(sw1: UInt8, sw2: UInt8) -> VerifyOutcome {
 
 /// 空ボディの VERIFY APDU（Case 1: 4B、Lc/データ部なし）を用いて、試行回数を消費せずに残り回数・ロック状態を確認する（ISO/IEC 7816-4 §7.5.2。実カードの対応可否は未確認）。
 /// セッション切断後の状態再取得などに使用。新規セッション接続時は DF（JPKI-AP等）を SELECT してから EF を選択する。
+/// なお P2=`0x80` が確定しているのは JPKI-AP 等の一部のみであり、keyref 未確認の AP には呼び出し元から確定値を明示すること。また事前照会時の `.mismatch(remaining:)` は新規失敗ではなく現在の残り試行回数として扱う。
 func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = nil, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
     guard pinEFID.count == 2 else { throw PINInputError.invalidInput }
     if let aid = aid {
@@ -189,7 +191,7 @@ func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = 
 - https://services.digital.go.jp/mynumbercard/info-passcode/ （デジタル庁「マイナンバーカードの券面事項入力補助用暗証番号」— 4 桁・3 回でロック。券面AP読み取りの照会番号は 14 桁で、続けて 10 回誤るとカードがロック。HTTP 200。取得日 2026-09-08）
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html （松山市「照合番号Bのロック解除」— 照合番号B（14 桁）を 10 回連続で誤るとロック、顔認証 10 回連続失敗でもロック、市区町村窓口で解除。HTTP 200。取得日 2026-09-08）
 
-## 最終確認日: 2026-12-11
+## 最終確認日: 2026-12-20
 
 ## 未確認事項
 

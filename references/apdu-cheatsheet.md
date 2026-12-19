@@ -1,6 +1,6 @@
 # APDU / AID / SW1SW2 早見表
 
-最終確認日: 2026-12-07
+最終確認日: 2026-12-20
 
 > J-LIS の正式な技術仕様書は NDA が必要。本表は公開情報（TrustDock 解説記事、個人ブログ、
 > OSS 実装）からの整理であり、`未確認` の項目は実装前に必ず検証すること。
@@ -52,12 +52,14 @@
 | `69 82` | セキュリティステータス不満足（PIN 未照合等） | 必要な暗証番号の `VERIFY`（例: `EF 00 01` 読取や署名計算の前の署名用 PIN 照合）を行ってから再実行する。ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認` |
 | `69 83` | 認証方法がロック | pin-lock-handling 参照。ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認` |
 | `69 84` | 参照データが無効（暗証番号ロック状態の別表現） | pin-lock-handling 参照。ISO/IEC 7816-4 標準値（Referenced data invalidated）。暗証番号がロックされた際に返される場合がある |
+| `69 85` | 利用条件不満足（Conditions of use not satisfied） | コマンドの実行前提条件未達（PIN 照合エラーではない）。ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認` |
 | `6A 80` | データフィールドのパラメータ誤り（Incorrect parameters in the data field） | 不正な DigestInfo や TLV 構造など、送信データ本体のフォーマット異常。ISO/IEC 7816-4 標準値 |
 | `6A 82` | ファイル/AP が見つからない | AID/EF を確認。ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認` |
 | `6A 86` | P1-P2 のパラメータ誤り（Incorrect parameters P1-P2） | SELECT/READ BINARY/VERIFY 等の P1・P2 指定誤り（実装バグ、PIN 不一致ではない）。ISO/IEC 7816-4 標準値 |
 | `6A 88` | 参照すべきデータが見つからない（keyref／EF の誤り等） | pin-lock-handling 参照。ISO/IEC 7816-4 標準値。実装バグを疑う（SELECT した AP・EF・keyref を見直す）。JPKI 固有の一次ソースは `未確認` |
 | `6C XX` | 要求長（Le）誤り（正しい長さは `XX`） | Le を `XX` に差し替えて同じコマンドを再送する。ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認` |
 | `6D 00` | 命令コード（INS）未サポート／無効（Instruction code not supported or invalid） | 選択中 AP で非対応の INS（例: 券面入力補助AP に対する署名計算）。APDU ロジックの実装バグ。暗証番号入力誤りではない。ISO/IEC 7816-4 標準値 |
+| `6E 00` | クラス（CLA）未サポート（Class not supported） | 指定した CLA（例: `00` / `80`）がカード／AP で非対応。APDU 構築の実装バグ。暗証番号入力誤りではない。ISO/IEC 7816-4 標準値 |
 
 ## 暗証番号の桁数・ロック回数
 

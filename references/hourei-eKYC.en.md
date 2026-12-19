@@ -1,6 +1,6 @@
 # Primary Legal Text Excerpts for eKYC-Related Laws and Ordinances (e-Gov Law Search)
 
-Last Verified: 2026-12-17 (§6 Mobile Phone Act unenforced amendment note: 2026-12-17, §1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act current & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
+Last Verified: 2026-12-20 (§6 Mobile Phone Act unenforced amendment note: 2026-12-17, §1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act current & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
 
 This file contains excerpts retrieved from the primary source (e-Gov Law Search API) used by `method-map.md` and `skills/honnin-kakunin-houhou/SKILL.md` to establish method designations and effective dates. **Method designations shift with legal amendments.**
 Before implementation or legal determination, always re-verify the text of the relevant revision on e-Gov Law Search below.
@@ -45,7 +45,7 @@ Quoting the proviso at the end of the provision **verbatim** (confirmed via e-Go
 > Limited to cases where the specified business operator is a signature verifier prescribed in Article 17, Paragraph 4 of the Public Personal Authentication Act.
 
 → The JPKI method ((ka) (カ)) cannot be used for confirmation at the time of transaction unless **the specified business operator itself is a "signature verifier."**
-See Section 4 below for the definition of "signature verifier." A platform operator may handle the setup of signature verification equipment and act as an agent for accreditation/notification, but the title of accreditation/notification belongs to the specified business operator (`platform-jigyousha`).
+See Section 4 below for the definition of "signature verifier." While signature verification equipment and system management can be outsourced to a platform operator or contractor (PDF 05 §4(2)ア(ｲ) [Example 2] and §4(2)ウ [step 2] ⑥), unlike the Enforcement Ordinance Article 29 deemed status exception (certification in the platform operator's name), becoming a signature verifier in your own name requires the specified business operator (delegating party) itself to apply for certification examination and submit notification as the principal applicant, and the title of accreditation/notification belongs to the specified business operator (`platform-jigyousha`).
 
 ### Article 19, Paragraph 1, Item 2 (ha), (chi), and (ri) (ハ・チ・リ) (Attachment of Records/Electromagnetic Records to Confirmation Records)
 

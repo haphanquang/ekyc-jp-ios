@@ -127,7 +127,7 @@ READ BINARY で 256 バイト超を読む際のマイナンバーカードの正
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— NFC Type-B、ISO 7816 APDU、署名用 暗証番号 6〜16 英数字・失敗 5 回でロック。取得日 2026-09-08）
 - <https://www.jpki.go.jp/procedure/password.html>（J-LIS「公的個人認証サービス ポータルサイト」— 署名用電子証明書のパスワード（6〜16桁の英数字）は 5 回連続で間違えるとロック。取得日 2026-09-08）
 
-## 最終確認日: 2026-12-11
+## 最終確認日: 2026-12-20
 
 ## 未確認事項
 
@@ -135,7 +135,7 @@ READ BINARY で 256 バイト超を読む際のマイナンバーカードの正
 - DigestInfo プレフィックスの内側 SEQUENCE 長。本スキルは RFC 8017 準拠の `30 0D`（OID 11B + NULL 2B）を採用。tex2e の記事が `30 0B` と表記していれば誤植とみられる（外側 `30 31` と Lc=`33` は NULL 込みの長さと整合する）。実カード / 正式仕様で要確認。
 - 署名前の MSE（Manage Security Environment）等の前処理の要否。tex2e の手順には無い。
 - 署名アルゴリズム（RSA-2048 / PKCS#1 v1.5 / SHA-256）の現行仕様、他ハッシュ・鍵長への対応。
-- 署名用秘密鍵 EF `00 1A`・暗証番号 EF `00 1B`・証明書 EF `00 01` の EF-ID（tex2e 1 ソース）。
+- 署名用秘密鍵 EF `00 1A`（OpenSC `jpki.h`・tex2e で一致。J-LIS 一次資料は未確認）および暗証番号 EF `00 1B`・証明書 EF `00 01` の EF-ID（tex2e 1 ソース）。
 - `63 CX` の下位ニブルが残り試行回数か、`69 83` がロックか（ISO/IEC 7816-4 標準値。JPKI 固有の一次ソースは `未確認`）。署名用の失敗ロック回数 5 回は J-LIS `jpki.go.jp` で確認済（`pin-lock-handling` / `references/apdu-cheatsheet.md`）。
 - READ BINARY で証明書 EF（256 バイト超）を読む際の終了条件と最大読み取り長。
 - **署名用電子証明書（EF `00 01`）の READ に必要な事前 VERIFY。** 署名用電子証明書は基本4情報を含むため、読み出しには同一 NFC セッション内で**署名用暗証番号（EF `00 1B`、6〜16桁 英大文字・数字）**の VERIFY が必要であり、未照合のまま `READ BINARY` を呼ぶと `69 82`（Security status not satisfied）が返る（`jpki-ap-riyousha` の利用者証明用証明書 EF `00 0A` は暗証番号不要）。したがって `readShomeiCertificate(tag:)` は手順 2〜3（`verifyShomeiPIN`）の後に呼ぶ（tex2e の手順と一致。1ソースのみ・要検証）。

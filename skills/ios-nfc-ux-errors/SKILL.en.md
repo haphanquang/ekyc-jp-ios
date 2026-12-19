@@ -25,7 +25,7 @@ Cast `error` from `didInvalidateWithError` to `error as? NFCReaderError` and bra
 | Card moved away / connection lost during reading | `readerTransceiveErrorTagConnectionLost` | "The card was moved away. Place the card on the top of your iPhone and don't move it until reading is complete." |
 | Retry limit exceeded (poor contact / hand shake) | `readerTransceiveErrorRetryExceeded` | "Could not read properly. Remove your case and try again without moving the card." |
 | Unexpected response from card | `readerTransceiveErrorTagResponseError` | "Could not read the card. Please try again." |
-| Session timeout (no tag detected within time, or ~60s active session limit exceeded) | `readerSessionInvalidationErrorSessionTimeout` | "Could not read within the time limit. Please try again." |
+| Session timeout (no tag detected within time, ~60s overall session limit exceeded, or ~20s active tag communication limit exceeded after connection) | `readerSessionInvalidationErrorSessionTimeout` | "Could not read within the time limit. Please try again." |
 | User closed sheet / cancelled | `readerSessionInvalidationErrorUserCanceled` | Don't show an error. Silently return to previous screen (optionally "Reading was cancelled"). |
 | System temporarily busy / called `begin()` while another session active | `readerSessionInvalidationErrorSystemIsBusy` | "Cannot start reading right now. Please wait a moment and try again." |
 | Session terminated unexpectedly | `readerSessionInvalidationErrorSessionTerminatedUnexpectedly` | "Reading was interrupted. Please try again." |
@@ -83,7 +83,7 @@ session.invalidate(errorMessage: "Reading failed. Please remove your case and tr
 
 - **App Clip** is a lightweight version that allows using some features without installing the full app. Launched from web pages, Spotlight, and other digital pathways. PDF 21 mentions App Clip support for JPKI, shortening the traditional "open App Store → search → download → launch" to "access web → launch App Clip," **eliminating the installation friction to prevent service dropout**.
 - **Suitable scenarios**: One-time identity verification for account opening, user registration, etc., where the user doesn't need to continue using the app. Skips the high-dropout "install the app" step.
-- **Relationship with NFC / CoreNFC**: CoreNFC is NOT included in Apple's "frameworks that don't work in App Clips" list. NFC capability/entitlement (see `ios-corenfc-apdu`) must also be configured on the App Clip side. However, no official Apple documentation explicitly states "CoreNFC reading sessions work within App Clips" has been confirmed (see "Unverified Items" below). Verify before implementation.
+- **Relationship with NFC / CoreNFC**: CoreNFC is NOT included in Apple's "frameworks that don't work in App Clips" list. NFC capability/entitlement (see `ios-corenfc-apdu`) must also be configured on the App Clip side. However, no official Apple documentation explicitly stating "CoreNFC reading sessions work within App Clips" has been verified (see "Unverified Items" below). Verify before implementation.
 - **Constraints**:
   - App Clips cannot run in the background. NFC **background tag reading** is not available; limited to foreground reader sessions (`NFCTagReaderSession` / `NFCNDEFReaderSession`). My Number Card reading uses foreground sessions, so this is normally not an issue.
   - There is a size limit (10 MB for iOS 15 and earlier / 15 MB for iOS 16 and earlier / up to 100 MB for iOS 17+ [conditional]; details and conditions in sources below). Minimize to the essentials needed for reading and PIN entry.
@@ -115,12 +115,12 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip> (CoreNFC NOT in App Clip's "non-functioning frameworks" list. App Clips cannot run in background. Size limits: iOS 15 and earlier 10 MB / iOS 16 and earlier 15 MB / iOS 17+ up to 100 MB (conditional). Provide as single target with same functionality as full app. HTTP 200. Retrieved 2026-09-08)
 - `skills/ios-corenfc-apdu/SKILL.md` / `skills/pin-lock-handling/SKILL.md` (session implementation, `alertMessage` initial values, SW1SW2 interpretation alignment)
 
-## Last Verified: 2026-12-03
+## Last Verified: 2026-12-20
 
 ## Unverified Items
 
 - Exact NFC antenna position for each iPhone model. Beyond the general guideline of "top," positions vary by device and no primary source for per-model coordinate tables has been confirmed. Keep guidance to "card center on iPhone top."
-- Specifically which operations trigger `readerErrorRadioDisabled` (airplane mode, temporary hardware disabling, etc.). iPhones have no individual ON/OFF setting UI for CoreNFC, and comprehensive triggers are unconfirmed.
-- Whether `NFCTagReaderSession`-based ISO7816 reading actually works within an App Clip. CoreNFC is not in Apple's "non-functioning frameworks" list, but official documentation explicitly confirming CoreNFC operation in App Clips is unconfirmed. PDF 21 only states that the vendor provides JPKI via App Clip.
+- Specifically which operations trigger `readerErrorRadioDisabled` (airplane mode, temporary hardware disabling, etc.). iPhones have no individual ON/OFF setting UI for CoreNFC, and comprehensive triggers are unverified.
+- Whether `NFCTagReaderSession`-based ISO7816 reading actually works within an App Clip. CoreNFC is not in Apple's "non-functioning frameworks" list, but official documentation explicitly confirming CoreNFC operation in App Clips is unverified. PDF 21 only states that the vendor provides JPKI via App Clip.
 - Whether `readerSessionInvalidationErrorSystemIsBusy` is returned when calling `begin()` while another session is still open within the same app requires behavioral verification (the constraint that multiple simultaneous sessions are not allowed is documented in `ios-corenfc-apdu`).
 - User-facing messages in the table above are examples. The correspondence between actual SW1SW2 and My Number Card-specific behavior follows `references/apdu-cheatsheet.md` and `pin-lock-handling` "Unverified Items."

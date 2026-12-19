@@ -24,8 +24,8 @@ Grader format (from `claude plugin eval`, CLI 2.1.x):
 | `tool_order` | `before`, `after` | — |
 
 - **fire** cases: `skill-fires.md` is a `tool_used` check on the `Skill` tool
-  with `input_match: <skill>` — `arm` is omitted, so under `--ablation
-  with-without` it is a *display-only* plugin-fired indicator (not scored).
+  with `input_match: <skill>` — `arm` is omitted, so under `--ablation with-without`
+  it is a *display-only* plugin-fired indicator (not scored).
   `answer-is-grounded.md` is the scored `llm` outcome grader: with the plugin
   loaded the answer should reflect that skill's specific guidance; without it,
   the baseline arm cannot, so the Δ measures the uplift.

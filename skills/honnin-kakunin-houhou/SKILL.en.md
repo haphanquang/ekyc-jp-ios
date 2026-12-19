@@ -48,7 +48,7 @@ There is a proviso at the end of the text for Article 6, Paragraph 1, Item 1, ka
 
 - "Signature verifier" = A person who has submitted a **notification** under Article 17, Paragraph 1 of the Public Personal Authentication Act (for private businesses, a person who has received **competent minister certification under Item 6** of the same paragraph and then submitted a notification) + the Agency (Article 17, Paragraph 4 of the same Act).
 - To perform **transaction verification** using the JPKI method, **the specified business itself must be a signature verifier**. The general statement "Since the PF operator has certification, the SP operator does not need certification" means that the facilities and inquiries for certificate validity verification can be outsourced to the PF operator, but a specified business that uses the ka method (new nu) for transaction verification must be a signature verifier.
-- A PF operator can perform competent minister certification, notification to the agency, and development of signature verification facilities on behalf of the specified business (see `platform-jigyousha`), but the name belongs to the specified business.
+- While system management and signature verification facility maintenance can be outsourced to a PF operator or contractor (PDF 05 §4(2)ア(ｲ) [Example 2] and §4(2)ウ [step 2] ⑥), unlike the PDF 04 / Enforcement Ordinance Article 29 deemed status exception (certification in the PF operator's name), becoming a signature verifier in your own name requires the specified business (delegating party) itself to apply for certification examination and submit notification as the principal applicant, and the name belongs to the specified business (see `platform-jigyousha`).
 - **Blocking item before design/contracting**: Confirm with legal affairs and the PF operator the necessity of the company becoming a signature verifier, the scope that the PF operator can act as a proxy for, and the required period (refer to the onboarding in `platform-jigyousha`).
 
 ## Revision of the Act on Prevention of Transfer of Criminal Proceeds Enforced on April 1, 2027
@@ -164,7 +164,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Business Operators Version 1.8, 2026-04-13) — Four basic attributes and fees for JPKI.
 - `references/jpki-introduction.ja.md` (§6 Functional Enhancements. Digital Agency, acquired 2026-09-07) — Latest 4 attributes provision service, smartphone-mounted electronic certificates.
 
-## Last Verified: 2026-12-14
+## Last Verified: 2026-12-20
 
 (The item count [31 items] of Enforcement Ordinance Article 20 was verified via e-Gov API on 2026-12-08, the Mobile Phone Fraud Prevention Act Article 4(2) and JPKI Enforcement Ordinance were verified on 2026-11-24, Article 19 excerpts on 2026-11-23, the April 1, 2027 version of the Ordinance for Enforcement of the Mobile Phone Fraud Prevention Act on 2026-11-02, the 2027 AML Act new nu/wa/ka and the Secondhand Articles Dealer Act on 2026-10-05, and other sections on 2026-09-11.)
 

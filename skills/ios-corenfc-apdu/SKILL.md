@@ -50,11 +50,15 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendab
             return                                                 // 同時に複数セッションを持たない
         }
         // convenience init?(pollingOption:delegate:queue:) — queue: nil で専用ディスパッチキュー
-        let newSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
+        guard let newSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil) else {
+            sessionLock.unlock()
+            // セッション生成失敗（NFC 非対応・権限／状態不整合等）を呼出元／UI へ通知する
+            return
+        }
         session = newSession
         sessionLock.unlock()
-        newSession?.alertMessage = "マイナンバーカードを iPhone の上部にあてて、動かさずに持ってください"
-        newSession?.begin()
+        newSession.alertMessage = "マイナンバーカードを iPhone の上部にあてて、動かさずに持ってください"
+        newSession.begin()
     }
 
     // セッションが有効化された（ここでスキャンシートが表示される）
@@ -93,7 +97,7 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendab
 - デリゲートのコールバックは `queue:` に渡したキュー（`nil` なら CoreNFC の専用キュー）で呼ばれる。UI 更新は `DispatchQueue.main` へ回す。
 - 読み取り中にカードが離れると次の `sendCommand` が throw する。原則セッション全体をやり直す（`session.restartPolling()` で再ポーリングもできる）。
 - 1 セッション中に複数の APDU を送れる。`connect` は 1 回、そのあと `sendCommand` を必要な回数呼ぶ。
-- **1 セッションはアクティブ化から約 60 秒でシステムが自動 invalidate する**（`didInvalidateWithError` に `NFCReaderError.readerSessionInvalidationErrorSessionTimeout`）。署名フロー（証明書の分割 READ ＋ VERIFY ＋ 署名生成）はこの中で完結させる。**セッション中にサーバー往復をしない** — 署名対象データ（to-be-signed）は `session.begin()` の前にサーバーから取得し、本文の表示とハッシュ計算もセッション前に済ませておき（`jpki-ap-shomei`）、署名値・証明書のサーバー送信はセッションを閉じた後に行う。暗証番号の入力もセッション開始前に済ませる（`ios-nfc-ux-errors`）。
+- **1 セッションはアクティブ化から約 60 秒でシステムが自動 invalidate する**（`didInvalidateWithError` に `NFCReaderError.readerSessionInvalidationErrorSessionTimeout`）。さらに **タグ検出・接続後のカードとの連続通信時間も約 20 秒の上限**（60 秒全体の残り枠内）があるため、署名フロー（証明書の分割 READ ＋ VERIFY ＋ 署名生成）や複数の大容量 EF 読取はこの時間内で手早く完結させる。**セッション中にサーバー往復をしない** — 署名対象データ（to-be-signed）は `session.begin()` の前にサーバーから取得し、本文の表示とハッシュ計算もセッション前に済ませておき（`jpki-ap-shomei`）、署名値・証明書のサーバー送信はセッションを閉じた後に行う。暗証番号の入力もセッション開始前に済ませる（`ios-nfc-ux-errors`）。
 
 ## APDU の送受信
 
@@ -245,7 +249,7 @@ extension CardReader {
 - **256 バイト超を 1 回で読めると思い込む** — 途中で切れる。offset を進めてループする。
 - **エラー SW でループを `break` して部分データを返す／EF 末尾のパディングまで読む** — 証明書が壊れる。`readSelectedTLV` のように全長を求め、`90 00` / `62 82`（および `6C XX` 再送後）以外は throw する。
 - **`invalidate()` を呼ばない／セッションを多重生成する** — 成功時も必ず閉じる。同時に複数セッションは持てない。
-- **セッション中にサーバー往復を挟む** — 約 60 秒でシステムに切られる（`readerSessionInvalidationErrorSessionTimeout`）。ハッシュ取得・署名送信はセッション外で行う。
+- **セッション中にサーバー往復を挟む** — セッション全体は約 60 秒、タグ検出後のアクティブ通信は約 20 秒でシステムに切られる（`readerSessionInvalidationErrorSessionTimeout`）。ハッシュ取得・署名送信はセッション外で行う。
 - **コールバックのスレッドを無視して UI 更新** — デリゲートは専用キューで呼ばれる。`DispatchQueue.main` へ回す。
 - **`didDetect` で先頭タグを無条件に使う** — `case .iso7816` で ISO 7816 タグを選び、違えば `invalidate(errorMessage:)`。
 - **カードが離れてもリトライしない／リトライしすぎる** — `sendCommand` の throw はセッションをやり直す。PIN 照合を伴う処理は自動リトライしない（`pin-lock-handling`）。
@@ -259,7 +263,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc>（TrustDock「公的個人認証（JPKI）入門」— マイナンバーカードが NFC Type-B、通信は ISO/IEC 7816-4 の APDU。iOS 実装コードは Vol.1 には無いが前提として確認。取得日 2026-09-08）
 - `references/apdu-cheatsheet.md`（SELECT / READ BINARY のバイト列 `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`、AID、SW1SW2 と各値の確度）
 
-## 最終確認日: 2026-12-16
+## 最終確認日: 2026-12-20
 
 ## 未確認事項
 

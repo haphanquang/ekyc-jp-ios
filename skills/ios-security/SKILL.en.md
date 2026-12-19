@@ -30,7 +30,7 @@ The device side does not verify digital signatures or query J-LIS (server / plat
 - **Pass the PIN only to the VERIFY APDU sent to the card.** Never send it to servers, analytics SDKs, logs, or the pasteboard. Do not save it in Keychain (including a biometrically protected "remember PIN" feature), UserDefaults, or files. Use `isSecureTextEntry` for the input field and discard the PIN as soon as the VERIFY response arrives. If a design sends the PIN to a server or stores it, correct it as an error.
 - Basic 4 information, face photo images, individual numbers, challenge/to-be-signed data, and signature values read from the card are **temporary data for sending to the server** (the PIN is not sent, as stated above). Hold as `Data` / `String` (especially for highly sensitive values such as Individual Number, prefer `SecureBytes` where feasible and avoid prolonged retention in immutable `String`) and discard/zero immediately after server transmission (or session termination).
 - Limit retention to the scope of one request. On retry, re-read from the card.
-- For highly sensitive data such as PINs, the 12-digit Individual Number (My Number), and Inquiry Number A, to eliminate the risk of duplicate memory remaining due to Swift's `String` / `Array` Copy-on-Write (CoW) mechanism, handle them using an unmanaged native heap buffer (`SecureBytes` managing `UnsafeMutablePointer<UInt8>`), and securely zero-fill and release them immediately after use using `memset_s`. When receiving input from UI components (such as `UITextField`), it is advisable to design the flow to avoid creating intermediate Swift `String` variables, feeding input directly from custom secure keypads into `SecureBytes`. The top priority is "don't store it in the first place / don't log it."
+- For highly sensitive data such as PINs, the 12-digit Individual Number (My Number), and Inquiry Number A, to eliminate the risk of duplicate memory remaining due to Swift's `String` / `Array` Copy-on-Write (CoW) mechanism or `Data` inline value storage (on 64-bit platforms, `Data` values of 14 bytes or less are stored inline on the stack/registers, so calling `resetBytes(in:)` on a `Data` holding a 4–14 byte PIN or Individual Number cannot erase prior stack/register copies), handle them using an unmanaged native heap buffer (`SecureBytes` managing `UnsafeMutablePointer<UInt8>`), and securely zero-fill and release them immediately after use using `memset_s`. When receiving input from UI components (such as `UITextField`), it is advisable to design the flow to avoid creating intermediate Swift `String` variables, feeding input directly from custom secure keypads into `SecureBytes`. The top priority is "don't store it in the first place / don't log it."
 
 ```swift
 import Darwin
@@ -265,7 +265,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://mas.owasp.org/MASTG/tests/ios/MASVS-STORAGE/MASTG-TEST-0052/> (iOS local data storage test. Don't put sensitive data in `UserDefaults` / plist / Core Data plaintext, Keychain `kSecAttrAccessible` should be least privilege. Retrieved 2026-09-08)
 - `references/pdfs/33_guide-liquid-ekyc.pdf` (p.10 "JPKI+ (facial) overview," p.19 "Advanced fraud detection functions," p.20 "Liquid PAD / ISO/IEC 30107" — facial presentation attack detection (PAD for display/photo attacks), camera injection attack detection (hijacking camera control to inject virtual video), and face/identity reuse & warning-list checks; all server-side functions, not device app responsibilities)
 
-## Last Verified: 2026-12-16
+## Last Verified: 2026-12-20
 
 ## Unverified Items
 
@@ -273,5 +273,5 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `SecTrustCopyCertificateChain` is iOS 15+. Alternative for targeting older OS versions.
 - Whether the need actually arises to temporarily store face photos or individual numbers read from the card on the device (most flows can do immediate transmission without storage). Data Protection class and encryption method for when storage is needed.
 - Signal items and scoring for reporting jailbreak/tampering detection to the server depend on `ekyc-session-orchestration` side design (undefined).
-- How effective zeroing of sensitive data in memory is against Swift `String` / `Data` copies. Even with `memset_s`, intermediate copies may remain.
+- How effective zeroing of sensitive data in memory is against Swift `String` / `Data` copies (especially `InlineData` value copies of 14 bytes or less). Even with `memset_s`, intermediate copies may remain.
 - Specific security requirements for eKYC apps under the Act on Prevention of Transfer of Criminal Proceeds (applicable methods and articles are not asserted here. `honnin-kakunin-houhou` / `references/method-map.md`).

@@ -1,6 +1,6 @@
 # Identity Verification Method Correspondence Table (method map)
 
-Last Verified: 2026-12-19 (Art. 19 excerpts: 2026-11-23; Mobile Phone Main Act / Public Personal Authentication Enforcement Ordinance: 2026-11-24; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
+Last Verified: 2026-12-20 (Art. 19 excerpts: 2026-11-23; Mobile Phone Main Act / Public Personal Authentication Enforcement Ordinance: 2026-11-24; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
 
 > This file and `skills/honnin-kakunin-houhou/SKILL.md` are the sole locations that define
 > "method names and dates" under the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act,
@@ -41,8 +41,7 @@ At the end of the text of Article 6, Paragraph 1, Item 1, item (ka) (カ) (verba
 - In other words, to perform **verification at the time of transaction** using the JPKI method, **the specified business operator itself must be a signature verifier**.
   The general statement that "since the platform operator holds certification, the SP business operator does not need certification" means that validity check facilities and
   inquiries can be entrusted to the platform operator; **a specified business operator using the Ka-method (カ方式) for verification at the time of transaction must be a
-  signature verifier**. A platform operator can carry out certification, notification to the Agency, and preparation of signature verification facilities on behalf of the
-  specified business operator (`platform-jigyousha`), but the title/registration belongs to the specified business operator.
+  signature verifier**. While system management and signature verification facilities can be outsourced to a PF operator or contractor (PDF 05 §4(2)ア(ｲ) [Example 2] and §4(2)ウ [step 2] ⑥), unlike the PDF 04 / Enforcement Ordinance Article 29 deemed status exception (certification in the PF operator's name), becoming a signature verifier in your own name requires the specified business operator (delegating party) itself to apply for certification examination and submit notification as the principal applicant, and the title/registration belongs to the specified business operator (`platform-jigyousha`).
 - Before signing a contract, confirm with your legal department and the platform operator the scope that the platform operator can handle as proxy and whether your company needs to become a signature verifier
   (onboarding checklist in `platform-jigyousha`).
 

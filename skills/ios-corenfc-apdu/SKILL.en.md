@@ -50,11 +50,15 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendab
             return                                                 // Do not hold multiple sessions simultaneously
         }
         // convenience init?(pollingOption:delegate:queue:) — queue: nil uses a dedicated dispatch queue
-        let newSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil)
+        guard let newSession = NFCTagReaderSession(pollingOption: .iso14443, delegate: self, queue: nil) else {
+            sessionLock.unlock()
+            // Notify the caller/UI of session creation failure (unsupported NFC, entitlement/state issue, etc.)
+            return
+        }
         session = newSession
         sessionLock.unlock()
-        newSession?.alertMessage = "Hold your My Number Card near the top of your iPhone and keep it still"
-        newSession?.begin()
+        newSession.alertMessage = "Hold your My Number Card near the top of your iPhone and keep it still"
+        newSession.begin()
     }
 
     // The session became active (the scan sheet is displayed here)
@@ -93,7 +97,7 @@ final class CardReader: NSObject, NFCTagReaderSessionDelegate, @unchecked Sendab
 - Delegate callbacks are called on the queue passed to `queue:` (or CoreNFC's dedicated queue if `nil`). Dispatch UI updates to `DispatchQueue.main`.
 - If the card moves away during reading, the next `sendCommand` will throw. In principle, redo the entire session (re-polling is also possible with `session.restartPolling()`).
 - Multiple APDUs can be sent during one session. `connect` is called once, followed by calling `sendCommand` the necessary number of times.
-- **A single session is automatically invalidated by the system about 60 seconds after activation** (`NFCReaderError.readerSessionInvalidationErrorSessionTimeout` in `didInvalidateWithError`). Complete the signing flow (segmented READ of certificate + VERIFY + signature generation) within this time. **Do not make server round-trips during the session** — acquire the data to be signed (to-be-signed) from the server before `session.begin()`, finish displaying the text and calculating the hash before the session (`jpki-ap-shomei`), and send the signature value/certificate to the server after closing the session. PIN input should also be completed before starting the session (`ios-nfc-ux-errors`).
+- **A single session is automatically invalidated by the system about 60 seconds after activation** (`NFCReaderError.readerSessionInvalidationErrorSessionTimeout` in `didInvalidateWithError`). Furthermore, **active communication with the tag after detection/connection is constrained to an ~20-second window** (within the remaining 60-second session budget), so complete the signing flow (segmented READ of certificate + VERIFY + signature generation) and multi-EF reads promptly within that window. **Do not make server round-trips during the session** — acquire the data to be signed (to-be-signed) from the server before `session.begin()`, finish displaying the text and calculating the hash before the session (`jpki-ap-shomei`), and send the signature value/certificate to the server after closing the session. PIN input should also be completed before starting the session (`ios-nfc-ux-errors`).
 
 ## Sending and Receiving APDUs
 
@@ -245,7 +249,7 @@ extension CardReader {
 - **Assuming you can read more than 256 bytes at once** — It will get cut off. Advance the offset and loop.
 - **Breaking the loop on error SW to return partial data / Reading until the padding at the end of the EF** — The certificate will be corrupted. Calculate the total length like in `readSelectedTLV`, and throw for anything other than `90 00` / `62 82` (after handling `6C XX` once).
 - **Not calling `invalidate()` / Creating multiple sessions** — Always close even on success. You cannot hold multiple sessions simultaneously.
-- **Inserting a server round-trip during a session** — The system will cut it off after about 60 seconds (`readerSessionInvalidationErrorSessionTimeout`). Perform hash acquisition and signature transmission outside the session.
+- **Inserting a server round-trip during a session** — The system will cut off the session after ~60 seconds overall or ~20 seconds of active tag communication after detection (`readerSessionInvalidationErrorSessionTimeout`). Perform hash acquisition and signature transmission outside the session.
 - **Updating UI while ignoring the callback thread** — Delegates are called on a dedicated queue. Dispatch to `DispatchQueue.main`.
 - **Unconditionally using the first tag in `didDetect`** — Select the ISO 7816 tag with `case .iso7816`, and call `invalidate(errorMessage:)` if it doesn't match.
 - **Not retrying when the card moves away / Retrying too much** — A throw from `sendCommand` requires redoing the session. Do not automatically retry operations involving PIN verification (`pin-lock-handling`).
@@ -259,7 +263,7 @@ extension CardReader {
 - <https://zenn.dev/trustdock/articles/66a228895294bc> (TrustDock "Introduction to Public Personal Authentication (JPKI)" — My Number Card is NFC Type-B, communication is ISO/IEC 7816-4 APDU. iOS implementation code is not in Vol.1 but checked as a premise. Retrieved on 2026-09-08)
 - `references/apdu-cheatsheet.md` (Byte arrays for SELECT / READ BINARY `00 A4 04 0C` / `00 A4 02 0C` / `00 B0`, AIDs, SW1SW2 and certainty of each value)
 
-## Last Verified: 2026-12-16
+## Last Verified: 2026-12-20
 
 ## Unverified Items
 
