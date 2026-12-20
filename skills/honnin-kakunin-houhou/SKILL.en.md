@@ -161,10 +161,11 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - Financial Services Agency "Promulgation, etc. of the 'Order to Partially Amend the Ordinance for Enforcement of the Act on Prevention of Transfer of Criminal Proceeds'..." (June 26, Reiwa 8) <https://www.fsa.go.jp/news/r7/sonota/20260626/20260626.html> — Enforcement date "April 1, Reiwa 9".
 - Ministry of Internal Affairs and Communications "Direction of Reviewing Identity Verification Methods Based on the Mobile Phone Fraud Prevention Act" (Document 3-2, April Reiwa 6) <https://www.soumu.go.jp/main_content/000942596.pdf> — Background of the review (provisions confirmed on e-Gov above).
 - `references/pdfs/33_guide-liquid-ekyc.pdf` p7–12 (Guide to LIQUID eKYC v2.11, 2026-04-13 version) — Obtained data, supported documents, views on drop-off rates. *Vendor material. Method designations and dates require confirmation in primary materials (for the Secondhand Articles Dealer Act item correspondence, primary source §5 prevails).
-- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Business Operators Version 1.8, 2026-04-13) — Four basic attributes and fees for JPKI.
+- `references/pdfs/04_jpki-platform-operator-system.pdf` (Platform operator system, distinction between the Enforcement Ordinance Article 29 deemed status exception and own-name signature verifiers)
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Business Operators Version 1.8, 2026-04-13) — Four basic attributes and fees for JPKI, certification application when outsourcing (§4(2)ア(ｲ) [Example 2] and §4(2)ウ [step 2] ⑥).
 - `references/jpki-introduction.ja.md` (§6 Functional Enhancements. Digital Agency, acquired 2026-09-07) — Latest 4 attributes provision service, smartphone-mounted electronic certificates.
 
-## Last Verified: 2026-12-20
+## Last Verified: 2026-12-21
 
 (The item count [31 items] of Enforcement Ordinance Article 20 was verified via e-Gov API on 2026-12-08, the Mobile Phone Fraud Prevention Act Article 4(2) and JPKI Enforcement Ordinance were verified on 2026-11-24, Article 19 excerpts on 2026-11-23, the April 1, 2027 version of the Ordinance for Enforcement of the Mobile Phone Fraud Prevention Act on 2026-11-02, the 2027 AML Act new nu/wa/ka and the Secondhand Articles Dealer Act on 2026-10-05, and other sections on 2026-09-11.)
 

@@ -58,7 +58,7 @@ Supplements:
 - Revocation information (CRL) is **updated by J-LIS about once a day (on a daily basis)** and can be matched offline locally. The OCSP responder method operates on a 15-minute basis. The exact update time requires verification (`## Unverified Items`).
 - Fees: When the PF operator acquires the latest four basic attributes from the Agency, **20 yen per case**. If there is no latest information, no fee is incurred. The certificate validity verification fee for the CRL method has been free (permanently) since January 2023.
 - **Prerequisite for Use:** Procedures for using the Public Personal Authentication Service are required first. The SP operator receives information necessary for system support from the outsourced PF operator. The PF operator applies to J-LIS for the use of this service and requests disclosure of technical specifications, etc., after pledging confidentiality (see `platform-jigyousha`).
-- A list of supported PF operators is in `references/pdfs/10_platform-operators-4-info-list.pdf` (As of June 10, Reiwa 8: Nomura Research Institute, TOPPAN, NEC, NTT DATA, Cloudship, Cybertrust, Workthy, PocketSign, ICT Machizukuri Common Platform Promotion Organization, Primagest, Double Standard).
+- A list of supported PF operators is in `references/pdfs/10_platform-operators-4-info-list.pdf` (As of June 10, Reiwa 8: Nomura Research Institute, TOPPAN, NEC, NTT DATA, Cloudship, Cybertrust, Workthy, PocketSign, ICT Town Development Common Platform Promotion Organization, Primagest, Double Standard).
 
 ### "User Consent Acquisition Support Service" Leveraging Mynaportal
 
@@ -150,7 +150,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/hourei-eKYC.md` (§4 Public Personal Authentication Act `414AC0000000153_20260614_506AC0000000059`, §7 Enforcement Ordinance Article 35-2(4)–(5) [10-year validity and anytime cancellation of consent for latest 4-attributes provision] `415M60000008120_20260614_508M60004008011`).
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Acquired 2026-09-07)
 
-## Last Verified: 2026-12-19
+## Last Verified: 2026-12-21
 
 ## Unverified Items
 
