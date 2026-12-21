@@ -110,8 +110,8 @@ func interpret(sw1: UInt8, sw2: UInt8) -> VerifyOutcome {
 
 /// Checks the remaining attempts / lock status without consuming attempts using an empty-body VERIFY APDU (Case 1: 4 bytes, no Lc or data field; ISO/IEC 7816-4 §7.5.2; physical card support is unverified).
 /// Used for recovering status after session disconnection, etc. When connecting to a fresh session, select the DF (such as JPKI-AP) before selecting the EF.
-/// Note that P2=`0x80` is only confirmed for JPKI-AP, etc.; pass the verified keyref explicitly for APs with unverified P2, and treat `.mismatch(remaining:)` from a pre-entry query as the current remaining counter rather than a new failed attempt.
-func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = nil, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
+/// Note that P2=`0x80` is only confirmed for JPKI-AP, etc., so no default is provided; callers must pass a verified P2 explicitly (never guess for APs with unverified keyrefs), and treat `.mismatch(remaining:)` from a pre-entry query as the current remaining counter rather than a new failed attempt.
+func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8, aid: [UInt8]? = nil, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
     guard pinEFID.count == 2 else { throw PINInputError.invalidInput }
     if let aid = aid {
         guard (1...16).contains(aid.count),
@@ -191,7 +191,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - https://services.digital.go.jp/mynumbercard/info-passcode/ (Digital Agency "My Number Card Surface Input Assistance PIN" — 4 digits, locks after 3. Card surface AP reading 14-digit inquiry number locks after 10 consecutive errors. HTTP 200. Retrieved 2026-09-08)
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html (Matsuyama City "Releasing Inquiry Number B Lock" — Inquiry Number B (14 digits) locks after 10 consecutive errors, face recognition locks after 10 consecutive failures, release at municipal office. HTTP 200. Retrieved 2026-09-08)
 
-## Last Verified: 2026-12-20
+## Last Verified: 2026-12-22
 
 ## Unverified Items
 

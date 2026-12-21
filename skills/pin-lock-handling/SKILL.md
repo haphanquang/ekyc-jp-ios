@@ -110,8 +110,8 @@ func interpret(sw1: UInt8, sw2: UInt8) -> VerifyOutcome {
 
 /// 空ボディの VERIFY APDU（Case 1: 4B、Lc/データ部なし）を用いて、試行回数を消費せずに残り回数・ロック状態を確認する（ISO/IEC 7816-4 §7.5.2。実カードの対応可否は未確認）。
 /// セッション切断後の状態再取得などに使用。新規セッション接続時は DF（JPKI-AP等）を SELECT してから EF を選択する。
-/// なお P2=`0x80` が確定しているのは JPKI-AP 等の一部のみであり、keyref 未確認の AP には呼び出し元から確定値を明示すること。また事前照会時の `.mismatch(remaining:)` は新規失敗ではなく現在の残り試行回数として扱う。
-func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = nil, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
+/// なお P2=`0x80` が確定しているのは JPKI-AP 等の一部のみであるためデフォルト値は置かず、keyref 確定済みの AP に対して呼び出し元から明示する（keyref 未確認の AP へ推測で渡さない）。また事前照会時の `.mismatch(remaining:)` は新規失敗ではなく現在の残り試行回数として扱う。
+func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8, aid: [UInt8]? = nil, tag: NFCISO7816Tag) async throws -> VerifyOutcome {
     guard pinEFID.count == 2 else { throw PINInputError.invalidInput }
     if let aid = aid {
         guard (1...16).contains(aid.count),
@@ -191,7 +191,7 @@ func checkRemainingAttempts(pinEFID: [UInt8], p2: UInt8 = 0x80, aid: [UInt8]? = 
 - https://services.digital.go.jp/mynumbercard/info-passcode/ （デジタル庁「マイナンバーカードの券面事項入力補助用暗証番号」— 4 桁・3 回でロック。券面AP読み取りの照会番号は 14 桁で、続けて 10 回誤るとカードがロック。HTTP 200。取得日 2026-09-08）
 - https://www.city.matsuyama.ehime.jp/kurashi/tetsuzuki/mynumberseido/syo-go-bango.html （松山市「照合番号Bのロック解除」— 照合番号B（14 桁）を 10 回連続で誤るとロック、顔認証 10 回連続失敗でもロック、市区町村窓口で解除。HTTP 200。取得日 2026-09-08）
 
-## 最終確認日: 2026-12-20
+## 最終確認日: 2026-12-22
 
 ## 未確認事項
 
