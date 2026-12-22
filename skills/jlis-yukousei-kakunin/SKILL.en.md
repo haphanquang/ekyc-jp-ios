@@ -69,12 +69,12 @@ Background of revocation reasons (`references/pdfs/06_*`, `jpki-introduction.ja.
 
 - [ ] **Timeout** — Set separate connection and read timeouts. Keep them within the overall TTL of the eKYC session (`ekyc-session-orchestration`).
 - [ ] **Bounded Retry** — The query is a side-effect-free GET equivalent. Retry only on network errors, 5xx, or timeouts, using exponential backoff + a maximum number of times (e.g., 2-3 times). Do not retry on 4xx (bad request, authentication error) or definitive results like "Revoked" or "Expired".
-- [ ] **Idempotency Key** — Attach an idempotency key (like Idempotency-Key, if the PF operator API supports it) per eKYC session to prevent double charging/double recording on retries.
+- [ ] **Idempotency Key** — Attach an idempotency key (like Idempotency-Key, if the PF operator API supports it) scoped per `(session_id, cert_role)` (using distinct keys such as `sign` / `auth` in split dual-certificate verification sessions so sharing a single `session_id`-only key does not cause payload mismatches or cross-cert cache collisions) to prevent double charging/double recording on retries.
 - [ ] **Do not mutate results** — Once a definitive result (Revoked, Expired, Valid) is received, hold it as the final value for that session. Do not overwrite "Revoked" to "Valid" upon retry. Do not loosen the judgment via automatic fallback. Even if `certificateHold` (temporary suspension; theoretically can be lifted) is returned, finalize that eKYC session as fail-closed (rejected), and do not hold/re-query it later hoping it "might become valid".
 - [ ] **Fail closed** — "Unverifiable" means "Not valid". On network outages, timeouts, HTTP 5xx, or reaching retry limits, never fail open (treat as valid); mark the session as `rejected` (aligned with `ekyc-session-orchestration`), and never advance to `completed` (even if routed to a separate manual-review queue, terminate the active JPKI session as `rejected`).
 - [ ] **Receiving Reference ID** — Always receive and save the PF operator's response ID / reference ID / query date and time (see "Audit Log" below). Treat responses where these cannot be received as incomplete.
 - [ ] **Replay Protection** — If the OCSP method supports nonces, attach a nonce per session and verify the nonce in the response (check if the PF operator API supports this).
-- [ ] **Suppressing Duplicate Queries** — Do not query the same `(issuer DER, issuance number)` pair (or, for an Article 29 deemed SP operator, the same `session_id` / PF operator reference ID) multiple times within the same session (for billing/rate-limit mitigation). Cache the result in the session.
+- [ ] **Suppressing Duplicate Queries** — Do not query the same `(issuer DER, issuance number)` pair (or, for an Article 29 deemed SP operator, the same `(session_id, cert_role)` / per-role PF operator reference ID) multiple times within the same session (for billing/rate-limit mitigation). Cache the result in the session.
 
 ## Audit Log
 
@@ -115,7 +115,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 
 (Note) Revocation reasons and reason codes are consolidated in PDF 06 which summarizes the primary descriptions. See `platform-jigyousha` for operator lists and implementation examples.
 
-## Last Verified: 2026-12-22
+## Last Verified: 2026-12-23
 
 ## Unverified Items
 

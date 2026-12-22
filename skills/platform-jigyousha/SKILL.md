@@ -146,7 +146,7 @@ PF事業者と契約し、その SDK / API 経由で有効性確認を委託す�
 - `references/jpki-introduction.ja.md`（§3 サービス導入の方法〔§3.1 SP事業者/PF事業者になる方式、§3.2 PF事業者になるための手続き、§3.3 利用料〕、§5.1.2 電子証明書の有効性確認の方式、§7.2.5 プラットフォーム事業者の提供サービス等に関する問合せ先）
 - ライブ URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction>（取得日 2026-09-07）
 - `references/pdfs/04_jpki-platform-operator-system.pdf`（プラットフォーム事業者制度、主務大臣認定・機構への届出の委託、割り勘効果）
-- `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（公的個人認証サービス利用のための民間事業者向けガイドライン 第1.8版 29〜30ページ・52ページ「§4(2)ア(ｴ)(ｵ)・§6(2) SP事業者の禁止事項・シリアル番号の取扱い」、40〜42ページ「ウ 認定手続」）
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf`（公的個人認証サービス利用のための民間事業者向けガイドライン 第1.8版 27〜28ページ「§4(2)ア(ｲ)【例2】システム管理を外部委託する場合」、29〜30ページ・52ページ「§4(2)ア(ｴ)(ｵ)・§6(2) SP事業者の禁止事項・シリアル番号の取扱い」、40〜42ページ「ウ 認定手続」）
 - `references/pdfs/10_platform-operators-4-info-list.pdf`（最新の利用者情報（4情報）提供サービスに対応しているプラットフォーム事業者一覧、11社）
 - `references/pdfs/15_guide-identity-verification.pdf`（GMO オンライン本人確認サービス、API 利用、PF事業者の認定、口座開設ユースケース）
 - `references/pdfs/21_guide-public-personal-authentication.pdf`（ダブルスタンダード「公的個人認証を利用したeKYCソリューションのご案内」）および上表掲載の各社サービス紹介資料（`13`〜`33`）
@@ -155,7 +155,7 @@ PF事業者と契約し、その SDK / API 経由で有効性確認を委託す�
 - `references/method-map.md`（ヘ方式・カ方式の定義。法令上の名称・時期はこのファイルと `honnin-kakunin-houhou` が唯一の定義箇所）
 - `references/hourei-eKYC.md`（犯収法・古物営業法・公的個人認証法および同法施行規則第29条の一次条文抜粋）
 
-## 最終確認日: 2026-12-21
+## 最終確認日: 2026-12-23
 
 ## 未確認事項
 

@@ -146,7 +146,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/jpki-introduction.ja.md` (§3 Methods of introducing the service [§3.1 Method of becoming an SP operator/PF operator, §3.2 Procedure for becoming a PF operator, §3.3 Usage fees], §5.1.2 Methods of validity verification of electronic certificates, §7.2.5 Contact information regarding services provided by platform operators, etc.)
 - Live URL: <https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction> (Retrieved on 2026-09-07)
 - `references/pdfs/04_jpki-platform-operator-system.pdf` (Platform operator system, delegation of competent minister certification/notification to the agency, split-the-bill effect)
-- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Operators Using the Public Personal Authentication Service, Version 1.8, pages 29–30 & 52 "§4(2)ア(ｴ)(ｵ)・§6(2) Prohibited acts for SP operators & handling of serial numbers", pages 40–42 "C. Certification Procedure")
+- `references/pdfs/05_private-sector-guidelines-v1.8.pdf` (Guidelines for Private Operators Using the Public Personal Authentication Service, Version 1.8, pages 27–28 "§4(2)ア(ｲ) [Example 2] Outsourcing system management", pages 29–30 & 52 "§4(2)ア(ｴ)(ｵ)・§6(2) Prohibited acts for SP operators & handling of serial numbers", pages 40–42 "C. Certification Procedure")
 - `references/pdfs/10_platform-operators-4-info-list.pdf` (List of Platform Operators Supporting the Service Providing the Latest User Information (Four Attributes), 11 operators)
 - `references/pdfs/15_guide-identity-verification.pdf` (GMO Online Identity Verification Service, API usage, PF operator certification, account opening use case)
 - `references/pdfs/21_guide-public-personal-authentication.pdf` (Double Standard "Guide to eKYC Solution Using JPKI") and service introduction materials of companies listed in the table above (`13`–`33`)
@@ -155,7 +155,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - `references/method-map.md` (Definitions of He-method/Ka-method. The legal names and timing are uniquely defined in this file and `honnin-kakunin-houhou`)
 - `references/hourei-eKYC.md` (Primary statutory excerpts for the Act on Prevention of Transfer of Criminal Proceeds, Secondhand Articles Dealer Act, Public Personal Authentication Act, and Article 29 of its Enforcement Ordinance)
 
-## Last Verified: 2026-12-21
+## Last Verified: 2026-12-23
 
 ## Unverified Items
 
