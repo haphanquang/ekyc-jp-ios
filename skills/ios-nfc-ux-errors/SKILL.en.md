@@ -1,6 +1,6 @@
 ---
 name: ios-nfc-ux-errors
-description: Use when designing iOS NFC reading UX and Japanese error messages for My Number Card eKYC. Covers mapping NFCReaderError codes and APDU errors (wrong PIN, locked PIN, wrong card) to user-friendly guidance, iPhone antenna placement, live alertMessage updates, App Clip flows, and pre-scan onboarding.
+description: Use when designing iOS NFC reading UX and Japanese error messages for My Number Card eKYC. Covers mapping NFCReaderError codes and APDU errors (wrong PIN, locked PIN, wrong card) to user-friendly guidance, iPhone antenna placement, live alertMessage updates, App Clip flows, and pre-scan onboarding. See pin-lock-handling for PIN retry counts and unlock guidance, and ios-corenfc-apdu for session and APDU mechanics.
 ---
 
 # iOS NFC Reading UX and Error Messages
@@ -115,7 +115,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://developer.apple.com/documentation/appclip/choosing-the-right-functionality-for-your-app-clip> (CoreNFC NOT in App Clip's "non-functioning frameworks" list. App Clips cannot run in background. Size limits: iOS 15 and earlier 10 MB / iOS 16 and earlier 15 MB / iOS 17+ up to 100 MB (conditional). Provide as single target with same functionality as full app. HTTP 200. Retrieved 2026-09-08)
 - `skills/ios-corenfc-apdu/SKILL.md` / `skills/pin-lock-handling/SKILL.md` (session implementation, `alertMessage` initial values, SW1SW2 interpretation alignment)
 
-## Last Verified: 2026-12-20
+## Last Verified: 2026-12-24
 
 ## Unverified Items
 
