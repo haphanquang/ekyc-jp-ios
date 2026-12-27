@@ -1,6 +1,6 @@
 # Primary Legal Text Excerpts for eKYC-Related Laws and Ordinances (e-Gov Law Search)
 
-Last Verified: 2026-12-20 (§6 Mobile Phone Act unenforced amendment note: 2026-12-17, §1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act current & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
+Last Verified: 2026-12-27 (§2 new (ho), §3 (nu), §3b (wo) primary-text collation: 2026-12-27, §6 Mobile Phone Act unenforced amendment note: 2026-12-17, §1 Art. 19(1)(ii)(ha)/(chi) addition: 2026-12-06, §2 Art. 19 excerpts: 2026-11-23, §6 Mobile Phone Act current & §7 JPKI Enforcement Ordinance: 2026-11-24, §3b Mobile Phone Act 2027 version: 2026-11-02, §5 Ordinance for Enforcement of the Secondhand Articles Dealer Act: 2026-10-05, others: 2026-09-11)
 
 This file contains excerpts retrieved from the primary source (e-Gov Law Search API) used by `method-map.md` and `skills/honnin-kakunin-houhou/SKILL.md` to establish method designations and effective dates. **Method designations shift with legal amendments.**
 Before implementation or legal determination, always re-verify the text of the relevant revision on e-Gov Law Search below.
@@ -77,7 +77,7 @@ The method designations are **14 sub-items from (i) (イ) to (ka) (カ)** (final
 | (ro) (ロ) | Certain acts + send transaction-related documents as non-forwardable mail, etc. / IC reading + chip information display, etc. | Equivalent to current (ro) (ロ) |
 | (ha) (ハ) | **Using software provided by the specified business operator, receive transmission of facial image information + IC chip recorded information of a photo identification document (non-face-to-face IC reading + facial image)** | **Current (he) (ヘ)** |
 | (ni) (ニ) | Have IC chip recorded information read using software provided by the specified business operator + verification with another specified business operator / small-amount bank transfer, etc. (image transmission type abolished) | Current (to) (ト) (IC type only) |
-| (ho) (ホ) | Delivery of a copy of an identification document / transmission of IC chip recorded information + send non-forwardable mail, etc. | Current (chi) (チ) (image transmission type abolished) |
+| (ho) (ホ) | Delivery of an original identification document under Article 7, Item 1(ni) (copy of residence certificate, seal registration certificate, etc.) / transmission of IC chip recorded information + send non-forwardable mail, etc. | Current (chi) (チ) (image transmission type abolished) |
 | (he) (ヘ) | For specific transactions, delivery of a copy + send non-forwardable mail, etc. | Equivalent to current (nu) (ヌ) |
 | (to) (ト) | **Receive transmission of a specific electromagnetic record recorded in a card-substitute electromagnetic record + verify attribution of said record (program accredited under the Number Use Act)** (My Number Card installed on a smartphone) | **Current (ru) (ル)** |
 | (chi) (チ) | Restricted-delivery mail with specific matter communication, etc. (postal operator acts as agent for IC reading) + receipt of transaction-related documents | Equivalent to current (wo) (ヲ) + IC reading |
@@ -149,7 +149,7 @@ The current method designations are **10 sub-items from (i) (イ) to (nu) (ヌ)*
 | (to) (ト) | When concluding a contract by receiving transmission of information with an electronic signature affixed, receive the electronic certificate pertaining to said electronic signature from said natural person |
 | (chi) (チ) | **Receive transmission of a specific electromagnetic record from said natural person (limited to cases using a program accredited under Article 18-3, Paragraph 1 of the Number Use Act) + verify that said record belongs to the natural person who made the transmission** (My Number Card installed on a smartphone) |
 | (ri) (リ) | For persons not subject to the Residential Basic Book Act or persons moving abroad: receive delivery of a document under Article 5, Paragraph 1, Item 1 (he) (ヘ), etc. + send terminal equipment, etc. as registered mail, etc. / non-forwardable mail, etc. addressed to the residence |
-| (nu) (ヌ) | Receive delivery of a **copy** of a document under Article 5, Paragraph 1, Item 1 or Item 3 + send terminal equipment, etc. as registered mail, etc. / non-forwardable mail, etc. addressed to the residence stated in said copy |
+| (nu) (ヌ) | For persons not subject to the Residential Basic Book Act or persons moving abroad ((ri) proviso "the same applies in (nu)"). Receive delivery of a **copy** of a document under Article 5, Paragraph 1, Item 1 or Item 3 + send terminal equipment, etc. as registered mail, etc. / non-forwardable mail, etc. addressed to the residence stated in said copy |
 
 > The article-by-article text of the effective date and transitional measure deadline (2026-09-30) in the Supplementary Provisions was not fully verified in this retrieval, and relies on the e-Gov verification at the time of the September 10, 2026 review (excerpts of the main text of the Supplementary Provisions are not included). Verify the Supplementary Provisions on e-Gov during `sources-refresh` to finalize.
 
@@ -180,7 +180,7 @@ With enforcement on April 1, 2027, the method designations are reorganized into 
 | **(ri) (リ)** | **(chi) (チ)** | **Card-alternative electromagnetic record = My Number Card on smartphone (specific electromagnetic record transmission + verification)** |
 | (nu) (ヌ) | ― | Presentation of documents for persons moving abroad + non-forwardable mail |
 | (ru) (ル) | (ri) (リ) | Delivery of documents for persons moving abroad + non-forwardable mail |
-| (wo) (ヲ) | (nu) (ヌ) | Delivery of document copy + non-forwardable mail |
+| (wo) (ヲ) | (nu) (ヌ) | For persons not subject to the Residential Basic Book Act or persons moving abroad ((nu) proviso "the same applies in (ru) and (wo)"). Delivery of document copy + non-forwardable mail |
 
 - Former (ha) (ハ) method (IC read + face) moves to **New (ni) (ニ) method**.
 - Former (to) (ト) method (Electronic signature / JPKI) moves to **New (chi) (チ) method**.

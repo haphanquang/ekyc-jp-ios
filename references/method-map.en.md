@@ -1,6 +1,6 @@
 # Identity Verification Method Correspondence Table (method map)
 
-Last Verified: 2026-12-22 (Art. 19 excerpts: 2026-11-23; Mobile Phone Main Act / Public Personal Authentication Enforcement Ordinance: 2026-11-24; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
+Last Verified: 2026-12-27 (2027 new ho, Mobile Phone nu/new wo primary-text collation: 2026-12-27; Art. 19 excerpts: 2026-11-23; Mobile Phone Main Act / Public Personal Authentication Enforcement Ordinance: 2026-11-24; Mobile Phone Act 2027 version: 2026-11-02; Secondhand Articles Dealer Act section: 2026-10-05; other sections: 2026-09-11)
 
 > This file and `skills/honnin-kakunin-houhou/SKILL.md` are the sole locations that define
 > "method names and dates" under the Act on Prevention of Transfer of Criminal Proceeds, Mobile Phone Fraud Prevention Act,
@@ -76,7 +76,7 @@ The method designations are **14 items from i (イ) to ka (カ)** (final designa
 | ro (ロ) | Certain acts + sending transaction-related documents as non-forwardable mail, etc. / IC reading + display of chip information, etc. | Equivalent to current ro (ロ) |
 | **ha (ハ)** | **Using software provided by the specified business operator, receive transmission of a facial image + IC chip recorded information of a photo identity verification document (non-face-to-face IC reading + facial image)** | **Current he (ヘ)** |
 | ni (ニ) | Using software provided by the specified business operator, have IC chip recorded information read + verification with another specified business operator / small-amount bank transfer, etc. (image transmission type is eliminated) | Current to (ト) (IC type only) |
-| ho (ホ) | Sending a copy of an identity verification document / transmission of IC chip recorded information + sending non-forwardable mail, etc. (image transmission type is eliminated) | Equivalent to current chi (チ) |
+| ho (ホ) | Sending an original identity verification document under Article 7, Item 1(ni) (copy of residence certificate, seal registration certificate, etc.) / transmission of IC chip recorded information + sending non-forwardable mail, etc. (image transmission type is eliminated) | Equivalent to current chi (チ) |
 | he (ヘ) | For specified transactions, sending a copy + sending non-forwardable mail, etc. | Equivalent to current nu (ヌ) |
 | **to (ト)** | **Receive transmission of specified electromagnetic records recorded in an alternative electromagnetic record for a card + attribution confirmation (certified program under the My Number Use Act)** (smartphone-mounted My Number Card) | **Current ru (ル)** |
 | chi (チ) | Restricted delivery mail, etc. communicating specified matters (postal operator performs IC reading as proxy) + receipt of transaction-related documents | Equivalent to current wo (ヲ) + IC reading |
@@ -118,7 +118,7 @@ Target provision: Article 3, Paragraph 1, Item 1 (at contract conclusion / natur
 | to (ト) | Transmission of information with an electronic signature + receiving an electronic certificate pertaining to the electronic signature | Electronic signature type (can include JPKI signing certificate; `jpki-ap-shomei`) |
 | **chi (チ)** | **Transmission of specified electromagnetic records (certified program under Article 18-3, Paragraph 1 of the My Number Use Act) + attribution confirmation** (smartphone-mounted My Number Card) | Transmission of smartphone-mounted My Number Card. One of the routes closest to the main subject of iOS implementation |
 | ri (リ) | For persons not subject to the Basic Resident Register Act or who have moved overseas. Sending of documents, etc. + sending terminal equipment, etc. as registered mail, etc. / non-forwardable mail, etc. | ― |
-| nu (ヌ) | Sending of a **copy** of a document + sending terminal equipment, etc. as registered mail, etc. / non-forwardable mail, etc. | ― |
+| nu (ヌ) | For persons not subject to the Basic Resident Register Act or who have moved overseas (ri proviso "the same applies in nu"). Sending of a **copy** of a document + sending terminal equipment, etc. as registered mail, etc. / non-forwardable mail, etc. | ― |
 
 > The article-by-article text of the supplementary provisions regarding the enforcement date and transitional measures deadline (2026-09-30) was not fully captured in this retrieval,
 > though it was confirmed on e-Gov during the review on September 10, 2026 (verbatim excerpts of the supplementary provisions text are not included).
@@ -144,7 +144,7 @@ Upon enforcement on April 1, 2027, the method designations are reorganized into 
 | **ri (リ)** | **chi (チ)** | **Alternative electromagnetic record for card = smartphone-mounted My Number Card (transmission of specified electromagnetic records + confirmation)** | Equivalent to current chi method. Transmission of smartphone-mounted My Number Card |
 | nu (ヌ) | ― | Presentation of documents for persons who have moved overseas, etc. + non-forwardable mail | ― |
 | ru (ル) | ri (リ) | Sending documents for persons who have moved overseas, etc. + non-forwardable mail | ― |
-| wo (ヲ) | nu (ヌ) | Sending copies of documents + non-forwardable mail | ― |
+| wo (ヲ) | nu (ヌ) | For persons not subject to the Basic Resident Register Act or who have moved overseas (nu proviso "the same applies in ru and wo"). Sending copies of documents + non-forwardable mail | ― |
 
 Main transition points:
 - Former ha method (IC reading + facial photo) transitions to **new ni method**.
