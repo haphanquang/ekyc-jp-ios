@@ -418,3 +418,12 @@
   - **Tier 2 (iOS CoreNFC, APDU & 端末セキュリティ)**: 全 APDU バイト列・AID・EF-ID・`DigestInfo`（51B）・`SW1SW2`・PIN ロック上限（3/5/10回）・Swift 厳格並行性型チェック（`swiftc -strict-concurrency=complete -typecheck` 合格）・`SecureBytes`（`memset_s`）・TLS ピンニング・App Attest・`未確認` ラベルの厳格な保持を検証（欠陥 0 件）。
   - **Tier 3 (サーバー暗号, 失効確認 & セッションセキュリティ)**: `skills/jlis-yukousei-kakunin/` L27 の第29条みなし SP事業者境界について、他 Tier 3 スキル（`signature-verification` / `ekyc-session-orchestration` / `doui-jouhou-kanri`）と整合させ、クライアント経由の不透明トークン・結果 ID 単体を信用せず認証済みサーバー間 API で PF事業者から直接有効性判定結果と検証結果 ID を取得・確認する要件を明記。あわせて `skills/signature-verification/` L37 および `skills/jlis-yukousei-kakunin/` L42–43 の自前 PKCS#1 v1.5 検証注記において、法 `n` のバイト長だけでなく許可ハッシュアルゴリズム別の `DigestInfo` 長（SHA-256: 51B、SHA-384: 67B、SHA-512: 83B）に応じて `PS` 長（`modulus_len - 3 - len(DigestInfo)`）をパラメータ化する旨を補記。RSA-2048 PKCS#1 v1.5・Trust Store 分離・fail-closed 失効確認・原子的 nonce 消費・4 ストア分離設計の適合を確認。
   - **Tier 4 (プラグイン構造, 日英対訳 & Evals)**: `README.md` / `README.en.md` の最終レビュー日、`references/sources.md` / `.en.md` の最終更新日、および更新したスキルの最終確認日を `2026-12-28` に更新。全27組の日英対訳・38ファイル frontmatter・115テストケース/230 graders・31相対リンク（broken link 0件）・`claude plugin validate .`・`refresh.sh` 構文を検証。
+
+## 2026-12-29
+- 午前4:00 定期メンテナンスおよび4つの独立監査サブエージェント（Tier 1〜Tier 4）による全19スキル・リファレンス・評価セットのクロスチェックを実施。
+- `refresh.sh` 実行により、一次ページ 2 点、PDF 33 点の SHA-256 突合を実施、すべて一致（`same`）。法令リビジョン（L1〜L4, L3b, L6〜L9）もすべて一致（`same`）。e-Gov API v2（`law_revisions/419AC0000000022`）にて L5（犯収法本法）を確認し、現行施行リビジョン（`419AC0000000022_20261218_508AC0000000098`）および未施行 5 件（2027-04-01 / 2027-06-09 / 2027-07-22 / 2027-10-01 / 2028-06-17）に変更がないことを確認。新規・消滅・CHANGED 資料なし。
+- 独立監査（Tier 1〜Tier 4）の検証結果（全領域で新規欠陥 0 件）:
+  - **Tier 1 (法令 & ドメイン)**: 5つの不変ルール・犯収法・携帯法・古物営業法・公的個人認証法・`sources.md` `使用スキル` 列・一次 PDF 引用を全突合（欠陥 0 件）。
+  - **Tier 2 (iOS CoreNFC, APDU & 端末セキュリティ)**: 全 APDU バイト列・AID・EF-ID・`DigestInfo`（51B）・`SW1SW2`・PIN ロック上限（3/5/10回）・Swift 厳格並行性型チェック・`SecureBytes`（`memset_s`）・TLS ピンニング・App Attest・`未確認` ラベルの厳格な保持を検証（欠陥 0 件）。
+  - **Tier 3 (サーバー暗号, 失効確認 & セッションセキュリティ)**: RSA-2048 PKCS#1 v1.5（Bleichenbacher/BERserk 耐性）・Trust Store 完全分離・期限切れ CA（`signca01.cer` 等）除外・CRL/OCSP fail-closed・原子的 nonce 消費・4ストア分離設計および第29条みなし SP事業者境界を検証（欠陥 0 件）。
+  - **Tier 4 (プラグイン構造, 日英対訳 & Evals)**: `README.md` / `README.en.md` の最終レビュー日および `references/sources.md` / `.en.md` の最終更新日を `2026-12-29` に更新。全27組の日英対訳・38ファイル frontmatter・115テストケース/230 graders・31相対リンク（broken link 0件）・`claude plugin validate .`・`refresh.sh` 構文を検証（欠陥 0 件）。
