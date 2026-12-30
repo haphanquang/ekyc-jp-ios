@@ -53,7 +53,7 @@ Send the following sequentially within a single session. Abort if the response S
 ```swift
 extension CardReader {
     // Steps 2-3: SELECT the unlocking EF and VERIFY.
-    // EF 00 11 (P2 = 0x80) is only documented in public sources for the 4-digit PIN (.kenmenHojo).
+    // EF 00 11 (P2 = 0x80) is only shown in a public source (tex2e example) for the 4-digit PIN (.kenmenHojo) and is unverified in J-LIS primary specs.
     // Because target EF-ID, keyref(P2), Lc, and formatting for 14-digit He-method unlocking on this AP (PDF 33 p11)
     // remain unverified, do not send 14-digit inputs to EF 00 11 until confirmed against J-LIS specs.
     // VerifyOutcome / PINKind / pinBytes / interpret are defined in pin-lock-handling.
@@ -118,7 +118,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://tex2e.github.io/blog/protocol/jpki-mynumbercard-with-apdu> ("Creating signature data with My Number Card and APDU" — Card-face input-assist AP DF Name `D3 92 10 00 31 00 01 01 04 08`, SELECT `00 A4 04 0C` / `00 A4 02 0C`, card-face input-assist PIN EF `00 11`, 4 basic attributes EF `00 02`, VERIFY `00 20 00 80 04 31 32 33 34`, READ BINARY `00 B0 00 02 01` → `00 B0 00 00 71`, TLV `FF 20` / `DF 21` to `DF 25`, Sex `31`/`32`/`33`, Name/Address are UTF-8, prefix 2-byte correction for cards issued around 2023. Retrieved on 2026-09-08)
 - <https://zenn.dev/kopaneet/articles/1ee74f87eb31d3> ("Acquiring 4 basic attributes from My Number Card" — Card-face input-assist AP AID `D3 92 10 00 31 00 01 01 04 08`, EF-IDs (4 basic attributes `00 02` / Individual Number `00 01` / Input-assist PIN `00 11`), order of SELECT/VERIFY/READ BINARY, body length is at the 3rd byte, max 112 bytes, UTF-8, locks after 3 consecutive failures. Retrieved on 2026-09-08)
 
-## Last Verified: 2026-12-18
+## Last Verified: 2026-12-31
 
 ## Unverified Items
 
@@ -126,5 +126,5 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - **How to send the He-method unlocking information (14 digits).** Digit formatting for date of birth 6 + expiration year 4 + security code 4 (Gregorian/Japanese calendar, zero-padding, order), presence of delimiters when concatenated, keyref (P2), Lc, and target EF for VERIFY. Public sources only show examples of VERIFY for the 4-digit PIN.
 - **AID `D3 92 10 00 31 00 01 01 04 08`.** Matches across 2 sources (kopaneet, tex2e), but both are personal blogs. Unverified in J-LIS technical specifications (NDA).
 - **TLV layout for the 4 basic attributes.** `FF 20` outer, tags `DF 21` to `DF 25`, lengths, total length, READ termination conditions, and maximum length. tex2e is the only 1 source. Differences by issue year (extra prefix bytes, presence of external character images) also require verification.
-- **EF-IDs (`00 11` / `00 02` / `00 01`) and VERIFY keyref.** From 2 sources (tex2e, kopaneet) but unverified in J-LIS primary materials.
+- **EF-IDs (`00 11` / `00 02` / `00 01`) and VERIFY keyref.** EF-IDs are from 2 sources (tex2e, kopaneet) and VERIFY keyref (P2=`80`) is from 1 source (tex2e), all unverified in J-LIS primary materials.
 - **Location of the 4-digit security code written on the card face** and its relation to the card-face input-assist PIN (4 digits).

@@ -53,7 +53,7 @@ description: 券面入力補助AP から 基本4情報（氏名・住所・生�
 ```swift
 extension CardReader {
     // 手順 2〜3: 解錠情報 EF の SELECT と VERIFY。
-    // EF 00 11（P2 = 0x80）は公開ソースで確認済みの 4 桁 PIN（.kenmenHojo）用の経路。
+    // EF 00 11（P2 = 0x80）は公開ソース（tex2e の実装例）で 4 桁 PIN（.kenmenHojo）用として示されている経路（J-LIS 一次仕様では未確認）。
     // ヘ方式の 14 桁解錠（PDF 33 p11）における本 AP の対象 EF・keyref(P2)・Lc・桁整形は未確認のため、
     // J-LIS 一次仕様で確定するまで EF 00 11 へ流さず拒否する。
     // VerifyOutcome / PINKind / pinBytes / interpret は pin-lock-handling で定義。
@@ -118,7 +118,7 @@ extension CardReader {
 - <https://tex2e.github.io/blog/protocol/jpki-mynumbercard-with-apdu>（「マイナンバーカードとAPDUで署名データ作成」— 券面入力補助AP DF 名 `D3 92 10 00 31 00 01 01 04 08`、SELECT `00 A4 04 0C` / `00 A4 02 0C`、券面入力補助用PIN EF `00 11`、基本4情報 EF `00 02`、VERIFY `00 20 00 80 04 31 32 33 34`、READ BINARY `00 B0 00 02 01` → `00 B0 00 00 71`、TLV `FF 20` / `DF 21`〜`DF 25`、性別 `31`/`32`/`33`、氏名・住所は UTF-8、2023 年頃発行分の先頭 2 バイト補正。取得日 2026-09-08）
 - <https://zenn.dev/kopaneet/articles/1ee74f87eb31d3>（「マイナンバーカードから基本4情報の取得」— 券面入力補助AP AID `D3 92 10 00 31 00 01 01 04 08`、EF-ID（基本4情報 `00 02` / 個人番号 `00 01` / 入力補助用PIN `00 11`）、SELECT/VERIFY/READ BINARY の順序、本体は 3 バイト目に長さ・最大 112 バイト・UTF-8、連続 3 回失敗でロック。取得日 2026-09-08）
 
-## 最終確認日: 2026-12-18
+## 最終確認日: 2026-12-31
 
 ## 未確認事項
 
@@ -126,5 +126,5 @@ extension CardReader {
 - **ヘ方式の解錠情報（14 桁）の送り方。** 生年月日6＋有効期限4＋セキュリティコード4 の桁整形（西暦/和暦・ゼロ埋め・並び順）、連結時の区切りの有無、VERIFY の keyref（P2）・Lc・対象 EF。公開ソースは 4桁 PIN の VERIFY 例しか示さない。
 - **AID `D3 92 10 00 31 00 01 01 04 08`。** kopaneet・tex2e の 2 ソースで一致するが、いずれも個人ブログ。J-LIS の技術仕様（NDA）で未確認。
 - **基本4情報の TLV レイアウト。** `FF 20` 外側、`DF 21`〜`DF 25` の各タグ・長さ・全長・READ の終了条件・最大長。tex2e 1 ソースのみ。発行年による差異（先頭余分バイト、外字画像の有無）も要検証。
-- **EF-ID（`00 11` / `00 02` / `00 01`）と VERIFY keyref。** tex2e・kopaneet の 2 ソースだが J-LIS 一次資料では未確認。
+- **EF-ID（`00 11` / `00 02` / `00 01`）と VERIFY keyref。** EF-ID は tex2e・kopaneet の 2 ソース、VERIFY keyref（P2=`80`）は tex2e の 1 ソースのみで、いずれも J-LIS 一次資料では未確認。
 - **セキュリティコード 4桁の券面上の記載位置**と、券面入力補助用暗証番号（4桁）との関係。
