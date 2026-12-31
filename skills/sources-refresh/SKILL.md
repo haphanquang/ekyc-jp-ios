@@ -54,7 +54,7 @@ description: 一次資料（digital.go.jp の JPKI 関連ページ・PDF、お�
    携帯法施行規則第3条、携帯法本法第4条、公的個人認証法第17条・同施行規則第29条・第35条の2、古物営業法施行規則第15条第3項、古物営業法第15条・第16条・第18条）を読み直し、`hourei-eKYC.md` の抜粋・リビジョン ID
    を更新したうえで、`references/method-map.md` と `skills/honnin-kakunin-houhou/SKILL.md` の
    号記号・施行時期を人が突合する。2027-04-01 版は施行までに再改正され得るので、制度改正の
-   時期に関わる質問の前には毎回このステップを実行する。
+   時期に関わる質問の前には毎回このステップを実行する。なお L5（犯収法 本法 `419AC0000000022`）は `references/hourei-eKYC.md` に条文抜粋・取得リビジョンを持たないため `refresh.sh` の自動突合対象外であり、`references/sources.md` の注記に従い必要に応じて `https://laws.e-gov.go.jp/api/2/law_revisions/419AC0000000022` を別途確認する。
 
 ## 結果の読み方
 
@@ -91,7 +91,7 @@ description: 一次資料（digital.go.jp の JPKI 関連ページ・PDF、お�
 - 公的個人認証サービス（民間事業者向け）: https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction （2026-09-08 確認）
 - e-Gov 法令検索 API v2: https://laws.e-gov.go.jp/api/2/law_data/ （リビジョン ID の突合先。2026-09-10 確認）
 
-## 最終確認日: 2026-12-09
+## 最終確認日: 2027-01-01
 
 ## 未確認事項
 

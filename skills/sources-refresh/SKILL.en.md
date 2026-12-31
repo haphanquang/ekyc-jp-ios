@@ -57,7 +57,7 @@ Make each step a todo when executing (`refresh.sh` runs 4 stages in one pass: `1
    have a human match the method designations and application dates in `references/method-map.md` and
    `skills/honnin-kakunin-houhou/SKILL.md`. Since the 2027-04-01 version may be amended again before
    enforcement, execute this step every time before answering questions related to the timing of
-   institutional revisions.
+   institutional revisions. Note that L5 (Act on Prevention of Transfer of Criminal Proceeds itself, `419AC0000000022`) has no excerpts or recorded revision in `references/hourei-eKYC.md` and is excluded from `refresh.sh` automatic matching; check `https://laws.e-gov.go.jp/api/2/law_revisions/419AC0000000022` separately as needed per `references/sources.md`.
 
 ## How to Read the Results
 
@@ -94,7 +94,7 @@ The script prints its messages in Japanese. The first column shows them verbatim
 - Public Personal Authentication Service (For private businesses): https://www.digital.go.jp/policies/mynumber/private-business/jpki-introduction (Verified 2026-09-08)
 - e-Gov Law Search API v2: https://laws.e-gov.go.jp/api/2/law_data/ (Destination for matching revision IDs. Verified 2026-09-10)
 
-## Last Verified: 2026-12-09
+## Last Verified: 2027-01-01
 
 ## Unverified Items
 
