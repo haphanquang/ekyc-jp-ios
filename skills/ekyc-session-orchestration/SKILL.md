@@ -1,6 +1,6 @@
 ---
 name: ekyc-session-orchestration
-description: サーバー側で 1 回の eKYC セッションを設計・実装する際に使用。eKYCセッション設計（サーバー）、nonce・チャレンジの生成と束縛、状態遷移・ステートマシン（created → nonce_issued → card_read → signed → verifying → validity_checked → completed / rejected / expired）、session token による端末バインディング、リプレイ・中継攻撃（中継）対策、冪等性（Idempotency-Key）、画像インジェクション対策（容貌撮影時のサーバー側 liveness・真贋判定）、状態遷移ごとの監査ログを扱う。アプリ側の IC 読取・署名生成、署名検証の暗号処理、J-LIS 有効性確認の詳細は対象外（各スキルへ委譲）。
+description: サーバー側で 1 回の eKYC セッションを設計・実装する際に使用。eKYCセッション設計（サーバー）、nonce・チャレンジの生成と束縛、状態遷移・ステートマシン（created → nonce_issued → card_read → [partially_signed →] signed → verifying → validity_checked → completed / rejected / expired）、session token による端末バインディング、リプレイ・中継攻撃（中継）対策、冪等性（Idempotency-Key）、画像インジェクション対策（容貌撮影時のサーバー側 liveness・真贋判定）、状態遷移ごとの監査ログを扱う。アプリ側の IC 読取・署名生成、署名検証の暗号処理、J-LIS 有効性確認の詳細は対象外（各スキルへ委譲）。
 ---
 
 # サーバー側 eKYC セッション設計（nonce・ステートマシン・リプレイ／中継／インジェクション対策）
@@ -128,7 +128,7 @@ description: サーバー側で 1 回の eKYC セッションを設計・実装�
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server>（Apple「Validating apps that connect to your server」— サーバー発行 challenge の検証、assertion のカウンタ検証。取得日 2026-09-08、HTTP 200）
 - <https://developer.android.com/google/play/integrity/overview>（Google「Play Integrity API」— Android 端末整合性・アプリ改ざん検証、`requestHash` によるリクエスト紐付け、`MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` 判定。取得日 2026-12-02、HTTP 200）
 
-## 最終確認日: 2026-12-27
+## 最終確認日: 2027-01-02
 
 ## 未確認事項
 

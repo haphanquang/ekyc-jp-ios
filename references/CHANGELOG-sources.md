@@ -455,3 +455,13 @@
   - **Tier 2 (iOS CoreNFC, APDU & 端末セキュリティ)**: 全 APDU バイト列・AID・EF-ID・`DigestInfo`（51B）・`SW1SW2`・PIN ロック上限（3/5/10回）・`SecureBytes`（`memset_s`）・TLS ピンニング・App Attest・`未確認` ラベルの厳格な保持を検証（欠陥 0 件）。
   - **Tier 3 (サーバー暗号, 失効確認 & セッションセキュリティ)**: RSA-2048 PKCS#1 v1.5（Bleichenbacher/BERserk 耐性）・Trust Store 完全分離・期限切れ CA（`signca01.cer` 等）除外・CRL/OCSP fail-closed・原子的 nonce 消費・4ストア分離設計および第29条みなし SP事業者境界を検証（欠陥 0 件）。
   - **Tier 4 (プラグイン構造, 日英対訳 & Evals)**: `evals/honnin-kakunin-houhou/fire-03/graders/answer-is-grounded.md`（および `evals/evals.json`）の参照スコープへ `2027-04-01` 携帯法（`イ〜ヲ`）および古物営業法施行規則第15条第3項（`第九号`・`第十一号`・`第四号`）を補完。`README.md` / `README.en.md` の最終レビュー日および `references/sources.md` / `.en.md` の最終更新日を `2027-01-01` に更新。全27組の日英対訳・38ファイル frontmatter・115テストケース/230 graders・相対リンク・`refresh.sh` 構文を検証（欠陥 0 件）。
+
+
+## 2027-01-02
+- 午前4:00 定期メンテナンスおよび4つの独立監査サブエージェント（Tier 1〜Tier 4）による全19スキル・リファレンス・評価セットのクロスチェックを実施。
+- `refresh.sh` 実行により、一次ページ 2 点、PDF 33 点の SHA-256 突合を実施、すべて一致（`same`）。法令リビジョン（L1〜L4, L3b, L6〜L9）もすべて一致（`same`）。e-Gov API v2（`law_revisions/419AC0000000022`）にて L5（犯収法本法）を確認し、現行施行リビジョン（`419AC0000000022_20261218_508AC0000000098`）および未施行 5 件（2027-04-01 / 2027-06-09 / 2027-07-22 / 2027-10-01 / 2028-06-17）に変更がないことを確認。新規・消滅・CHANGED 資料なし。
+- 独立監査（Tier 1〜Tier 4）の検証結果および反映事項:
+  - **Tier 1 (法令 & ドメイン)**: 5つの不変ルール・犯収法・携帯法・古物営業法・公的個人認証法・`sources.md` `使用スキル` 列・一次 PDF 引用を全突合（欠陥 0 件）。
+  - **Tier 2 (iOS CoreNFC, APDU & 端末セキュリティ)**: 全 APDU バイト列・AID・EF-ID・`DigestInfo`（51B）・`SW1SW2`・PIN ロック上限（3/5/10回）・`SecureBytes`（`memset_s`）・TLS ピンニング・App Attest・`未確認` ラベルの厳格な保持を検証（欠陥 0 件）。`references/apdu-cheatsheet.md`（および `.en.md`）L26 の券面事項確認AP 表記について、L107 の「別に記憶する固定 PIN の有無自体は J-LIS 一次資料未確認」との整合性を明確化（`最終確認日: 2027-01-02`）。
+  - **Tier 3 (サーバー暗号, 失効確認 & セッションセキュリティ)**: RSA-2048 PKCS#1 v1.5（Bleichenbacher/BERserk 耐性）・Trust Store 完全分離・期限切れ CA（`signca01.cer` 等）除外・CRL/OCSP fail-closed・原子的 nonce 消費・4ストア分離設計および第29条みなし SP事業者境界を検証（欠陥 0 件）。`skills/ekyc-session-orchestration/SKILL.md`（および `.en.md`）の frontmatter `description` 状態遷移要約へ `[partially_signed →]` を補記し、本文の状態遷移表・パス (d) と整合（`最終確認日: 2027-01-02`）。
+  - **Tier 4 (プラグイン構造, 日英対訳 & Evals)**: `README.md` / `README.en.md` の最終レビュー日および `references/sources.md` / `.en.md` の最終更新日を `2027-01-02` に更新。全27組の日英対訳・38ファイル frontmatter・115テストケース/230 graders・相対リンク・`refresh.sh` 構文を検証（欠陥 0 件）。

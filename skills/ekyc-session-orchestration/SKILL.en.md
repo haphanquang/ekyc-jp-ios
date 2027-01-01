@@ -1,6 +1,6 @@
 ---
 name: ekyc-session-orchestration
-description: Use when designing and implementing server-side eKYC session orchestration. Covers nonce/challenge generation and binding, state machine transitions (created -> nonce_issued -> card_read -> signed -> verifying -> validity_checked -> completed / rejected / expired), session/device binding (App Attest / Play Integrity), replay/relay countermeasures, Idempotency-Key handling, server-side PAD/image-injection checks (such as JPKI+ (selfie) and Method He), and transition audit logs.
+description: Use when designing and implementing server-side eKYC session orchestration. Covers nonce/challenge generation and binding, state machine transitions (created -> nonce_issued -> card_read -> [partially_signed ->] signed -> verifying -> validity_checked -> completed / rejected / expired), session/device binding (App Attest / Play Integrity), replay/relay countermeasures, Idempotency-Key handling, server-side PAD/image-injection checks (such as JPKI+ (selfie) and Method He), and transition audit logs.
 ---
 
 # Server-Side eKYC Session Design (Nonce, State Machine, Replay/Relay/Injection Countermeasures)
@@ -128,7 +128,7 @@ PDFs under `references/pdfs/` are third-party works and are not shipped with the
 - <https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server> (Apple "Validating apps that connect to your server" — Verification of server-issued challenge, verification of assertion counter. Retrieved 2026-09-08, HTTP 200)
 - <https://developer.android.com/google/play/integrity/overview> (Google "Play Integrity API" — Android device integrity and app tampering verification, request binding via `requestHash`, `MEETS_STRONG_INTEGRITY` / `MEETS_DEVICE_INTEGRITY` verdicts. Retrieved 2026-12-02, HTTP 200)
 
-## Last Verified: 2026-12-27
+## Last Verified: 2027-01-02
 
 ## Unverified Items
 
